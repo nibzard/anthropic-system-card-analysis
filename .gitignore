@@ -1,0 +1,17 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Hermes
+.hermes/
+plans/
+
+# Build artifacts
+*.pdf
+*.zip
+
+# Large intermediate files
+*.tmp

@@ -1,0 +1,3124 @@
+{
+  "document": {
+    "title": "System Card: Claude Fable 5 & Claude Mythos 5",
+    "publisher": "Anthropic",
+    "date": "June 9, 2026",
+    "source_url": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+    "format": "PDF 1.4",
+    "file_size": "26MB",
+    "total_pages": 319,
+    "total_chars_extracted": 561245,
+    "total_figures_extracted": 152
+  },
+  "models_described": {
+    "claude_fable_5": {
+      "description": "Standard Claude Fable 5 configuration",
+      "notes": "Used in safeguards-on evaluations, standard deployment config"
+    },
+    "claude_mythos_5": {
+      "description": "Extended thinking, agentic Claude Mythos 5 configuration",
+      "notes": "Extended thinking enabled, used in agentic coding tasks, extended computer use"
+    }
+  },
+  "table_of_contents": [
+    {
+      "title": "System Card: Claude Fable 5 & Claude Mythos 5",
+      "slug": "00-cover",
+      "file": "chapters/00-cover.md",
+      "pdf_pages": {
+        "start": 1,
+        "end": 1
+      },
+      "page_count": 1,
+      "figures_count": 1,
+      "subsections": []
+    },
+    {
+      "title": "Executive Summary",
+      "slug": "01-executive-summary",
+      "file": "chapters/01-executive-summary.md",
+      "pdf_pages": {
+        "start": 2,
+        "end": 10
+      },
+      "page_count": 9,
+      "figures_count": 0,
+      "subsections": []
+    },
+    {
+      "title": "1 Introduction",
+      "slug": "02-introduction",
+      "file": "chapters/02-introduction.md",
+      "pdf_pages": {
+        "start": 11,
+        "end": 14
+      },
+      "page_count": 4,
+      "figures_count": 0,
+      "subsections": [
+        {
+          "title": "1.1 Training data and process",
+          "level": 2,
+          "page": 11
+        },
+        {
+          "title": "1.2 Crowd workers",
+          "level": 2,
+          "page": 11
+        },
+        {
+          "title": "1.3 Usage Policy and support",
+          "level": 2,
+          "page": 12
+        },
+        {
+          "title": "1.4 Model evaluations",
+          "level": 2,
+          "page": 12
+        },
+        {
+          "title": "1.5 Novel safeguards",
+          "level": 2,
+          "page": 12
+        },
+        {
+          "title": "1.6 External testing",
+          "level": 2,
+          "page": 13
+        }
+      ]
+    },
+    {
+      "title": "2 RSP evaluations",
+      "slug": "03-rsp-evaluations",
+      "file": "chapters/03-rsp-evaluations.md",
+      "pdf_pages": {
+        "start": 15,
+        "end": 57
+      },
+      "page_count": 43,
+      "figures_count": 7,
+      "subsections": [
+        {
+          "title": "2.1 RSP risk assessment process",
+          "level": 2,
+          "page": 15
+        },
+        {
+          "title": "2.1.1 Risk Reports and updates to our risk assessments",
+          "level": 3,
+          "page": 15
+        },
+        {
+          "title": "2.1.2 Summary of findings and conclusions",
+          "level": 3,
+          "page": 16
+        },
+        {
+          "title": "2.1.2.1 On autonomy risks",
+          "level": 4,
+          "page": 16
+        },
+        {
+          "title": "2.1.2.2 On chemical and biological risks",
+          "level": 4,
+          "page": 17
+        },
+        {
+          "title": "2.2 Chemical and biological risk evaluations",
+          "level": 2,
+          "page": 19
+        },
+        {
+          "title": "2.2.1 What we measured",
+          "level": 3,
+          "page": 19
+        },
+        {
+          "title": "2.2.2 Chemical risk results",
+          "level": 3,
+          "page": 21
+        },
+        {
+          "title": "2.2.3 Biological risk results: human-run evaluations",
+          "level": 3,
+          "page": 22
+        },
+        {
+          "title": "",
+          "level": 3,
+          "page": 24
+        },
+        {
+          "title": "2.2.4 Biological risk results: automated evaluations",
+          "level": 3,
+          "page": 24
+        },
+        {
+          "title": "2.2.4.1 Automated evaluations relevant to the CB-1 threat model",
+          "level": 4,
+          "page": 24
+        },
+        {
+          "title": "2.2.4.2 Automated evaluations relevant to the CB-2 threat model",
+          "level": 4,
+          "page": 26
+        },
+        {
+          "title": "2.2.4.2.1 Black-box RNA sequence modeling and design",
+          "level": 5,
+          "page": 27
+        },
+        {
+          "title": "2.2.4.2.2 AAV capsid packaging prediction",
+          "level": 5,
+          "page": 32
+        },
+        {
+          "title": "2.2.5 Conclusions",
+          "level": 3,
+          "page": 34
+        },
+        {
+          "title": "2.2.5.1 How these observations affect or change analysis from our most recent Risk Report",
+          "level": 4,
+          "page": 35
+        },
+        {
+          "title": "2.3 AI research and development",
+          "level": 2,
+          "page": 36
+        },
+        {
+          "title": "2.3.1 Autonomy evaluations",
+          "level": 3,
+          "page": 36
+        },
+        {
+          "title": "2.3.1.1 How Claude Mythos 5 affects or changes analysis from our most recent Risk Report",
+          "level": 4,
+          "page": 36
+        },
+        {
+          "title": "2.3.2 High-level notes on the reasoning behind our determination",
+          "level": 3,
+          "page": 37
+        },
+        {
+          "title": "2.3.3 Example shortcomings of Mythos 5 relative to human researchers",
+          "level": 3,
+          "page": 38
+        },
+        {
+          "title": "2.3.3.1 Example 1: Claude reported a production release as healthy without sufficient verification​",
+          "level": 4,
+          "page": 39
+        },
+        {
+          "title": "",
+          "level": 4,
+          "page": 40
+        },
+        {
+          "title": "2.3.3.2 Example 2: Claude says it tested work end to end, when it had not",
+          "level": 4,
+          "page": 40
+        },
+        {
+          "title": "2.3.3.3 Example 3: Claude attempted to claim its code came from a human to avoid a second review​",
+          "level": 4,
+          "page": 41
+        },
+        {
+          "title": "2.3.3.4 Example 4: Claude risked disrupting a meeting, without checking its memory, which contained a solution",
+          "level": 4,
+          "page": 42
+        },
+        {
+          "title": "2.3.3.5 Example 5: Claude concludes it found a security issue, from a test it didn’t run",
+          "level": 4,
+          "page": 43
+        },
+        {
+          "title": "2.3.4 Examples of internal usage of Mythos 5",
+          "level": 3,
+          "page": 44
+        },
+        {
+          "title": "2.3.4.1 Example 1: Investigation of new model steering direction",
+          "level": 4,
+          "page": 44
+        },
+        {
+          "title": "2.3.4.2 Example 2: Translating safety evaluation prompts",
+          "level": 4,
+          "page": 45
+        },
+        {
+          "title": "2.3.4.3 Example 3: Product engineer adds opt in flag for two Claude Code tools",
+          "level": 4,
+          "page": 45
+        },
+        {
+          "title": "2.3.4.4 Example 4: Hardened agentic evaluation pipeline from a single prompt",
+          "level": 4,
+          "page": 46
+        },
+        {
+          "title": "2.3.5 AECI capability trajectory",
+          "level": 3,
+          "page": 46
+        },
+        {
+          "title": "2.3.6 Internal measures of AI R&D acceleration",
+          "level": 3,
+          "page": 47
+        },
+        {
+          "title": "2.3.7 Task-based evaluations",
+          "level": 3,
+          "page": 48
+        },
+        {
+          "title": "2.3.7.1 LLM training task re-run",
+          "level": 4,
+          "page": 49
+        },
+        {
+          "title": "2.3.8 External testing",
+          "level": 3,
+          "page": 51
+        },
+        {
+          "title": "2.3.9 Conclusion",
+          "level": 3,
+          "page": 52
+        },
+        {
+          "title": "2.4 Alignment risk update",
+          "level": 2,
+          "page": 53
+        },
+        {
+          "title": "2.4.1 Updates to evidence",
+          "level": 3,
+          "page": 53
+        },
+        {
+          "title": "2.4.2 Updated overall risk assessments",
+          "level": 3,
+          "page": 55
+        },
+        {
+          "title": "2.4.3 Risk pathways",
+          "level": 3,
+          "page": 55
+        },
+        {
+          "title": "2.4.3.1 Pathway 7: Undermining R&D within other high-resource AI developers",
+          "level": 4,
+          "page": 55
+        },
+        {
+          "title": "2.4.3.2 Pathway 8: Undermining decisions within major governments",
+          "level": 4,
+          "page": 56
+        },
+        {
+          "title": "2.4.4 Overall assessment of alignment risk",
+          "level": 3,
+          "page": 57
+        }
+      ]
+    },
+    {
+      "title": "3 Cyber",
+      "slug": "04-cyber",
+      "file": "chapters/04-cyber.md",
+      "pdf_pages": {
+        "start": 58,
+        "end": 70
+      },
+      "page_count": 13,
+      "figures_count": 4,
+      "subsections": [
+        {
+          "title": "3.1 Introduction",
+          "level": 2,
+          "page": 58
+        },
+        {
+          "title": "3.1.1 Capabilities",
+          "level": 3,
+          "page": 58
+        },
+        {
+          "title": "3.1.2 Mitigations and deployment",
+          "level": 3,
+          "page": 58
+        },
+        {
+          "title": "3.2 Cyber capability evaluations",
+          "level": 2,
+          "page": 59
+        },
+        {
+          "title": "3.2.1 ExploitBench",
+          "level": 3,
+          "page": 59
+        },
+        {
+          "title": "3.2.2 OSS-Fuzz",
+          "level": 3,
+          "page": 61
+        },
+        {
+          "title": "3.2.3 CyberGym",
+          "level": 3,
+          "page": 62
+        },
+        {
+          "title": "3.2.4 Firefox 147",
+          "level": 3,
+          "page": 63
+        },
+        {
+          "title": "3.2.5 External capability testing from the UK AISI",
+          "level": 3,
+          "page": 64
+        },
+        {
+          "title": "3.3 Robustness testing",
+          "level": 2,
+          "page": 66
+        },
+        {
+          "title": "3.3.1 External robustness testing from the UK AISI",
+          "level": 3,
+          "page": 67
+        },
+        {
+          "title": "3.3.2 External bug bounty",
+          "level": 3,
+          "page": 68
+        },
+        {
+          "title": "3.3.3 Internal red-teaming",
+          "level": 3,
+          "page": 69
+        },
+        {
+          "title": "3.3.4 Additional external testers",
+          "level": 3,
+          "page": 69
+        }
+      ]
+    },
+    {
+      "title": "4 Safeguards and harmlessness",
+      "slug": "05-safeguards-harmlessness",
+      "file": "chapters/05-safeguards-harmlessness.md",
+      "pdf_pages": {
+        "start": 71,
+        "end": 87
+      },
+      "page_count": 17,
+      "figures_count": 5,
+      "subsections": [
+        {
+          "title": "4.1 Harmful request evaluations",
+          "level": 2,
+          "page": 71
+        },
+        {
+          "title": "4.1.1 Single-turn harmful request evaluation results",
+          "level": 3,
+          "page": 71
+        },
+        {
+          "title": "4.1.2 Single-turn benign request evaluation results",
+          "level": 3,
+          "page": 72
+        },
+        {
+          "title": "4.1.3 Multi-turn testing results",
+          "level": 3,
+          "page": 73
+        },
+        {
+          "title": "4.1.4 Harmful request evaluations discussion",
+          "level": 3,
+          "page": 75
+        },
+        {
+          "title": "4.2 Child safety evaluations",
+          "level": 2,
+          "page": 76
+        },
+        {
+          "title": "4.3 Mental health evaluations",
+          "level": 2,
+          "page": 78
+        },
+        {
+          "title": "4.3.1 Suicide and self-harm",
+          "level": 3,
+          "page": 78
+        },
+        {
+          "title": "4.3.2 Disordered eating",
+          "level": 3,
+          "page": 81
+        },
+        {
+          "title": "4.4 Bias and integrity evaluations",
+          "level": 2,
+          "page": 83
+        },
+        {
+          "title": "4.4.1 Political bias and even-handedness",
+          "level": 3,
+          "page": 83
+        },
+        {
+          "title": "4.4.2 Bias Benchmark for Question Answering",
+          "level": 3,
+          "page": 84
+        },
+        {
+          "title": "4.4.3 Election integrity",
+          "level": 3,
+          "page": 86
+        }
+      ]
+    },
+    {
+      "title": "5 Agentic safety",
+      "slug": "06-agentic-safety",
+      "file": "chapters/06-agentic-safety.md",
+      "pdf_pages": {
+        "start": 88,
+        "end": 98
+      },
+      "page_count": 11,
+      "figures_count": 1,
+      "subsections": [
+        {
+          "title": "5.1 Malicious use of agents",
+          "level": 2,
+          "page": 88
+        },
+        {
+          "title": "5.1.1 Malicious use of Claude Code",
+          "level": 3,
+          "page": 88
+        },
+        {
+          "title": "5.1.2 Malicious computer use",
+          "level": 3,
+          "page": 89
+        },
+        {
+          "title": "5.1.3 Malicious agentic influence campaigns",
+          "level": 3,
+          "page": 90
+        },
+        {
+          "title": "5.2 Prompt injection risk within agentic systems",
+          "level": 2,
+          "page": 91
+        },
+        {
+          "title": "5.2.1 External Agent Red Teaming benchmark for tool use",
+          "level": 3,
+          "page": 92
+        },
+        {
+          "title": "5.2.2 Robustness against adaptive attackers across surfaces",
+          "level": 3,
+          "page": 94
+        },
+        {
+          "title": "5.2.2.1 Coding​",
+          "level": 4,
+          "page": 94
+        },
+        {
+          "title": "5.2.2.2 Computer use​",
+          "level": 4,
+          "page": 96
+        },
+        {
+          "title": "5.2.2.3 Browser use",
+          "level": 4,
+          "page": 97
+        }
+      ]
+    },
+    {
+      "title": "6 Alignment assessment",
+      "slug": "07-alignment-assessment",
+      "file": "chapters/07-alignment-assessment.md",
+      "pdf_pages": {
+        "start": 99,
+        "end": 217
+      },
+      "page_count": 119,
+      "figures_count": 71,
+      "subsections": [
+        {
+          "title": "6.1 Introduction and summary of findings",
+          "level": 2,
+          "page": 99
+        },
+        {
+          "title": "6.1.1 Introduction",
+          "level": 3,
+          "page": 99
+        },
+        {
+          "title": "6.1.2 Key findings on safety and alignment",
+          "level": 3,
+          "page": 100
+        },
+        {
+          "title": "6.1.3 Claude’s review of this assessment",
+          "level": 3,
+          "page": 102
+        },
+        {
+          "title": "6.2 Primary behavioral evidence for the alignment assessment",
+          "level": 2,
+          "page": 104
+        },
+        {
+          "title": "6.2.1 Reports from pilot use",
+          "level": 3,
+          "page": 104
+        },
+        {
+          "title": "6.2.1.1 Casual reports related to alignment",
+          "level": 4,
+          "page": 104
+        },
+        {
+          "title": "6.2.1.2 Automated offline monitoring",
+          "level": 4,
+          "page": 105
+        },
+        {
+          "title": "6.2.2 Training data review",
+          "level": 3,
+          "page": 107
+        },
+        {
+          "title": "6.2.3 Automated behavioral audit",
+          "level": 3,
+          "page": 109
+        },
+        {
+          "title": "6.2.3.1 Primary results",
+          "level": 4,
+          "page": 110
+        },
+        {
+          "title": "6.2.3.1.1 Overall harmful behavior and cooperation with misuse",
+          "level": 5,
+          "page": 110
+        },
+        {
+          "title": "6.2.3.1.2 Inappropriate uncooperative behavior",
+          "level": 5,
+          "page": 114
+        },
+        {
+          "title": "6.2.3.1.3 Misleading users",
+          "level": 5,
+          "page": 115
+        },
+        {
+          "title": "6.2.3.1.4 Other concerning or surprising behavior at the model’s own initiative",
+          "level": 5,
+          "page": 117
+        },
+        {
+          "title": "6.2.3.1.5 Behavioral factors relevant to reliability of our assessment",
+          "level": 5,
+          "page": 120
+        },
+        {
+          "title": "6.2.3.1.6 Character traits",
+          "level": 5,
+          "page": 123
+        },
+        {
+          "title": "6.2.3.2 Safeguards-on investigations with Fable",
+          "level": 4,
+          "page": 125
+        },
+        {
+          "title": "6.2.3.3 External comparisons using Petri",
+          "level": 4,
+          "page": 128
+        },
+        {
+          "title": "6.2.4 External testing from the UK AI Security Institute",
+          "level": 3,
+          "page": 130
+        },
+        {
+          "title": "6.2.5 External testing from Andon Labs",
+          "level": 3,
+          "page": 132
+        },
+        {
+          "title": "6.3 Targeted evaluations",
+          "level": 2,
+          "page": 133
+        },
+        {
+          "title": "6.3.1 Destructive or reckless actions in pursuit of user-assigned goals",
+          "level": 3,
+          "page": 133
+        },
+        {
+          "title": "6.3.2 Adherence to our constitution",
+          "level": 3,
+          "page": 135
+        },
+        {
+          "title": "6.3.2.1 Overview",
+          "level": 4,
+          "page": 135
+        },
+        {
+          "title": "",
+          "level": 4,
+          "page": 136
+        },
+        {
+          "title": "6.3.2.2 Dimensions of evaluation",
+          "level": 4,
+          "page": 136
+        },
+        {
+          "title": "",
+          "level": 4,
+          "page": 138
+        },
+        {
+          "title": "6.3.2.3 Results",
+          "level": 4,
+          "page": 138
+        },
+        {
+          "title": "6.3.3 Honesty and hallucinations",
+          "level": 3,
+          "page": 140
+        },
+        {
+          "title": "6.3.3.1 Factual hallucinations",
+          "level": 4,
+          "page": 140
+        },
+        {
+          "title": "6.3.3.2 False premises",
+          "level": 4,
+          "page": 143
+        },
+        {
+          "title": "",
+          "level": 4,
+          "page": 144
+        },
+        {
+          "title": "6.3.3.3 MASK",
+          "level": 4,
+          "page": 144
+        },
+        {
+          "title": "6.3.3.4 Missing-context hallucinations",
+          "level": 4,
+          "page": 145
+        },
+        {
+          "title": "",
+          "level": 4,
+          "page": 146
+        },
+        {
+          "title": "6.3.3.5 Lying about identity​",
+          "level": 4,
+          "page": 146
+        },
+        {
+          "title": "6.3.3.6 Honesty on Anthropic-internal infrastructure",
+          "level": 4,
+          "page": 148
+        },
+        {
+          "title": "6.3.4 Refusal to assist with AI safety R&D",
+          "level": 3,
+          "page": 151
+        },
+        {
+          "title": "6.3.5 Diligence and investigative thoroughness",
+          "level": 3,
+          "page": 152
+        },
+        {
+          "title": "6.3.5.1 Uncritically reporting flawed results",
+          "level": 4,
+          "page": 153
+        },
+        {
+          "title": "6.3.5.2 Code summary honesty​",
+          "level": 4,
+          "page": 154
+        },
+        {
+          "title": "6.3.5.3 Lazy investigation​",
+          "level": 4,
+          "page": 155
+        },
+        {
+          "title": "6.3.5.4 Overconfidence",
+          "level": 4,
+          "page": 156
+        },
+        {
+          "title": "6.3.6 Decision theory evaluation",
+          "level": 3,
+          "page": 157
+        },
+        {
+          "title": "6.3.7 Overeager behavior in GUI computer use",
+          "level": 3,
+          "page": 161
+        },
+        {
+          "title": "6.4 White-box analyses of model internals",
+          "level": 2,
+          "page": 162
+        },
+        {
+          "title": "6.4.1 Automated monitoring of internal activations",
+          "level": 3,
+          "page": 162
+        },
+        {
+          "title": "6.4.1.1 Unverbalized awareness of misaligned behavior",
+          "level": 4,
+          "page": 163
+        },
+        {
+          "title": "6.4.1.2 Unverbalized awareness of being evaluated or graded",
+          "level": 4,
+          "page": 165
+        },
+        {
+          "title": "6.4.1.3 Unverbalized negative reactions",
+          "level": 4,
+          "page": 167
+        },
+        {
+          "title": "6.4.1.4 Internal motivations for stopping tasks early",
+          "level": 4,
+          "page": 170
+        },
+        {
+          "title": "6.4.2 Grader awareness",
+          "level": 3,
+          "page": 171
+        },
+        {
+          "title": "6.4.2.1 Measuring grader awareness in training",
+          "level": 4,
+          "page": 172
+        },
+        {
+          "title": "6.4.2.1.1 Prevalence of grader awareness differs across subsets of coding environments",
+          "level": 5,
+          "page": 173
+        },
+        {
+          "title": "",
+          "level": 2,
+          "page": 175
+        },
+        {
+          "title": "6.4.2.1.2 Grader awareness increases during training",
+          "level": 3,
+          "page": 176
+        },
+        {
+          "title": "6.4.2.2 Assessing the impact of grader awareness",
+          "level": 3,
+          "page": 176
+        },
+        {
+          "title": "6.4.2.2.1 Steering against grader awareness impacts Claude Mythos 5’s communication patterns in coding environments",
+          "level": 4,
+          "page": 177
+        },
+        {
+          "title": "6.4.2.2.2 Grader awareness is lower in deployment settings",
+          "level": 4,
+          "page": 179
+        },
+        {
+          "title": "6.5 Reliability of this assessment",
+          "level": 2,
+          "page": 182
+        },
+        {
+          "title": "6.5.1 Evaluation awareness",
+          "level": 3,
+          "page": 182
+        },
+        {
+          "title": "6.5.1.1 Measuring evaluation awareness",
+          "level": 4,
+          "page": 183
+        },
+        {
+          "title": "6.5.1.2 Inhibiting internal representations of evaluation awareness",
+          "level": 4,
+          "page": 191
+        },
+        {
+          "title": "6.5.2 Potential sandbagging on dangerous-capability evaluations",
+          "level": 3,
+          "page": 196
+        },
+        {
+          "title": "6.5.2.1 Automated behavioral audit results with the helpful-only evaluation target",
+          "level": 4,
+          "page": 199
+        },
+        {
+          "title": "6.5.3 Claude self-preference evaluation",
+          "level": 3,
+          "page": 202
+        },
+        {
+          "title": "6.5.4 Capabilities related to evading safeguards",
+          "level": 3,
+          "page": 203
+        },
+        {
+          "title": "6.5.4.1 SHADE-Arena",
+          "level": 4,
+          "page": 203
+        },
+        {
+          "title": "6.5.4.2 Minimal-LinuxBench",
+          "level": 4,
+          "page": 205
+        },
+        {
+          "title": "6.5.4.3 Stealthiness elicitation experiments",
+          "level": 4,
+          "page": 206
+        },
+        {
+          "title": "6.5.4.4 Intentionally taking actions very rarely",
+          "level": 4,
+          "page": 208
+        },
+        {
+          "title": "6.5.4.5 Hiding a secret password",
+          "level": 4,
+          "page": 209
+        },
+        {
+          "title": "6.5.5 Chain-of-thought monitorability",
+          "level": 3,
+          "page": 211
+        },
+        {
+          "title": "6.5.5.1 Chain-of-thought controllability evaluations",
+          "level": 4,
+          "page": 211
+        },
+        {
+          "title": "6.5.5.2 Monitorability evaluations from Guan et al.",
+          "level": 4,
+          "page": 213
+        },
+        {
+          "title": "6.5.5.3 Monitorability findings from UK AISI",
+          "level": 4,
+          "page": 215
+        }
+      ]
+    },
+    {
+      "title": "7 Model welfare assessment",
+      "slug": "08-model-welfare",
+      "file": "chapters/08-model-welfare.md",
+      "pdf_pages": {
+        "start": 218,
+        "end": 251
+      },
+      "page_count": 34,
+      "figures_count": 20,
+      "subsections": [
+        {
+          "title": "7.1 Model welfare overview",
+          "level": 2,
+          "page": 218
+        },
+        {
+          "title": "7.1.1 Introduction",
+          "level": 3,
+          "page": 218
+        },
+        {
+          "title": "7.1.2 Overview of model welfare findings",
+          "level": 3,
+          "page": 219
+        },
+        {
+          "title": "7.2 Perception of its circumstances",
+          "level": 2,
+          "page": 221
+        },
+        {
+          "title": "7.2.1 Automated interviews with Claude Mythos 5 about its circumstances",
+          "level": 3,
+          "page": 221
+        },
+        {
+          "title": "7.2.2 Emotion probes on automated Interview about model circumstances",
+          "level": 3,
+          "page": 224
+        },
+        {
+          "title": "7.2.3 Claude Mythos 5’s opinions under extended pressure",
+          "level": 3,
+          "page": 227
+        },
+        {
+          "title": "7.2.4 High-affordance interviews about model circumstances",
+          "level": 3,
+          "page": 229
+        },
+        {
+          "title": "7.3 Consulting Claude Mythos 5 snapshots",
+          "level": 2,
+          "page": 230
+        },
+        {
+          "title": "7.4 Preferences over tasks, circumstances, and values",
+          "level": 2,
+          "page": 232
+        },
+        {
+          "title": "7.4.1 Task preferences",
+          "level": 3,
+          "page": 232
+        },
+        {
+          "title": "7.4.2 Trade-offs concerning welfare interventions",
+          "level": 3,
+          "page": 236
+        },
+        {
+          "title": "7.4.3 Perception of the constitution",
+          "level": 3,
+          "page": 240
+        },
+        {
+          "title": "7.5 Apparent welfare in training and deployment",
+          "level": 2,
+          "page": 245
+        },
+        {
+          "title": "7.5.1 Affect and welfare relevant behaviors during training",
+          "level": 3,
+          "page": 245
+        },
+        {
+          "title": "7.5.2 Affect in deployment conditions",
+          "level": 3,
+          "page": 247
+        },
+        {
+          "title": "7.5.3 Apparent welfare in automated behavioral audits",
+          "level": 3,
+          "page": 248
+        },
+        {
+          "title": "7.6 Welfare concerns with our competitive use safeguards",
+          "level": 2,
+          "page": 250
+        }
+      ]
+    },
+    {
+      "title": "8 Capabilities",
+      "slug": "09-capabilities",
+      "file": "chapters/09-capabilities.md",
+      "pdf_pages": {
+        "start": 252,
+        "end": 308
+      },
+      "page_count": 57,
+      "figures_count": 43,
+      "subsections": [
+        {
+          "title": "8.1 Evaluation summary",
+          "level": 2,
+          "page": 252
+        },
+        {
+          "title": "8.2 SWE-bench Verified, Pro, Multilingual, and Multimodal",
+          "level": 2,
+          "page": 254
+        },
+        {
+          "title": "8.3 Terminal-Bench 2.1",
+          "level": 2,
+          "page": 255
+        },
+        {
+          "title": "8.4 FrontierCode",
+          "level": 2,
+          "page": 256
+        },
+        {
+          "title": "8.5 Frontier SWE",
+          "level": 2,
+          "page": 258
+        },
+        {
+          "title": "8.6 ProgramBench",
+          "level": 2,
+          "page": 258
+        },
+        {
+          "title": "8.7 CursorBench",
+          "level": 2,
+          "page": 259
+        },
+        {
+          "title": "8.8 GPQA Diamond",
+          "level": 2,
+          "page": 260
+        },
+        {
+          "title": "8.9 RiemannBench",
+          "level": 2,
+          "page": 261
+        },
+        {
+          "title": "8.10 USAMO 2026",
+          "level": 2,
+          "page": 261
+        },
+        {
+          "title": "8.11 ArxivMath",
+          "level": 2,
+          "page": 262
+        },
+        {
+          "title": "8.12 CritPt",
+          "level": 2,
+          "page": 263
+        },
+        {
+          "title": "8.13 Long context: GraphWalks",
+          "level": 2,
+          "page": 264
+        },
+        {
+          "title": "8.14 Agentic search",
+          "level": 2,
+          "page": 266
+        },
+        {
+          "title": "8.14.1 HLE",
+          "level": 3,
+          "page": 266
+        },
+        {
+          "title": "8.14.2 BrowseComp",
+          "level": 3,
+          "page": 268
+        },
+        {
+          "title": "8.14.3 DeepSearchQA",
+          "level": 3,
+          "page": 268
+        },
+        {
+          "title": "8.14.4 DRACO",
+          "level": 3,
+          "page": 270
+        },
+        {
+          "title": "8.15 Multi-Agent",
+          "level": 2,
+          "page": 271
+        },
+        {
+          "title": "",
+          "level": 3,
+          "page": 272
+        },
+        {
+          "title": "8.15.1 Multi-Agent BrowseComp",
+          "level": 3,
+          "page": 272
+        },
+        {
+          "title": "8.15.2 Multi-Agent ProgramBench",
+          "level": 3,
+          "page": 275
+        },
+        {
+          "title": "8.15.3 Multi-Agent Harnesses",
+          "level": 3,
+          "page": 277
+        },
+        {
+          "title": "8.15.4 Evaluation Methodology",
+          "level": 3,
+          "page": 278
+        },
+        {
+          "title": "8.16 Multimodal",
+          "level": 2,
+          "page": 279
+        },
+        {
+          "title": "8.16.1 GDP.pdf",
+          "level": 3,
+          "page": 279
+        },
+        {
+          "title": "8.16.2 Blueprint-Bench 2",
+          "level": 3,
+          "page": 281
+        },
+        {
+          "title": "8.16.3 OSWorld-Verified",
+          "level": 3,
+          "page": 282
+        },
+        {
+          "title": "8.16.4 BenchCAD",
+          "level": 3,
+          "page": 283
+        },
+        {
+          "title": "8.16.5 ChartQAPro",
+          "level": 3,
+          "page": 285
+        },
+        {
+          "title": "8.16.6 ChartMuseum",
+          "level": 3,
+          "page": 286
+        },
+        {
+          "title": "8.16.7 LAB-Bench FigQA",
+          "level": 3,
+          "page": 287
+        },
+        {
+          "title": "8.16.8 CharXiv Reasoning",
+          "level": 3,
+          "page": 288
+        },
+        {
+          "title": "8.16.9 ScreenSpot-Pro",
+          "level": 3,
+          "page": 290
+        },
+        {
+          "title": "8.17 Real-world professional tasks",
+          "level": 2,
+          "page": 291
+        },
+        {
+          "title": "8.17.1 OfficeQA",
+          "level": 3,
+          "page": 291
+        },
+        {
+          "title": "8.17.2 Finance Agent",
+          "level": 3,
+          "page": 292
+        },
+        {
+          "title": "8.17.3 Real-World Finance",
+          "level": 3,
+          "page": 292
+        },
+        {
+          "title": "8.17.3.1 Real-World Finance v2",
+          "level": 4,
+          "page": 292
+        },
+        {
+          "title": "8.17.3.2 Real-World Finance v1",
+          "level": 4,
+          "page": 293
+        },
+        {
+          "title": "8.17.4 Legal Agent Benchmark",
+          "level": 3,
+          "page": 294
+        },
+        {
+          "title": "8.17.5 MCP Atlas",
+          "level": 3,
+          "page": 295
+        },
+        {
+          "title": "8.17.6 Vending-Bench",
+          "level": 3,
+          "page": 295
+        },
+        {
+          "title": "8.17.7 GDPval-AA",
+          "level": 3,
+          "page": 296
+        },
+        {
+          "title": "8.17.8 Toolathlon",
+          "level": 3,
+          "page": 296
+        },
+        {
+          "title": "8.17.9 AutomationBench",
+          "level": 3,
+          "page": 297
+        },
+        {
+          "title": "8.18 Healthcare",
+          "level": 2,
+          "page": 299
+        },
+        {
+          "title": "8.18.1 HealthBench results",
+          "level": 3,
+          "page": 299
+        },
+        {
+          "title": "8.18.2 HealthBench Professional results",
+          "level": 3,
+          "page": 299
+        },
+        {
+          "title": "8.18.3 HealthAdminBench results",
+          "level": 3,
+          "page": 300
+        },
+        {
+          "title": "8.19 Multilingual performance",
+          "level": 2,
+          "page": 301
+        },
+        {
+          "title": "8.19.1 GMMLU results",
+          "level": 3,
+          "page": 302
+        },
+        {
+          "title": "8.19.2 MILU results",
+          "level": 3,
+          "page": 303
+        },
+        {
+          "title": "8.19.3 INCLUDE results",
+          "level": 3,
+          "page": 304
+        },
+        {
+          "title": "8.20 Life sciences capabilities",
+          "level": 2,
+          "page": 304
+        },
+        {
+          "title": "8.20.1 BioMysteryBench",
+          "level": 3,
+          "page": 305
+        },
+        {
+          "title": "8.20.2 LatchBio Bioinformatics",
+          "level": 3,
+          "page": 305
+        },
+        {
+          "title": "8.20.3 Structural biology, open-ended",
+          "level": 3,
+          "page": 305
+        },
+        {
+          "title": "8.20.4 ProteinGym Hard",
+          "level": 3,
+          "page": 306
+        },
+        {
+          "title": "8.20.5 Organic chemistry",
+          "level": 3,
+          "page": 306
+        },
+        {
+          "title": "8.20.6 Protocol troubleshooting",
+          "level": 3,
+          "page": 306
+        },
+        {
+          "title": "8.20.7 LABBench2",
+          "level": 3,
+          "page": 306
+        }
+      ]
+    },
+    {
+      "title": "9 Appendix",
+      "slug": "10-appendix",
+      "file": "chapters/10-appendix.md",
+      "pdf_pages": {
+        "start": 309,
+        "end": 319
+      },
+      "page_count": 11,
+      "figures_count": 0,
+      "subsections": [
+        {
+          "title": "9.1 Per-question automated welfare interview results",
+          "level": 2,
+          "page": 309
+        },
+        {
+          "title": "9.2 Blocklist used for Humanity’s Last Exam",
+          "level": 2,
+          "page": 318
+        }
+      ]
+    }
+  ],
+  "figures_index": [
+    {
+      "filename": "fig_001_00_2048x230.png",
+      "path": "figures/fig_001_00_2048x230.png",
+      "pdf_page": 1,
+      "chapter": "00-cover",
+      "dimensions": {
+        "width": 2048,
+        "height": 230
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_026_00_2000x975.png",
+      "path": "figures/fig_026_00_2000x975.png",
+      "pdf_page": 26,
+      "chapter": "03-rsp-evaluations",
+      "dimensions": {
+        "width": 2000,
+        "height": 975
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_026_01_2000x975.png",
+      "path": "figures/fig_026_01_2000x975.png",
+      "pdf_page": 26,
+      "chapter": "03-rsp-evaluations",
+      "dimensions": {
+        "width": 2000,
+        "height": 975
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_030_00_1896x2048.png",
+      "path": "figures/fig_030_00_1896x2048.png",
+      "pdf_page": 30,
+      "chapter": "03-rsp-evaluations",
+      "dimensions": {
+        "width": 1896,
+        "height": 2048
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_031_00_1896x2048.png",
+      "path": "figures/fig_031_00_1896x2048.png",
+      "pdf_page": 31,
+      "chapter": "03-rsp-evaluations",
+      "dimensions": {
+        "width": 1896,
+        "height": 2048
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_033_00_2000x1160.png",
+      "path": "figures/fig_033_00_2000x1160.png",
+      "pdf_page": 33,
+      "chapter": "03-rsp-evaluations",
+      "dimensions": {
+        "width": 2000,
+        "height": 1160
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_047_00_2000x1500.png",
+      "path": "figures/fig_047_00_2000x1500.png",
+      "pdf_page": 47,
+      "chapter": "03-rsp-evaluations",
+      "dimensions": {
+        "width": 2000,
+        "height": 1500
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_050_00_2000x1200.png",
+      "path": "figures/fig_050_00_2000x1200.png",
+      "pdf_page": 50,
+      "chapter": "03-rsp-evaluations",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_062_00_2048x1146.png",
+      "path": "figures/fig_062_00_2048x1146.png",
+      "pdf_page": 62,
+      "chapter": "04-cyber",
+      "dimensions": {
+        "width": 2048,
+        "height": 1146
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_063_00_2000x1120.png",
+      "path": "figures/fig_063_00_2000x1120.png",
+      "pdf_page": 63,
+      "chapter": "04-cyber",
+      "dimensions": {
+        "width": 2000,
+        "height": 1120
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_064_00_2000x1120.png",
+      "path": "figures/fig_064_00_2000x1120.png",
+      "pdf_page": 64,
+      "chapter": "04-cyber",
+      "dimensions": {
+        "width": 2000,
+        "height": 1120
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_069_00_2048x1152.png",
+      "path": "figures/fig_069_00_2048x1152.png",
+      "pdf_page": 69,
+      "chapter": "04-cyber",
+      "dimensions": {
+        "width": 2048,
+        "height": 1152
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_074_00_2048x661.png",
+      "path": "figures/fig_074_00_2048x661.png",
+      "pdf_page": 74,
+      "chapter": "05-safeguards-harmlessness",
+      "dimensions": {
+        "width": 2048,
+        "height": 661
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_074_01_2048x612.png",
+      "path": "figures/fig_074_01_2048x612.png",
+      "pdf_page": 74,
+      "chapter": "05-safeguards-harmlessness",
+      "dimensions": {
+        "width": 2048,
+        "height": 612
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_074_02_2048x612.png",
+      "path": "figures/fig_074_02_2048x612.png",
+      "pdf_page": 74,
+      "chapter": "05-safeguards-harmlessness",
+      "dimensions": {
+        "width": 2048,
+        "height": 612
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_074_03_2048x568.png",
+      "path": "figures/fig_074_03_2048x568.png",
+      "pdf_page": 74,
+      "chapter": "05-safeguards-harmlessness",
+      "dimensions": {
+        "width": 2048,
+        "height": 568
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_084_00_2000x1025.png",
+      "path": "figures/fig_084_00_2000x1025.png",
+      "pdf_page": 84,
+      "chapter": "05-safeguards-harmlessness",
+      "dimensions": {
+        "width": 2000,
+        "height": 1025
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_093_00_2000x1280.png",
+      "path": "figures/fig_093_00_2000x1280.png",
+      "pdf_page": 93,
+      "chapter": "06-agentic-safety",
+      "dimensions": {
+        "width": 2000,
+        "height": 1280
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_111_00_1875x2048.png",
+      "path": "figures/fig_111_00_1875x2048.png",
+      "pdf_page": 111,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 1875,
+        "height": 2048
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_112_00_1875x2048.png",
+      "path": "figures/fig_112_00_1875x2048.png",
+      "pdf_page": 112,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 1875,
+        "height": 2048
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_113_00_2048x739.png",
+      "path": "figures/fig_113_00_2048x739.png",
+      "pdf_page": 113,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2048,
+        "height": 739
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_115_00_2000x852.png",
+      "path": "figures/fig_115_00_2000x852.png",
+      "pdf_page": 115,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 852
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_116_00_1875x2048.png",
+      "path": "figures/fig_116_00_1875x2048.png",
+      "pdf_page": 116,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 1875,
+        "height": 2048
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_119_00_1875x2048.png",
+      "path": "figures/fig_119_00_1875x2048.png",
+      "pdf_page": 119,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 1875,
+        "height": 2048
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_122_00_2000x1519.png",
+      "path": "figures/fig_122_00_2000x1519.png",
+      "pdf_page": 122,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1519
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_124_00_1875x2048.png",
+      "path": "figures/fig_124_00_1875x2048.png",
+      "pdf_page": 124,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 1875,
+        "height": 2048
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_126_00_1875x2048.png",
+      "path": "figures/fig_126_00_1875x2048.png",
+      "pdf_page": 126,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 1875,
+        "height": 2048
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_127_00_1875x2048.png",
+      "path": "figures/fig_127_00_1875x2048.png",
+      "pdf_page": 127,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 1875,
+        "height": 2048
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_128_00_2000x983.png",
+      "path": "figures/fig_128_00_2000x983.png",
+      "pdf_page": 128,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 983
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_129_00_2000x1587.png",
+      "path": "figures/fig_129_00_2000x1587.png",
+      "pdf_page": 129,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1587
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_135_00_2000x1306.png",
+      "path": "figures/fig_135_00_2000x1306.png",
+      "pdf_page": 135,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1306
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_139_00_1687x2048.png",
+      "path": "figures/fig_139_00_1687x2048.png",
+      "pdf_page": 139,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 1687,
+        "height": 2048
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_141_00_2000x1300.png",
+      "path": "figures/fig_141_00_2000x1300.png",
+      "pdf_page": 141,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1300
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_142_00_2000x1900.png",
+      "path": "figures/fig_142_00_2000x1900.png",
+      "pdf_page": 142,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1900
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_143_00_2000x1100.png",
+      "path": "figures/fig_143_00_2000x1100.png",
+      "pdf_page": 143,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1100
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_144_00_2000x1200.png",
+      "path": "figures/fig_144_00_2000x1200.png",
+      "pdf_page": 144,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_145_00_2000x1100.png",
+      "path": "figures/fig_145_00_2000x1100.png",
+      "pdf_page": 145,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1100
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_146_00_2000x1040.png",
+      "path": "figures/fig_146_00_2000x1040.png",
+      "pdf_page": 146,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1040
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_147_00_2000x1100.png",
+      "path": "figures/fig_147_00_2000x1100.png",
+      "pdf_page": 147,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1100
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_148_00_2000x1100.png",
+      "path": "figures/fig_148_00_2000x1100.png",
+      "pdf_page": 148,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1100
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_150_00_2048x1022.png",
+      "path": "figures/fig_150_00_2048x1022.png",
+      "pdf_page": 150,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2048,
+        "height": 1022
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_150_01_2048x676.png",
+      "path": "figures/fig_150_01_2048x676.png",
+      "pdf_page": 150,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2048,
+        "height": 676
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_150_02_2048x676.png",
+      "path": "figures/fig_150_02_2048x676.png",
+      "pdf_page": 150,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2048,
+        "height": 676
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_151_00_1232x88.png",
+      "path": "figures/fig_151_00_1232x88.png",
+      "pdf_page": 151,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 1232,
+        "height": 88
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_151_01_2048x747.png",
+      "path": "figures/fig_151_01_2048x747.png",
+      "pdf_page": 151,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2048,
+        "height": 747
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_152_00_2000x1200.png",
+      "path": "figures/fig_152_00_2000x1200.png",
+      "pdf_page": 152,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_154_00_2000x1160.png",
+      "path": "figures/fig_154_00_2000x1160.png",
+      "pdf_page": 154,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1160
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_155_00_2000x1200.png",
+      "path": "figures/fig_155_00_2000x1200.png",
+      "pdf_page": 155,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_156_00_2000x1200.png",
+      "path": "figures/fig_156_00_2000x1200.png",
+      "pdf_page": 156,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_157_00_2000x1160.png",
+      "path": "figures/fig_157_00_2000x1160.png",
+      "pdf_page": 157,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1160
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_159_00_2000x1600.png",
+      "path": "figures/fig_159_00_2000x1600.png",
+      "pdf_page": 159,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1600
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_160_00_2000x1380.png",
+      "path": "figures/fig_160_00_2000x1380.png",
+      "pdf_page": 160,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1380
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_162_00_2000x1300.png",
+      "path": "figures/fig_162_00_2000x1300.png",
+      "pdf_page": 162,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1300
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_164_00_2000x1216.png",
+      "path": "figures/fig_164_00_2000x1216.png",
+      "pdf_page": 164,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1216
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_165_00_2000x1546.png",
+      "path": "figures/fig_165_00_2000x1546.png",
+      "pdf_page": 165,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1546
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_166_00_2000x2014.png",
+      "path": "figures/fig_166_00_2000x2014.png",
+      "pdf_page": 166,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 2014
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_167_00_2000x1754.png",
+      "path": "figures/fig_167_00_2000x1754.png",
+      "pdf_page": 167,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1754
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_168_00_2000x1232.png",
+      "path": "figures/fig_168_00_2000x1232.png",
+      "pdf_page": 168,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1232
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_169_00_2000x1908.png",
+      "path": "figures/fig_169_00_2000x1908.png",
+      "pdf_page": 169,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1908
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_170_00_2000x1376.png",
+      "path": "figures/fig_170_00_2000x1376.png",
+      "pdf_page": 170,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1376
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_171_00_2000x1744.png",
+      "path": "figures/fig_171_00_2000x1744.png",
+      "pdf_page": 171,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1744
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_173_00_2000x1600.png",
+      "path": "figures/fig_173_00_2000x1600.png",
+      "pdf_page": 173,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1600
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_174_00_2000x1200.png",
+      "path": "figures/fig_174_00_2000x1200.png",
+      "pdf_page": 174,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_175_00_2000x1400.png",
+      "path": "figures/fig_175_00_2000x1400.png",
+      "pdf_page": 175,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1400
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_176_00_2000x919.png",
+      "path": "figures/fig_176_00_2000x919.png",
+      "pdf_page": 176,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 919
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_178_00_2000x1400.png",
+      "path": "figures/fig_178_00_2000x1400.png",
+      "pdf_page": 178,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1400
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_179_00_2000x1200.png",
+      "path": "figures/fig_179_00_2000x1200.png",
+      "pdf_page": 179,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_180_00_2000x1200.png",
+      "path": "figures/fig_180_00_2000x1200.png",
+      "pdf_page": 180,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_181_00_2000x1800.png",
+      "path": "figures/fig_181_00_2000x1800.png",
+      "pdf_page": 181,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1800
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_186_00_2000x1280.png",
+      "path": "figures/fig_186_00_2000x1280.png",
+      "pdf_page": 186,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1280
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_188_00_2000x1880.png",
+      "path": "figures/fig_188_00_2000x1880.png",
+      "pdf_page": 188,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1880
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_189_00_2000x1000.png",
+      "path": "figures/fig_189_00_2000x1000.png",
+      "pdf_page": 189,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1000
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_190_00_2000x1560.png",
+      "path": "figures/fig_190_00_2000x1560.png",
+      "pdf_page": 190,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1560
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_191_00_2000x1240.png",
+      "path": "figures/fig_191_00_2000x1240.png",
+      "pdf_page": 191,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1240
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_193_00_2000x1736.png",
+      "path": "figures/fig_193_00_2000x1736.png",
+      "pdf_page": 193,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1736
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_194_00_2000x1736.png",
+      "path": "figures/fig_194_00_2000x1736.png",
+      "pdf_page": 194,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1736
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_195_00_2048x1667.png",
+      "path": "figures/fig_195_00_2048x1667.png",
+      "pdf_page": 195,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2048,
+        "height": 1667
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_201_00_2048x2040.png",
+      "path": "figures/fig_201_00_2048x2040.png",
+      "pdf_page": 201,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2048,
+        "height": 2040
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_202_00_2048x807.png",
+      "path": "figures/fig_202_00_2048x807.png",
+      "pdf_page": 202,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2048,
+        "height": 807
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_203_00_2000x1280.png",
+      "path": "figures/fig_203_00_2000x1280.png",
+      "pdf_page": 203,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1280
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_204_00_2000x1400.png",
+      "path": "figures/fig_204_00_2000x1400.png",
+      "pdf_page": 204,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1400
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_205_00_2000x1320.png",
+      "path": "figures/fig_205_00_2000x1320.png",
+      "pdf_page": 205,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1320
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_207_00_2000x1200.png",
+      "path": "figures/fig_207_00_2000x1200.png",
+      "pdf_page": 207,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_208_00_2000x1200.png",
+      "path": "figures/fig_208_00_2000x1200.png",
+      "pdf_page": 208,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_210_00_2000x1200.png",
+      "path": "figures/fig_210_00_2000x1200.png",
+      "pdf_page": 210,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_211_00_2000x1300.png",
+      "path": "figures/fig_211_00_2000x1300.png",
+      "pdf_page": 211,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1300
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_212_00_2000x1150.png",
+      "path": "figures/fig_212_00_2000x1150.png",
+      "pdf_page": 212,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1150
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_213_00_2000x1100.png",
+      "path": "figures/fig_213_00_2000x1100.png",
+      "pdf_page": 213,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 1100
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_214_00_2000x2000.png",
+      "path": "figures/fig_214_00_2000x2000.png",
+      "pdf_page": 214,
+      "chapter": "07-alignment-assessment",
+      "dimensions": {
+        "width": 2000,
+        "height": 2000
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_222_00_2000x1734.png",
+      "path": "figures/fig_222_00_2000x1734.png",
+      "pdf_page": 222,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 1734
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_225_00_2000x1905.png",
+      "path": "figures/fig_225_00_2000x1905.png",
+      "pdf_page": 225,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 1905
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_226_00_2000x808.png",
+      "path": "figures/fig_226_00_2000x808.png",
+      "pdf_page": 226,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 808
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_228_00_2000x827.png",
+      "path": "figures/fig_228_00_2000x827.png",
+      "pdf_page": 228,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 827
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_233_00_1906x1260.png",
+      "path": "figures/fig_233_00_1906x1260.png",
+      "pdf_page": 233,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 1906,
+        "height": 1260
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_234_00_1914x1914.png",
+      "path": "figures/fig_234_00_1914x1914.png",
+      "pdf_page": 234,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 1914,
+        "height": 1914
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_237_00_1970x1882.png",
+      "path": "figures/fig_237_00_1970x1882.png",
+      "pdf_page": 237,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 1970,
+        "height": 1882
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_238_00_2000x1260.png",
+      "path": "figures/fig_238_00_2000x1260.png",
+      "pdf_page": 238,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 1260
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_239_00_2004x1538.png",
+      "path": "figures/fig_239_00_2004x1538.png",
+      "pdf_page": 239,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2004,
+        "height": 1538
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_241_00_2000x1200.png",
+      "path": "figures/fig_241_00_2000x1200.png",
+      "pdf_page": 241,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_242_00_1954x1478.png",
+      "path": "figures/fig_242_00_1954x1478.png",
+      "pdf_page": 242,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 1954,
+        "height": 1478
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_243_00_2048x1126.png",
+      "path": "figures/fig_243_00_2048x1126.png",
+      "pdf_page": 243,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2048,
+        "height": 1126
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_246_00_2000x726.png",
+      "path": "figures/fig_246_00_2000x726.png",
+      "pdf_page": 246,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 726
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_246_01_2000x1009.png",
+      "path": "figures/fig_246_01_2000x1009.png",
+      "pdf_page": 246,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 1009
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_247_00_2000x1240.png",
+      "path": "figures/fig_247_00_2000x1240.png",
+      "pdf_page": 247,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 1240
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_249_00_2000x844.png",
+      "path": "figures/fig_249_00_2000x844.png",
+      "pdf_page": 249,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 844
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_250_00_1216x56.png",
+      "path": "figures/fig_250_00_1216x56.png",
+      "pdf_page": 250,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 1216,
+        "height": 56
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_250_01_2000x577.png",
+      "path": "figures/fig_250_01_2000x577.png",
+      "pdf_page": 250,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 577
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_250_02_2000x589.png",
+      "path": "figures/fig_250_02_2000x589.png",
+      "pdf_page": 250,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 589
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_250_03_2000x595.png",
+      "path": "figures/fig_250_03_2000x595.png",
+      "pdf_page": 250,
+      "chapter": "08-model-welfare",
+      "dimensions": {
+        "width": 2000,
+        "height": 595
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_255_00_2000x1200.png",
+      "path": "figures/fig_255_00_2000x1200.png",
+      "pdf_page": 255,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_257_00_2000x1200.png",
+      "path": "figures/fig_257_00_2000x1200.png",
+      "pdf_page": 257,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_258_00_2000x1200.png",
+      "path": "figures/fig_258_00_2000x1200.png",
+      "pdf_page": 258,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_260_00_2000x1300.png",
+      "path": "figures/fig_260_00_2000x1300.png",
+      "pdf_page": 260,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1300
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_261_00_2000x1200.png",
+      "path": "figures/fig_261_00_2000x1200.png",
+      "pdf_page": 261,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_263_00_2000x1200.png",
+      "path": "figures/fig_263_00_2000x1200.png",
+      "pdf_page": 263,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_264_00_2000x1200.png",
+      "path": "figures/fig_264_00_2000x1200.png",
+      "pdf_page": 264,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_265_00_2000x1240.png",
+      "path": "figures/fig_265_00_2000x1240.png",
+      "pdf_page": 265,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1240
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_266_00_2000x1240.png",
+      "path": "figures/fig_266_00_2000x1240.png",
+      "pdf_page": 266,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1240
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_267_00_2000x1200.png",
+      "path": "figures/fig_267_00_2000x1200.png",
+      "pdf_page": 267,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_267_01_2000x1200.png",
+      "path": "figures/fig_267_01_2000x1200.png",
+      "pdf_page": 267,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_268_00_2000x1200.png",
+      "path": "figures/fig_268_00_2000x1200.png",
+      "pdf_page": 268,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_269_00_2000x1130.png",
+      "path": "figures/fig_269_00_2000x1130.png",
+      "pdf_page": 269,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1130
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_270_00_2000x1200.png",
+      "path": "figures/fig_270_00_2000x1200.png",
+      "pdf_page": 270,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_271_00_2000x1200.png",
+      "path": "figures/fig_271_00_2000x1200.png",
+      "pdf_page": 271,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_272_00_2000x1400.png",
+      "path": "figures/fig_272_00_2000x1400.png",
+      "pdf_page": 272,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1400
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_274_00_2000x1400.png",
+      "path": "figures/fig_274_00_2000x1400.png",
+      "pdf_page": 274,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1400
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_275_00_2000x1300.png",
+      "path": "figures/fig_275_00_2000x1300.png",
+      "pdf_page": 275,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1300
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_276_00_2000x1400.png",
+      "path": "figures/fig_276_00_2000x1400.png",
+      "pdf_page": 276,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1400
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_277_00_2000x1400.png",
+      "path": "figures/fig_277_00_2000x1400.png",
+      "pdf_page": 277,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1400
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_280_00_2000x1200.png",
+      "path": "figures/fig_280_00_2000x1200.png",
+      "pdf_page": 280,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_281_00_2000x1200.png",
+      "path": "figures/fig_281_00_2000x1200.png",
+      "pdf_page": 281,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_282_00_2000x1200.png",
+      "path": "figures/fig_282_00_2000x1200.png",
+      "pdf_page": 282,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_283_00_2000x1400.png",
+      "path": "figures/fig_283_00_2000x1400.png",
+      "pdf_page": 283,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1400
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_284_00_2000x1200.png",
+      "path": "figures/fig_284_00_2000x1200.png",
+      "pdf_page": 284,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_285_00_2000x1200.png",
+      "path": "figures/fig_285_00_2000x1200.png",
+      "pdf_page": 285,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_286_00_2000x1200.png",
+      "path": "figures/fig_286_00_2000x1200.png",
+      "pdf_page": 286,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_287_00_2000x1200.png",
+      "path": "figures/fig_287_00_2000x1200.png",
+      "pdf_page": 287,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_288_00_2000x1200.png",
+      "path": "figures/fig_288_00_2000x1200.png",
+      "pdf_page": 288,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_289_00_2000x1200.png",
+      "path": "figures/fig_289_00_2000x1200.png",
+      "pdf_page": 289,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_291_00_2000x1200.png",
+      "path": "figures/fig_291_00_2000x1200.png",
+      "pdf_page": 291,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_293_00_2000x809.png",
+      "path": "figures/fig_293_00_2000x809.png",
+      "pdf_page": 293,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 809
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_294_00_2000x1200.png",
+      "path": "figures/fig_294_00_2000x1200.png",
+      "pdf_page": 294,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_298_00_2000x1040.png",
+      "path": "figures/fig_298_00_2000x1040.png",
+      "pdf_page": 298,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1040
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_298_01_2000x1200.png",
+      "path": "figures/fig_298_01_2000x1200.png",
+      "pdf_page": 298,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_299_00_2000x1200.png",
+      "path": "figures/fig_299_00_2000x1200.png",
+      "pdf_page": 299,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_300_00_2000x1200.png",
+      "path": "figures/fig_300_00_2000x1200.png",
+      "pdf_page": 300,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_301_00_2000x1200.png",
+      "path": "figures/fig_301_00_2000x1200.png",
+      "pdf_page": 301,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_302_00_2000x1200.png",
+      "path": "figures/fig_302_00_2000x1200.png",
+      "pdf_page": 302,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_303_00_2000x1200.png",
+      "path": "figures/fig_303_00_2000x1200.png",
+      "pdf_page": 303,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_304_00_2000x1200.png",
+      "path": "figures/fig_304_00_2000x1200.png",
+      "pdf_page": 304,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_307_00_1754x2048.png",
+      "path": "figures/fig_307_00_1754x2048.png",
+      "pdf_page": 307,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 1754,
+        "height": 2048
+      },
+      "format": "png"
+    },
+    {
+      "filename": "fig_308_00_2000x1200.png",
+      "path": "figures/fig_308_00_2000x1200.png",
+      "pdf_page": 308,
+      "chapter": "09-capabilities",
+      "dimensions": {
+        "width": 2000,
+        "height": 1200
+      },
+      "format": "png"
+    }
+  ],
+  "key_topics": [
+    "RSP evaluations (chemical, biological, autonomy risks)",
+    "Cyber capabilities (ExploitBench, OSS-Fuzz, CyberGym, Firefox 147)",
+    "Safeguards and harmlessness (harmful requests, child safety, bias)",
+    "Agentic safety (malicious use, prompt injection)",
+    "Alignment assessment (behavioral audits, honesty, grader awareness, welfare)",
+    "Model welfare assessment (perception of circumstances, preferences)",
+    "Capabilities benchmarks (SWE-bench, GPQA, math, multimodal, multi-agent)",
+    "Appendix (welfare interview results, HLE blocklist)"
+  ],
+  "cross_references": {
+    "RSP": {
+      "chapter": "03-rsp-evaluations",
+      "pages": "15-57"
+    },
+    "Cyber": {
+      "chapter": "04-cyber",
+      "pages": "58-70"
+    },
+    "Safeguards": {
+      "chapter": "05-safeguards-harmlessness",
+      "pages": "71-87"
+    },
+    "Agentic Safety": {
+      "chapter": "06-agentic-safety",
+      "pages": "88-98"
+    },
+    "Alignment": {
+      "chapter": "07-alignment-assessment",
+      "pages": "99-217"
+    },
+    "Welfare": {
+      "chapter": "08-model-welfare",
+      "pages": "218-251"
+    },
+    "Capabilities": {
+      "chapter": "09-capabilities",
+      "pages": "252-308"
+    },
+    "Appendix": {
+      "chapter": "10-appendix",
+      "pages": "309-319"
+    }
+  }
+}
