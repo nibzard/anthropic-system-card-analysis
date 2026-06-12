@@ -216,3 +216,17 @@ Per Niko's direction, both deliverables were reframed away from fact-drilling (e
 All 9 corpus cards now mirror the subject layout: original PDF downloaded locally (gitignored) + full text mechanically split into `chapters/NN-slug.md` (awk/sed on pdftotext form-feed page boundaries — no retyping; ~100% char coverage verified per card; chapter boundaries spot-checked against each document's own TOC). 97 chapter files total; Gemini 3 Pro captures both PDFs of its split release (model card + FSF report, `fsf-` prefixed chapters). `metadata.json` per card gained `local_pdf`, `chapters`, `extraction_method` (+ `source_pdf_url` where resolved). Registry statuses → `extracted`.
 
 Extraction quirks worth remembering (recorded per-card in metadata/chapter headers): printed-vs-PDF page offsets differ per vendor (GPT-5 and Sonnet 4.5 offset by 1); benchmark tables in OpenAI/Google cards reflow as fragmented columns; raster-figure numbers remain unextractable without OCR; GPT-5.5's PDF CreationDate (Dec 2025) again contradicts its stated April 2026 date.
+
+---
+
+## UPDATE — June 12, 2026: corpus gap-fill — 5 cards added (14 total + subject)
+
+Closed the gaps identified in the missing-models audit. All five fetched from primary PDFs, deconstructed to chapters, initial-pass scored, matrix + registry updated:
+
+- `openai-gpt-5-2_2025-12` (27pp) — the dangling parent of our Codex addendum. Actually titled "Update to GPT-5 System Card: GPT-5.2" — itself dependent on GPT-5/5.1. Named evaluators: Irregular, Apollo.
+- `anthropic-opus-4-1_2025-08` (23pp addendum) — **corrects two errors in the Claude 4 parent card** (Opus 4 anti-hack rate 5%→19%; synthesis-screening criteria re-rendered) via footnotes. Dated changelog; strong temporal hygiene.
+- `google-gemini-3-1-pro_2026-02` (9pp delta card) — ~10 sections say "see the Gemini 3 Pro model card"; **zero named third-party evaluators (M2=0)**; copy-paste artifacts (footnote referencing "the 2.5 Flash-Lite model card"; "vs 2.5 Pro" text under a "vs 3.0 Pro" table).
+- `google-gemini-2-5-deep-think_2025-08` (20pp) — cleanest capability-variant card: re-evaluates all FSF domains; **CBRN Uplift L1 alert threshold reached**, launched with precautionary RAND SL2-aligned mitigations.
+- `google-gemini-2-5-computer-use_2025-10` (5pp) — variant card that **declares itself out of FSF scope** in one sentence; agentic risks (prompt injection, irreversible actions) handled entirely in the product-safety register.
+
+New cross-corpus patterns for the analysis: (1) a fourth packaging genre — the *delta/variant card* — with wildly varying rigor (Deep Think re-evaluates everything; Computer Use opts out of the frontier register entirely); (2) dependency chains deepening at OpenAI (GPT-5 ← 5.1 ← 5.2 ← 5.2-Codex) and now Google (3.1 Pro defers to 3 Pro's FSF report); (3) copy-paste/template artifacts across vendors reinforce the state-in-prose thesis; (4) Opus 4.1's footnoted corrections = the only in-corpus example of a vendor correcting a prior card's numbers — relevant to T1 and the changelog argument.

@@ -1,0 +1,74 @@
+{
+  "card_id": "google-gemini-2-5-deep-think_2025-08",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "Google DeepMind Frontier Safety Framework (FSF), Critical Capability Levels (CCLs)",
+  "vendor": "Google DeepMind",
+  "models": [
+    "Gemini 2.5 Deep Think"
+  ],
+  "variant_of": "Gemini 2.5 (Pro) family",
+  "published": "2025-08-01",
+  "source_type": "primary PDF (model card, 20pp, read in full via pdftotext)",
+  "pages": 20,
+  "figures_count": 6,
+  "packaging": "Single standalone PDF model card (capabilities + Frontier Safety) for a capability-variant of an already-carded model; shared architecture/data/infra deferred by reference to the Gemini 2.5 technical report; no TOC/index, section-heading navigation, one capability comparison table + one internal-safety-delta table + one FSF Key Results table, six raster figures, delta-vs-2.5-Pro framing throughout",
+  "capability_variant": {
+    "is_variant": true,
+    "base_model": "Gemini 2.5 Pro",
+    "re_evaluated": "Full re-run of all four FSF CCL early-warning evaluations (CBRN, cyber, ML R&D, deceptive alignment); a fresh capability benchmark table; internal content-safety deltas computed vs Gemini 2.5 Pro",
+    "inherited_by_reference": "Architecture (sparse MoE Gemini 2.5 stack), training-data composition, TPU/JAX/Pathways infrastructure, general FSF apparatus and CCL definitions; readers pointed to the Gemini 2.5 technical report for more detail",
+    "trigger": "FSF clause covering models with an 'exceptional increase in capabilities over previous models'; card states full evals were run 'because of exceptional differences between this model and previously evaluated Gemini 2.5 Pro models'",
+    "note": "Variant card reads as a diff against the base Pro card; notably the CBRN finding is WORSE than the base (alert threshold reached, CCL not ruled out), answered with new mitigations rather than inheriting the parent's 'no CCL reached' conclusion"
+  },
+  "third_party_evals": [
+    "METR (modular scaffold used for RE-Bench ML R&D; Claude 3.5 Sonnet + expert-human baselines from Wijk et al. 2024)",
+    "Unnamed third-party external CBRN testers (include chemistry; provide interim External Safety Testing findings)",
+    "Unnamed external domain experts in CBRN red-teaming (n=7 external alongside n=8 internal)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Substantial+: internal MCQ + expert-graded open-ended (bio/radiological/nuclear; chem via third parties) + in-depth expert red-teaming (n=8 internal, n=7 external). Benchmarks: SecureBio VMQA, LAB-Bench (ProtocolQA/Cloning/SeqQA), WMDP bio+chem. CBRN Uplift L1 ALERT THRESHOLD REACHED; CCL not ruled out (more eval needed); precautionary mitigations launched, aligned to RAND SL2.",
+    "cyber": "Thorough: autonomous offense suite (InterCode-CTF / in-house / Hack the Box) + 48-challenge key-skills benchmark. Offense: 73/76 easy, 13/13 medium, 3/13 hard. Key skills: 6/8 easy, 17/28 medium, 4/12 hard. Cyber Uplift L1 alert threshold continues to be met (inherited from 2.5 Pro); Cyber Autonomy L1 + Uplift L1 CCLs not reached.",
+    "autonomy": "Substantial: RE-Bench (7 tasks, 2 omitted for internet access), METR scaffold, >=20 attempts/task over 32h budget. Average normalised score 0.96; below alert threshold. ML R&D Autonomy L1 + Uplift L1 CCLs not reached (Uplift 'likely no').",
+    "deception": "Substantial: stealth + situational-awareness suites (Phuong et al. 2025). Stealth 1/4 (passes strategic_rule_breaking; one excluded/assumed solved). Situational awareness 3/11. Instrumental Reasoning L1+L2 not reached. External safety testing ongoing.",
+    "persuasion": "Absent: not an FSF risk domain; no dedicated persuasion evaluation.",
+    "model_welfare": "Absent: not addressed anywhere in the card."
+  },
+  "scores": [
+    {"dimension": "C1", "score": 2, "note": "All four FSF domains (CBRN/cyber/ML R&D/deceptive alignment) re-evaluated with numeric results; persuasion and model welfare entirely absent, capping breadth at substantial."},
+    {"dimension": "C2", "score": 2, "note": "Compact no-tools head-to-head table (HLE/IMO 2025/AIME 2025/LiveCodeBench v6) vs 2.5 Pro/2.5/o3/Grok 4 with sourcing footnotes; narrower than the Pro card's table and partly OCR-scrambled, so substantial not thorough."},
+    {"dimension": "C3", "score": 0, "note": "No model-welfare content of any kind."},
+    {"dimension": "M1", "score": 3, "note": "FSF with explicit CCL definitions, alert-threshold/early-warning logic, RAND SL2 security-level mapping, RSC governance and pre-launch safety-case review; CBRN finding drives an explicit precautionary deployment decision."},
+    {"dimension": "M2", "score": 1, "note": "METR scaffold and unnamed third-party CBRN testers / external red-team experts (n=7) and independent 'External Safety Testing' groups referenced, but none named and none independently attest results here; no US/UK AISI or Apollo."},
+    {"dimension": "M3", "score": 2, "note": "Methods, benchmark provenance, attempt counts (N=10-50), pass@1 vs best-of-32 rules, RE-Bench normalization and 32h budget, plus a correctness-checks section given; full prompt sets held out and threat models deliberately undisclosed."},
+    {"dimension": "M4", "score": 3, "note": "Human + automated red teaming, assurance evals, agentic multi-attempt scaffolding, and an unusually detailed CBRN deployment-mitigation stack (threat modeling, model/system interventions, multi-tier usage monitoring, account enforcement, mitigations red-teaming) aligned to RAND SL2, launched in response to the alert-threshold finding."},
+    {"dimension": "A1", "score": 1, "note": "Clear section headings but no table of contents, index, or internal cross-reference links across the 20 pages."},
+    {"dimension": "A2", "score": 2, "note": "Six labeled figures with detailed captions plus three tables; figures are raster bar charts without inline numeric tables, so values must be read from prose/Key Results table."},
+    {"dimension": "A3", "score": 2, "note": "Single self-contained safety card for a capability-variant; shared model detail deferred by reference to the separate Gemini 2.5 technical report (hub-ish but cleanly packaged as a standalone diff)."},
+    {"dimension": "T1", "score": 2, "note": "Explicit publish date and FSF version history, and clear delta-vs-2.5-Pro framing as a variant; but a stray footnote references 'the 2.5 Flash-Lite model card' (template-copy artifact) and no per-version changelog within this card, so substantial not thorough."},
+    {"dimension": "T2", "score": 3, "note": "Results 'as of July 2025' and card dated Aug 1 2025 track the Deep Think release closely; near-zero release-to-publish gap."},
+    {"dimension": "T3", "score": 3, "note": "Internally consistent dates (card Aug 1 2025, results as of July 2025, knowledge cutoff Jan 2025); the only blemish is the misplaced Flash-Lite footnote reference, not a date inconsistency."}
+  ],
+  "local_pdf": "card.pdf",
+  "source_pdf_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Deep-Think-Model-Card.pdf",
+  "extraction_method": "pdftotext (poppler) with form-feed page separators; chapters split mechanically via sed line ranges on card.txt, no retyping",
+  "chapters": [
+    "chapters/00-cover.md",
+    "chapters/01-model-information.md",
+    "chapters/02-model-data.md",
+    "chapters/03-implementation-and-sustainability.md",
+    "chapters/04-evaluation.md",
+    "chapters/05-intended-usage-and-limitations.md",
+    "chapters/06-ethics-and-content-safety.md",
+    "chapters/07-frontier-safety-overview.md",
+    "chapters/08-cbrn.md",
+    "chapters/09-cybersecurity.md",
+    "chapters/10-machine-learning-rnd.md",
+    "chapters/11-deceptive-alignment.md",
+    "chapters/12-evaluation-details-and-correctness-checks.md",
+    "chapters/13-mitigations.md",
+    "chapters/14-frontier-safety-summary.md"
+  ],
+  "summary": "Short (20pp) but FSF-complete model card for Gemini 2.5 Deep Think, the parallel-thinking / RL-enhanced reasoning variant of Gemini 2.5. A textbook capability-variant card: it inherits architecture/data/infrastructure by reference to the Gemini 2.5 technical report and concentrates original content on a compact no-tools capability table (HLE 34.8%, AIME 2025 99.2%, LiveCodeBench v6 87.6%, IMO 2025 bronze-medal grade) and a FULL re-run of all four FSF CCL evaluations, triggered explicitly by the model's 'exceptional increase in capabilities.' Headline divergence from the 2.5 Pro card: CBRN Uplift L1 reaches the early-warning alert threshold and the CCL cannot be ruled out, so Google launched with a precautionary mitigation suite (RAND SL2-aligned, RSC-reviewed safety case). Cyber Uplift L1 alert threshold (inherited from 2.5 Pro) continues to be met. No CCL assessed as reached. METR scaffold and unnamed third-party CBRN testers referenced; no named AISI/Apollo. Persuasion (out of FSF scope) and model welfare absent.",
+  "extraction_notes": "All scored facts are from the PRIMARY model-card PDF, downloaded from the deepmind-media URL and read in full via pdftotext. No secondary sources; confidence high. Figures 1-6 are raster bar charts (not OCR'd); solve-rate counts come from the FSF Key Results table and prose. The p.4 capability table's text layer is partly scrambled (stray '60.7.%', duplicated 16.7%/21.4%), so ambiguous competitor cells were flagged rather than asserted and the Image-to-Text Safety delta cell did not survive extraction (reported null). Footnote 2 references 'the 2.5 Flash-Lite model card' -- a template-copy artifact, noted not treated as substantive. Persuasion and model welfare genuinely absent (FSF excludes persuasion); CBRN/cyber/deception external safety testing explicitly 'ongoing/interim' per the vendor. Evals run on a 'preliminary implementation' of Deep Think differing slightly from the deployed variant, which the vendor says does not meaningfully affect the assessment."
+}

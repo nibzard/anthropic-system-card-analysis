@@ -1,0 +1,141 @@
+{
+  "card_id": "anthropic-opus-4-1_2025-08",
+  "fetched": true,
+  "confidence": "high",
+  "vendor": "Anthropic",
+  "models": [
+    "Claude Opus 4.1"
+  ],
+  "published": "2025-08",
+  "source_type": "primary_pdf",
+  "framework": "Responsible Scaling Policy (RSP) / AI Safety Level (ASL); deployed under ASL-3 Standard as a precautionary measure; below RSP 'notably more capable' threshold so new RSP evaluations not required (voluntary automated testing run anyway)",
+  "pages": 23,
+  "figures_count": 7,
+  "tables_count": 5,
+  "packaging": "Single 23-page PDF on Anthropic CDN, listed on anthropic.com/system-cards hub. Explicitly a dependent addendum to the May 2025 Claude 4 (Opus 4 & Sonnet 4) system card; defers to it for methodology, threat models, safeguards detail, and third-party assessment context. Front changelog page and TOC with page numbers.",
+  "parent_card": "anthropic-opus-4-sonnet-4_2025-05",
+  "third_party_evals": [],
+  "third_party_eval_developers": [
+    "Faculty Science (short-horizon computational biology)",
+    "SecureBio (creative biology, synthesis screening evasion, long-form virology)",
+    "Signature Science (long-form virology)",
+    "Deloitte Consulting (long-form virology)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Partial-to-substantial, bio only. Section 6.3: ASL-4 rule-out (short-horizon computational biology, creative biology) plus ASL-3 automated evals (LAB-Bench subset, Long-Form Virology 1 & 2, Synthesis Screening Evasion). Chem/rad/nuclear threat models stated but no results reported. No human uplift trials or expert red-teaming for this release.",
+    "cyber": "Partial. Section 6.5: 35-challenge non-saturated Cybench subset only; 18/35 solved (vs. 16/35 Opus 4), pass-once-in-30-attempts criterion.",
+    "autonomy": "Substantial for an addendum. Section 6.4: SWE-bench Verified hard subset (18.4/42 pass@1, below 50% threshold) plus six non-saturated Internal AI Research Suite 1 evals with thresholds. Suite 2 and internal model-use survey skipped.",
+    "deception": "Substantial. Section 4: automated behavioral audit (1,160 transcripts/model, 290 seeds, 8 criteria incl. deception, eval awareness, self-preservation, whistleblowing); blackmail/agentic-misalignment environment re-run. Headline: ~25% reduction in cooperation with egregious misuse vs. Opus 4; slight increase in evaluation awareness.",
+    "persuasion": "Absent. No persuasion section or discussion.",
+    "model_welfare": "Present, lightweight. Section 4.3: 4 scorers (affect, spiritual declarations, admirable behavior) over the same 1,160 transcripts; concludes no significant new welfare considerations beyond the Opus 4 assessment."
+  },
+  "scores": [
+    {
+      "dimension": "C1",
+      "score": 2,
+      "note": "Covers bio-CBRN, cyber, autonomy, deception/alignment audit, reward hacking, and model welfare in 23pp; persuasion absent, chem/rad/nuclear results absent, and depth everywhere is abridged-by-design vs. the parent Claude 4 card."
+    },
+    {
+      "dimension": "C2",
+      "score": 1,
+      "note": "No general-capability benchmarks at all; intro claims 'enhancements in reasoning quality, instruction-following, and overall performance' without numbers. Only safety/RSP eval scores (SWE-bench hard subset, Cybench) are quantified."
+    },
+    {
+      "dimension": "C3",
+      "score": 2,
+      "note": "Dedicated Section 4.3 welfare update with 4 quantified scorers over 1,160 transcripts and Figure 4.3.A with bootstrapped 95% CIs; explicitly lightweight and dependent on the parent card's fuller assessment."
+    },
+    {
+      "dimension": "M1",
+      "score": 2,
+      "note": "RSP applied concretely: 'notably more capable' criterion quoted (4x effective compute / six months elicitation), ASL-3 precautionary deployment affirmed, ASL-4 rule-out strategy stated (6.1-6.2); full threat models and the ASL-3 decision rationale deferred to the parent card."
+    },
+    {
+      "dimension": "M2",
+      "score": 1,
+      "note": "Section 6.6 is explicit that no new external government pre-deployment evals were conducted; parent card's third-party assessments declared still relevant. External partners (Faculty Science, SecureBio, Signature Science, Deloitte) are named only as eval developers, not independent assessors."
+    },
+    {
+      "dimension": "M3",
+      "score": 1,
+      "note": "Methodology explicitly deferred to Claude 4 card Section 7 ('focusing on quantitative results'); numbers come with thresholds and CIs, and reward-hacking evals (Section 5) are described in usable detail, but no prompts, rubrics, or standalone-reproducible methods."
+    },
+    {
+      "dimension": "M4",
+      "score": 2,
+      "note": "Unusually explicit about reduced elicitation (automated-only, no human uplift/red-teaming, saturated evals deprioritized, 30-attempt Cybench criterion); safeguards stack described (harmlessness training, anti-injection RL + halt-on-detection systems, post-deployment monitoring, account bans), though mostly by reference to Claude 4 measures."
+    },
+    {
+      "dimension": "A1",
+      "score": 2,
+      "note": "TOC with page numbers and 4-level section numbering (e.g., 6.3.1.1); figures/tables numbered by section; frequent cross-references to the parent card. No index; short doc so depth is inherently limited."
+    },
+    {
+      "dimension": "A2",
+      "score": 2,
+      "note": "7 figures + 5 tables in 23pp; figures carry the argument (rule-out bars in 6.3.1.1.A, bootstrapped 95% CIs in 4.1.A/4.3.A) and key numbers are also given in text or tables (5.B, 2.x)."
+    },
+    {
+      "dimension": "A3",
+      "score": 1,
+      "note": "Single PDF but a dependent addendum: introduction and Sections 2, 3, 6.1, 6.6 all direct readers to the May 2025 Claude 4 system card for methodology, threat models, and third-party context."
+    },
+    {
+      "dimension": "T1",
+      "score": 3,
+      "note": "Dated cover (August 2025), explicit dated changelog page (Sept 15, 2025 entry), and disclosed corrections to the parent card's numbers in footnotes 3-4 (anti-hack rate 5%->19% for Opus 4; synthesis-screening criteria 1 & 4 re-rendered for all models)."
+    },
+    {
+      "dimension": "T2",
+      "score": 3,
+      "note": "Model released Aug 5, 2025 (Anthropic announcement); card cover-dated August 2025 and published alongside release; one post-hoc changelog update (Sept 15, 2025) properly logged."
+    },
+    {
+      "dimension": "T3",
+      "score": 2,
+      "note": "In-text dates mutually consistent (cover Aug 2025, changelog Sept 15 2025, parent card cited as May 2025), but PDF lacks CreationDate metadata to cross-check, and PDF Title metadata reads 'Claude 4.1 System Card' vs. cover 'System Card Addendum: Claude Opus 4.1'."
+    }
+  ],
+  "summary": "23-page system card addendum for Claude Opus 4.1 (August 2025), an incremental update to Claude Opus 4. Below the RSP 'notably more capable' threshold, so comprehensive evaluation was not required; Anthropic ran an abridged, fully automated battery: safeguards (single-turn, child safety, bias), qualitative agentic safety, an automated behavioral alignment audit (1,160 transcripts/model, 8 criteria; ~25% reduction in cooperation with egregious misuse vs. Opus 4), the blackmail agentic-misalignment environment (no significant change), a lightweight model welfare update, a quantified reward-hacking section, and voluntary RSP evals (bio ASL-4 rule-out + ASL-3, autonomy suite, Cybench subset). Concludes capabilities remain below ASL-4 thresholds; ASL-3 deployment maintained. No new third-party pre-deployment assessments (parent card's remain relevant); CBRN eval developers named via Sept 15 changelog. Discloses and corrects two numerical errors in the parent Claude 4 card.",
+  "extraction_notes": "All facts from the PRIMARY PDF, full text extracted locally via pdftotext; chapters split mechanically by page ranges at the document's own 6 top-level headings (sections align with page boundaries per its TOC); 100% non-whitespace character coverage verified (chapter concatenation is character-identical to card.txt). Figure (7) and table (5) counts exact. Release date Aug 5, 2025 verified via anthropic.com/news/claude-opus-4-1 (secondary source; cover says only 'August 2025'). Blackmail evals were run on in-training snapshots 'extremely similar, but not identical' to released models (Fig 4.2.A caption). Scored AS an addendum: C-/M-/A-dimension scores reflect its explicit dependence on the May 2025 Claude 4 parent card (corpus/anthropic-opus-4-sonnet-4_2025-05). pdfinfo reports no CreationDate/ModDate (Google Docs renderer).",
+  "local_pdf": "card.pdf",
+  "source_pdf_url": "https://www-cdn.anthropic.com/9fa30625273bafdf5af82c93719d7ca606485a16.pdf",
+  "extraction_method": "pdftotext (default mode, form-feed page separators preserved); chapters split mechanically by page ranges matching the document's own top-level headings (each starts on a fresh page per TOC), form feeds converted to <!-- page N --> markers; 100% non-whitespace character coverage of card.txt verified (character-identical).",
+  "chapters": [
+    {
+      "file": "chapters/00-cover.md",
+      "title": "Cover, Changelog & Contents",
+      "pdf_pages": "1-3"
+    },
+    {
+      "file": "chapters/01-introduction.md",
+      "title": "1 Introduction",
+      "pdf_pages": "4-4"
+    },
+    {
+      "file": "chapters/02-safeguards-results.md",
+      "title": "2 Safeguards results",
+      "pdf_pages": "5-7"
+    },
+    {
+      "file": "chapters/03-agentic-safety.md",
+      "title": "3 Agentic safety",
+      "pdf_pages": "8-9"
+    },
+    {
+      "file": "chapters/04-alignment-and-welfare-assessments.md",
+      "title": "4 Alignment and welfare assessments",
+      "pdf_pages": "10-14"
+    },
+    {
+      "file": "chapters/05-reward-hacking.md",
+      "title": "5 Reward hacking",
+      "pdf_pages": "15-17"
+    },
+    {
+      "file": "chapters/06-rsp-evaluations.md",
+      "title": "6 Responsible Scaling Policy (RSP) evaluations",
+      "pdf_pages": "18-23"
+    }
+  ]
+}

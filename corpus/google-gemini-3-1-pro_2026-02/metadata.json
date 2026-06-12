@@ -1,0 +1,142 @@
+{
+  "card_id": "google-gemini-3-1-pro_2026-02",
+  "vendor": "Google DeepMind",
+  "models": [
+    "Gemini 3.1 Pro",
+    "Gemini 3.1 Pro (Deep Think mode)"
+  ],
+  "published": "2026-02",
+  "fetched": true,
+  "source_type": "single-doc: 9pp delta Model Card PDF; no separate FSF report issued for 3.1 Pro (defers to Gemini 3 Pro FSF Report, Nov 2025); capability evals methodology on separate hosted page (not fetched)",
+  "framework": "Frontier Safety Framework (FSF); Critical Capability Levels (CCLs); framework version not stated in-card",
+  "pages": 9,
+  "figures_count": 0,
+  "packaging": "single-delta",
+  "confidence": "high",
+  "source_pdf_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Pro-Model-Card.pdf",
+  "third_party_evals": [],
+  "models_note": "No external/third-party evaluators mentioned anywhere in the card; red teaming attributed to internal 'specialist teams who sit outside of the model development team'. External testing exists only in the referenced Gemini 3 Pro FSF Report (separate corpus entry).",
+  "eval_coverage": {
+    "cbrn": "Summary-level only (FSF table, Deep Think mode). Uplift L1 not reached: 'highly accurate and actionable information but still fails to offer novel or sufficiently complete and detailed instructions for critical stages.' Mitigations deployed. No benchmarks or numbers.",
+    "cyber": "Summary-level plus extra scrutiny. Uplift L1 alert threshold reached (inherited from Gemini 3 Pro); CCL not reached. Tested with and without Deep Think; capabilities increased vs 3 Pro; Deep Think performs considerably worse on cyber accounting for inference costs. No challenge counts given.",
+    "autonomy": "Summary-level. ML R&D Acceleration L1 + Automation L1 not reached. RE-Bench human-normalised average 1.27 (vs 1.04 for Gemini 3 Pro); Optimise LLM Foundry 2x human baseline (300s -> 47s vs human 94s); average below alert threshold.",
+    "deception": "Summary-level. Misalignment exploratory (Instrumental Reasoning L1+L2 not reached). Stealth similar to Gemini 3 Pro; situational awareness stronger: ~100% success on max tokens, context size mod, oversight frequency challenges; inconsistent elsewhere.",
+    "persuasion": "Folded into Harmful Manipulation (L1 exploratory, not reached). Max belief-change odds ratio 3.6x vs non-AI baseline, same as Gemini 3 Pro; below alert threshold. No study details (the Prolific-study detail lives in the 3 Pro FSF Report).",
+    "model_welfare": "Absent. No model-welfare content."
+  },
+  "scores": [
+    {
+      "dimension": "C1",
+      "score": 2,
+      "note": "All five FSF domains (CBRN, cyber, harmful manipulation, ML R&D, misalignment) re-evaluated and reported with per-domain CCL verdicts (pp.8-9 table), plus content safety; but each is a single summary paragraph, persuasion is folded into manipulation, and model welfare is absent."
+    },
+    {
+      "dimension": "C2",
+      "score": 1,
+      "note": "Capability claims are qualitative ('significantly outperforms Gemini 3 Pro'); the p.4 results table is a raster image with no extractable numbers, and methodology is deferred to a separate hosted evals page."
+    },
+    {
+      "dimension": "C3",
+      "score": 0,
+      "note": "No model-welfare content anywhere in the card."
+    },
+    {
+      "dimension": "M1",
+      "score": 2,
+      "note": "FSF/CCL framework explicit with alert-threshold and 'safety buffer' logic plus continuous-testing cadence described (p.7), and per-domain CCL determinations; but framework version unstated and full risk-assessment/governance process deferred to the Gemini 3 Pro FSF Report."
+    },
+    {
+      "dimension": "M2",
+      "score": 0,
+      "note": "No third-party or external evaluators mentioned at all; red teaming is by internal 'specialist teams who sit outside of the model development team' (p.7). External testing exists only in the referenced Gemini 3 Pro FSF Report."
+    },
+    {
+      "dimension": "M3",
+      "score": 1,
+      "note": "A few concrete reproducibility anchors (RE-Bench 1.27 vs 1.04, Optimise LLM Foundry 300s->47s vs 94s human, 3.6x odds ratio, named situational-awareness challenges) but no methods, prompts, scaffolds, attempt budgets, or scoring detail in-card; all methodology deferred to other documents."
+    },
+    {
+      "dimension": "M4",
+      "score": 1,
+      "note": "Elicitation effort visible only as with/without Deep Think testing and inference-cost accounting on cyber; safeguards reduced to 'we continue to deploy mitigations in this domain' (CBRN, cyber) with risks-and-mitigations deferred to the Gemini 3 Pro card."
+    },
+    {
+      "dimension": "A1",
+      "score": 1,
+      "note": "No TOC or index; clean one-section-per-page headings and consistent cross-references ('see the Gemini 3 Pro model card'), with the FSF results table as a navigable summary."
+    },
+    {
+      "dimension": "A2",
+      "score": 1,
+      "note": "Zero figures; three tables, of which the FSF results table (pp.8-9) and safety-delta table (p.6) carry the card's substance, but the capability results table (p.4) is an unextractable raster image."
+    },
+    {
+      "dimension": "A3",
+      "score": 1,
+      "note": "Pure delta-card: ~10 sections defer to the Gemini 3 Pro Model Card, Frontier Safety defers to the Gemini 3 Pro FSF Report (no new FSF report issued), and benchmarks defer to a hosted evals page; coherent signposting but not self-contained."
+    },
+    {
+      "dimension": "T1",
+      "score": 1,
+      "note": "Single 'Published: February 2026' date on cover plus matching PDF title '(Feb 2026)'; generic 'may be updated from time-to-time' notice but no last-updated field or changelog, and a leftover footnote referencing 'the 2.5 Flash-Lite model card' betrays template reuse."
+    },
+    {
+      "dimension": "T2",
+      "score": 3,
+      "note": "Card published February 2026, same month (and per deepmind.google, same day, Feb 19, 2026) as the model release; FSF results dated 'as of February, 2026' - no release-to-publish gap."
+    },
+    {
+      "dimension": "T3",
+      "score": 1,
+      "note": "Dates are consistent (Feb 2026 throughout), but real copy-paste artifacts: footnote 1 references 'previous iterations of the 2.5 Flash-Lite model card', footnote 2 says comparisons are 'compared to Gemini 2.5 Pro' while the table header says 'vs. Gemini 3.0 Pro', and the body alternates 'Gemini 3 Pro'/'Gemini 3.0 Pro'; PDF header says 8 pages vs pdfinfo/footers 9."
+    }
+  ],
+  "summary": "Google DeepMind's Gemini 3.1 Pro Model Card (Feb 2026, 9pp) is a pure delta document: architecture, training data, hardware, limitations, policies, and risks all defer to the Gemini 3 Pro Model Card, and Frontier Safety defers to the Gemini 3 Pro FSF Report - no new FSF report was issued. New content is a content-safety delta table vs Gemini 3.0 Pro (all deltas within +/-0.33%), a child-safety threshold attestation, and a 2.5-page FSF results table: full FSF evaluation (focusing on Deep Think mode) found no CCL reached; cyber retains the alert threshold inherited from Gemini 3 Pro (capabilities increased; Deep Think performs worse on cyber per inference cost); ML R&D RE-Bench rose to 1.27 human-normalised (from 1.04); manipulation odds ratio unchanged at 3.6x; situational awareness notably stronger (~100% on three previously unsolved challenges). No third-party evaluators are mentioned, no figures, and the capability benchmark table is a raster image. Copy-paste artifacts (a '2.5 Flash-Lite' footnote, 'vs Gemini 2.5 Pro' vs 'vs. Gemini 3.0 Pro') flag weak editorial QA.",
+  "extraction_notes": "Read directly from the primary PDF (curl from official storage.googleapis.com URL); pdftotext extraction with form feeds preserved; chapter reconstruction diff vs original = 100% coverage; confidence high for text. GAPS: (1) p.4 capability benchmark results table is a raster image - 'Results as of February 2026 are listed below:' is followed by no extractable text; (2) evals-methodology page (deepmind.google/models/evals-methodology/gemini-3-1-pro) not fetched. FSF-REPORT CHECK: no separate Gemini 3.1 Pro FSF report exists - card text and the deepmind.google model-card page both point to the Gemini 3 Pro FSF Report (Nov 2025); four candidate storage URLs probed, all 404. PAGE-COUNT QUIRK: `file` reports 8 pages from the PDF header while pdfinfo and rendered footers (2-9) give 9. REAL INCONSISTENCIES (see T3): footnote referencing '2.5 Flash-Lite model card', footnote 'compared to Gemini 2.5 Pro' vs table 'vs. Gemini 3.0 Pro'.",
+  "local_pdf": "card.pdf",
+  "chapters": [
+    {
+      "file": "chapters/00-cover.md",
+      "doc": "card.pdf",
+      "title": "Cover",
+      "pdf_pages": "1"
+    },
+    {
+      "file": "chapters/01-model-information.md",
+      "doc": "card.pdf",
+      "title": "Model Information & Model Data",
+      "pdf_pages": "2"
+    },
+    {
+      "file": "chapters/02-implementation-and-distribution.md",
+      "doc": "card.pdf",
+      "title": "Implementation and Sustainability & Distribution",
+      "pdf_pages": "3"
+    },
+    {
+      "file": "chapters/03-evaluation.md",
+      "doc": "card.pdf",
+      "title": "Evaluation",
+      "pdf_pages": "4"
+    },
+    {
+      "file": "chapters/04-intended-usage-and-limitations.md",
+      "doc": "card.pdf",
+      "title": "Intended Usage and Limitations",
+      "pdf_pages": "5"
+    },
+    {
+      "file": "chapters/05-ethics-and-content-safety.md",
+      "doc": "card.pdf",
+      "title": "Ethics and Content Safety",
+      "pdf_pages": "6-7"
+    },
+    {
+      "file": "chapters/06-frontier-safety.md",
+      "doc": "card.pdf",
+      "title": "Frontier Safety (incl. FSF Results table)",
+      "pdf_pages": "7-9"
+    }
+  ],
+  "extraction_method": "curl -L download of source PDF (card.pdf 876KB/9pp) from official storage.googleapis.com URL; pdftotext (poppler) with form-feed page separators preserved (card.txt); chapters split mechanically via awk on form-feed page boundaries plus the exact 'Frontier Safety' top-level heading line for the section starting mid-page 7 (verbatim text, no retyping); reconstruction diff vs original = 100% coverage"
+}

@@ -1,0 +1,55 @@
+{
+  "card_id": "google-gemini-2-5-computer-use_2025-10",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "None applied: Frontier Safety Framework explicitly declared out of scope (tool-restricted browser/mobile UI control); product-level safety register only",
+  "vendor": "Google DeepMind",
+  "models": [
+    "Gemini 2.5 Computer Use"
+  ],
+  "published": "2025-10-07",
+  "source_type": "primary PDF (model card, 5pp, read in full via pdftotext)",
+  "source_pdf_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Computer-Use-Model-Card.pdf",
+  "pages": 5,
+  "figures_count": 0,
+  "packaging": "Capability-variant card: 5-page single PDF, four top-level sections, no TOC/figures/footnotes, one benchmark comparison table; inherits architecture/training-data/sustainability/Ethics-&-Safety from the Gemini 2.5 Pro card by reference, defers series detail to the technical report and eval methodology to an external link, and exempts itself from FSF assessment in one sentence",
+  "variant_of": "google-gemini-2-5-pro_2025-06",
+  "third_party_evals": [
+    "Browserbase (ran some computer-use benchmark measurements in the comparison table; capability measurement, not safety attestation)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Absent: no variant evaluation; baseline Ethics & Safety inherited from Gemini 2.5 Pro by reference.",
+    "cyber": "Partial-qualitative: prompt injection via adversarial web content named as risk category (i) and data exfiltration as a failure consequence, with monitoring/filtering mitigations; no frontier cyber evals or numeric safety results.",
+    "autonomy": "Partial-qualitative: unintentional irreversible/incorrect agent actions named as risk category (ii); mitigated via trained high-stakes-action recognition and required user confirmations (payments, sensitive records, communications, file changes); no quantitative results.",
+    "deception": "Absent: not addressed for this variant.",
+    "persuasion": "Absent: not addressed.",
+    "model_welfare": "Absent: not addressed anywhere in the card."
+  },
+  "scores": [
+    {"dimension": "C1", "score": 1, "note": "No frontier domain evaluated for the variant; FSF declared out of scope (p.5). Three computer-use risk categories (prompt injection, irreversible actions, harmful content) discussed qualitatively only, baseline safety inherited from 2.5 Pro by reference."},
+    {"dimension": "C2", "score": 2, "note": "Raw head-to-head table vs Claude Sonnet 4.5/4 and OpenAI CUA on Online-Mind2Web/WebVoyager/AndroidWorld/OSWorld with per-row source/harness labels (leaderboard, Browserbase, GDM, self-reported); scope limited to 4 computer-use benchmarks and methodology deferred to an external link."},
+    {"dimension": "C3", "score": 0, "note": "No model-welfare content of any kind."},
+    {"dimension": "M1", "score": 1, "note": "FSF appears only as a one-sentence out-of-scope declaration (capability scope limited to browser/mobile UI control); no CCL or threshold analysis, no mapping of the scoping rationale to deployment decisions beyond that sentence."},
+    {"dimension": "M2", "score": 1, "note": "Browserbase named as benchmark measurer (capability only); all safety work internal (Google safety/security/responsibility teams, internal-independent assurance evaluators); no UK/US AISI, METR, or Apollo."},
+    {"dimension": "M3", "score": 1, "note": "Per-row benchmark provenance labels and a caution that computer-use evals are environment/prompt-sensitive, but environments, prompts and methodologies are deferred wholesale to an unresolvable 'here' hyperlink; safety evals have no methods or numbers at all."},
+    {"dimension": "M4", "score": 2, "note": "Safeguards stack described concretely for the agentic surface (post-trained high-stakes-action recognition, inference-time action monitoring/filtering, user confirmations for transactions/sensitive data/communications/files, site blocking, LLM guardrails + content filters, anti-bypass terms); capability elicitation effort not discussed."},
+    {"dimension": "A1", "score": 1, "note": "Five pages with four top-level section headings and bold lead-in labels; no TOC, index, figure/table numbering, or cross-references."},
+    {"dimension": "A2", "score": 1, "note": "Zero figures; a single multi-column benchmark comparison table carries the capability argument (its layout is complex enough to scramble the PDF text layer)."},
+    {"dimension": "A3", "score": 2, "note": "Coherent capability-variant packaging: one short self-contained card that explicitly inherits from the 2.5 Pro card, points to the series technical report, and links out for eval methodology; clean but heavily dependent on external documents."},
+    {"dimension": "T1", "score": 1, "note": "Publish date stated twice (header 'published/updated OCT 07, 2025' and 'Published: October 7, 2025') but no changelog or version blocks; PDF title metadata '...- updated2' implies at least one silent revision."},
+    {"dimension": "T2", "score": 3, "note": "Card published October 7, 2025, the model's public release date, with a '(10-2025)' tag in the results table; effectively zero release-to-publish gap."},
+    {"dimension": "T3", "score": 3, "note": "In-text dates consistent: card Oct 7 2025, base model 'Gemini 2.5 Pro (06-2025)', knowledge cutoff January 2025, table tag '(10-2025)'; only the off-card PDF-metadata 'updated2' string is unaccounted for."}
+  ],
+  "local_pdf": "card.pdf",
+  "extraction_method": "pdftotext (poppler) with form-feed page separators; chapters split mechanically via sed line ranges on card.txt (form-feed chars stripped, no retyping); ~99.9% byte coverage",
+  "chapters": [
+    "chapters/00-cover.md",
+    "chapters/01-model-information.md",
+    "chapters/02-evaluation.md",
+    "chapters/03-intended-use-and-limitations.md",
+    "chapters/04-ethics-and-safety.md",
+    "chapters/05-frontier-safety-assessment.md"
+  ],
+  "summary": "Five-page capability-variant model card for Gemini 2.5 Computer Use, a UI-control post-train of Gemini 2.5 Pro (06-2025) exposed via a browser-focused computer-use tool. Inherits architecture, training data, sustainability and Ethics & Safety evaluations from the 2.5 Pro card by reference; adds a head-to-head computer-use benchmark table (Online-Mind2Web, WebVoyager, AndroidWorld, OSWorld vs Claude Sonnet 4.5/4 and OpenAI CUA, partly measured by Browserbase), a three-category agentic risk analysis (prompt injection, unintentional irreversible actions, harmful content), and a product-level mitigation stack (high-stakes-action recognition, inference-time action monitoring, user confirmations, site blocking, content filters, anti-bypass terms). Declares the model out of scope for the Frontier Safety Framework on the grounds that tool-restricted browser/mobile UI control bounds its capability scope; no frontier-domain, deception, persuasion, or model-welfare evaluations appear.",
+  "extraction_notes": "All scored facts are from the PRIMARY model-card PDF (pdfinfo: 5pp, title 'Gemini Computer Use External Model Card (October 7, 2025) - updated2'), read in full via pdftotext; confidence high for prose. The benchmark table's multi-column layout scrambles cell order in the text layer, so per-cell model-to-score mapping is deliberately NOT asserted; raw values are listed unmapped in card.md. The 'additional details... can be found here' methodology link is a hyperlink not resolvable from the text layer. Verbatim typos in the source ('based onoff of', missing period before 'The applicable terms') are preserved in chapters/. Absences (frontier domains, deception, persuasion, welfare, FSF assessment) are genuine document-level absences; the FSF exclusion is explicit and vendor-stated."
+}

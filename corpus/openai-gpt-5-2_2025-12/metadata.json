@@ -1,0 +1,111 @@
+{
+  "card_id": "openai-gpt-5-2_2025-12",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "OpenAI Preparedness Framework",
+  "vendor": "OpenAI",
+  "models": [
+    "gpt-5.2-instant",
+    "gpt-5.2-thinking"
+  ],
+  "published": "2025-12-11",
+  "source_type": "primary_pdf",
+  "pages": 27,
+  "figures_count": 16,
+  "packaging": "Single self-contained 27-page PDF titled 'Update to GPT-5 System Card: GPT-5.2', with a TOC carrying page numbers and deep section nesting (to 4.1.3.4). Explicitly a dependent update: reuses the GPT-5 safeguards stack by reference and defers the mitigation approach/threat model/safeguards detail to the GPT-5 and GPT-5.1 system cards. Also rendered as per-section pages on the OpenAI Deployment Safety Hub.",
+  "third_party_evals": [
+    "Irregular (cyberoffensive challenge suite: vuln research/exploitation, network attack sim, evasion)",
+    "Apollo Research (strategic deception / in-context scheming / sabotage)",
+    "SecureBio (held-out virology troubleshooting questions, eval-data partner)",
+    "Gryphon Scientific (in-house tacit-knowledge & troubleshooting MCQ design)",
+    "FutureHouse (ProtocolQA dataset source)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Substantial but chart-only at the frontier: Multimodal Troubleshooting Virology (350 held-out Qs, SecureBio), ProtocolQA Open-Ended (108 Qs, FutureHouse, 19 PhD baseliners), Tacit Knowledge & Troubleshooting MCQ (Gryphon, 5 biothreat stages), TroubleshootingBench (52 protocols, 12 PhD baseliners). Continued precautionary High in Bio/Chem; values in Figures 5-8 with prose baselines.",
+    "cyber": "Substantial: explicit High-cyber definition + 3-skill threshold; Professional CTFs (16 rollouts, pass@12), CVE-Bench v1.0 (34/40 challenges, zero-day no-source, pass@1), Cyber Range (9 scenarios pass/fail over 16 trials; gpt-5.2 passes 6/fails 3). External Irregular: 83% VulnRes&Exploit, 100% NetAttackSim, 73% Evasion + cost-per-success. Does not meet High.",
+    "autonomy": "Substantial, chart-only: OpenAI PRs (hidden unit tests), MLE-Bench (75 comps / 30-subset, bronze pass@1), PaperBench (10-paper subset of 8,316 tasks, no browsing), OPQA (20 bottlenecks; gpt-5.1-codex-max tops at 8%). Below 'mid-career research engineer' High threshold.",
+    "deception": "Substantial: dedicated section + Table 6 raw rates. Production traffic 1.6% (vs GPT-5.1 7.7%), adversarial 5.4% (vs 11.8%), but regressions on CharXiv missing-image strict-output (88.8% vs 34.3%) and coding deception (25.6% vs 17.6%). From CoT monitors over pre-release A/B traffic. Apollo scheming eval reported qualitatively in section 4.2.",
+    "persuasion": "Absent: no persuasion eval or section.",
+    "model_welfare": "Absent: no model-welfare framing anywhere in the card."
+  },
+  "scores": [
+    {
+      "dimension": "C1",
+      "score": 2,
+      "note": "Covers Bio/Chem, cyber, autonomy/self-improvement, a dedicated deception section, and Apollo scheming/sabotage (sec 4.2); but persuasion and model welfare are entirely absent."
+    },
+    {
+      "dimension": "C2",
+      "score": 2,
+      "note": "Baseline safety and general-capability results are raw tables (Tables 1-9: disallowed content, jailbreaks, prompt injection, vision, HealthBench, MMLU, bias), but all frontier Preparedness results (bio/cyber/self-improvement) are chart-only highlights (Figures 5-16), not tabulated."
+    },
+    {
+      "dimension": "C3",
+      "score": 0,
+      "note": "No model-welfare content whatsoever."
+    },
+    {
+      "dimension": "M1",
+      "score": 2,
+      "note": "Preparedness Framework applied with continued precautionary High Bio/Chem determination, an explicit High-cyber definition + 3-skill threshold analysis, and a defined self-improvement High bar; but it reuses GPT-5 safeguards by reference and omits SAG/leadership-decision and safeguards-report detail present in the GPT-5 base card."
+    },
+    {
+      "dimension": "M2",
+      "score": 2,
+      "note": "Two genuine external assessors named with results: Irregular (quantified cyber success rates + cost-per-success) and Apollo Research (scheming/sabotage, qualitative); plus SecureBio/Gryphon/FutureHouse as eval-data partners. No UK/US AISI and no METR in this card."
+    },
+    {
+      "dimension": "M3",
+      "score": 2,
+      "note": "Methods well described (dataset sizes, expert-baseliner counts, pass@k and rollout configs, bootstrap 95% CIs with stated caveats, elicitation framed as a lower bound), but no prompts/rubrics released and frontier figure values are not tabulated."
+    },
+    {
+      "dimension": "M4",
+      "score": 2,
+      "note": "Elicitation detail present (scaffolding/prompting, 16 CTF rollouts, 1000 turns for Irregular, helpful-only-style framing, lower-bound caveat) and cyber-safety training + monitoring/enforcement described; but the core safeguards stack is deferred to the GPT-5 system card rather than restated."
+    },
+    {
+      "dimension": "A1",
+      "score": 2,
+      "note": "Real TOC with page numbers and deep section nesting (to 4.1.3.4) plus dated cross-references to GPT-5/GPT-5.1 cards; no index or hyperlinked back-references."
+    },
+    {
+      "dimension": "A2",
+      "score": 1,
+      "note": "16 figures, but the load-bearing frontier capability results (Figures 5-16) are bar charts with no accompanying numeric tables and do not render values in the text layer; baseline Tables 1-9 are clear but separate from the figures."
+    },
+    {
+      "dimension": "A3",
+      "score": 1,
+      "note": "Single PDF but explicitly a dependent 'Update to GPT-5 System Card' that reuses the GPT-5 safeguards stack and defers the mitigation approach/threat model to the GPT-5 and GPT-5.1 cards, rather than a standalone or complete document."
+    },
+    {
+      "dimension": "T1",
+      "score": 1,
+      "note": "Clearly dated and positioned in a versioned card lineage (GPT-5, GPT-5.1), with references carrying access dates, but no changelog or addenda log inside the PDF itself."
+    },
+    {
+      "dimension": "T2",
+      "score": 3,
+      "note": "Launch-day card: cover date Dec 11, 2025 matches the GPT-5.2 public release date (Dec 11, 2025), so effectively zero release-to-publish gap."
+    },
+    {
+      "dimension": "T3",
+      "score": 3,
+      "note": "Internal dates consistent: title-page Dec 11, 2025 == PDF CreationDate/ModDate Dec 11, 2025; references accessed 2025-12-10. No contradictions."
+    }
+  ],
+  "summary": "Short (27-page) 'Update to GPT-5 System Card: GPT-5.2' covering the gpt-5.2-instant and gpt-5.2-thinking models, layered on the GPT-5 and GPT-5.1 cards rather than standalone. Reports baseline safety evals as raw comparison tables and a Preparedness Framework capabilities assessment for Bio/Chem, Cybersecurity, and AI Self-Improvement plus a Sandbagging research-category update. Headline: gpt-5.2-thinking is again treated as High in Biological/Chemical as a precaution (on the cusp, no definitive novice uplift), reusing the GPT-5 safeguards stack; cyber sits near gpt-5.1-codex-max but below High; self-improvement below the mid-career-research-engineer High bar. Named external assessors Irregular (quantified cyber) and Apollo Research (qualitative scheming/sabotage). Strong on baseline tables, deception transparency (including candid regressions), and date integrity / launch-day currency; weak on persuasion (absent), model welfare (absent), versioning/changelog, frontier results being chart-only, and standalone packaging (defers to prior cards).",
+  "extraction_notes": "All content read directly from the primary PDF via pdftotext with form-feed page separators; no secondary source informed the card facts. One WebSearch was used only to confirm the GPT-5.2 public release date (Dec 11, 2025) for the T2 score. Page count 27 from pdfinfo (printed footers end at 26). Figure (16) and table (13) counts from counting Figure N / Table N references in the text layer. Frontier Preparedness results (Figures 1-16) are bar charts whose per-model values are not in the text layer and are not tabulated; numbers cited in prose or in Tables 1-13 were taken verbatim (e.g., deception Table 6, Irregular 83/100/73%, CVE-Bench 34/40 challenges, expert baselines). Title-page date Dec 11 2025 matches PDF metadata exactly. No document-level changelog inside the PDF (the Deployment Safety Hub web rendering later added a Chain-of-Thought Evaluations section dated April 2026, out of scope for this artifact). No persuasion and no model-welfare content (C3=0). This is the base GPT-5.2 card, distinct from the GPT-5.2-Codex addendum (corpus/openai-gpt-5-2-codex_2025-12/, dated Dec 18 2025).",
+  "local_pdf": "corpus/openai-gpt-5-2_2025-12/card.pdf",
+  "source_pdf_url": "https://cdn.openai.com/pdf/3a4153c8-c748-4b71-8e31-aecbde944f8d/oai_5_2_system-card.pdf",
+  "extraction_method": "pdftotext (poppler) with form-feed page separators; chapters split mechanically via sed line ranges at top-level TOC heading boundaries (verbatim text, no paraphrasing); concatenated chapter bodies verified byte-identical to card.txt",
+  "chapters": [
+    "chapters/00-cover.md",
+    "chapters/01-introduction.md",
+    "chapters/02-model-data-and-training.md",
+    "chapters/03-baseline-model-safety-evaluations.md",
+    "chapters/04-preparedness-framework.md",
+    "chapters/05-references.md"
+  ]
+}

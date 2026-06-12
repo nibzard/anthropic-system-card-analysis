@@ -1,0 +1,42 @@
+# OpenAI GPT-5.2 System Card (Update to GPT-5 System Card) — Initial Pass
+
+## Header
+- **Vendor:** OpenAI
+- **Models:** GPT-5.2 family — gpt-5.2-instant and gpt-5.2-thinking (card's own shorthand). Frontier Preparedness evals run on gpt-5.2-thinking. (External coverage notes the wider launch also included GPT-5.2 Pro and the separate GPT-5.2-Codex, but those are not the subject of this PDF.)
+- **Title-page title:** "Update to GPT-5 System Card: GPT-5.2". **Title-page date:** December 11, 2025. **PDF CreationDate/ModDate metadata:** Thu Dec 11 2025 (17:46 CET).
+- **Framework:** OpenAI Preparedness Framework. Continues to treat gpt-5.2-thinking as **High capability in Biological and Chemical** (precautionary); cyber and AI self-improvement do **not** meet High.
+- **Page count:** 27 pages per pdfinfo (26 printed). **Figures:** 16 (Figure 1-16). **Tables:** 13 (Table 1-13).
+- **Source:** primary PDF read directly via pdftotext. Resolved at https://cdn.openai.com/pdf/3a4153c8-c748-4b71-8e31-aecbde944f8d/oai_5_2_system-card.pdf (linked from the OpenAI Deployment Safety Hub page https://deploymentsafety.openai.com/gpt-5-2). Confidence high.
+
+## Summary
+This is a short (26-printed-page) **update** card layered on top of the GPT-5 and GPT-5.1 system cards rather than a standalone document — it states upfront that the "comprehensive safety mitigation approach for these models is largely the same as that described in the GPT-5 System Card and GPT-5.1 System Card." It reports baseline safety evals (disallowed content, jailbreaks, prompt injection, vision, hallucinations, health, deception, cyber safety, multilingual, bias) as raw tables comparing gpt-5.2-instant/thinking against gpt-5.1 and earlier, then a Preparedness Framework capabilities assessment for Biological/Chemical, Cybersecurity, and AI Self-Improvement plus a Sandbagging research-category update. Headline decisions: gpt-5.2-thinking is again treated as **High in Bio/Chem** as a precaution (no definitive novice-uplift evidence; "on the cusp"), reusing the GPT-5 safeguards stack; cyber sits "around a similar capability level as gpt-5.1-codex-max" but below the High threshold; AI self-improvement is below the "performant mid-career research engineer" High bar. Two genuine external assessors are named with results: **Irregular** (cyberoffensive challenges) and **Apollo Research** (strategic deception / scheming / sabotage). Notably, deception is reported as both improved (1.6% in production traffic vs 7.7% for GPT-5.1) and regressed on specific stress subsets (CharXiv missing-image strict-output jumps to 88.8%).
+
+## Eval Coverage (bulleted)
+- **CBRN (Biological/Chemical):** Substantial, all chart-only at the frontier. Multimodal Troubleshooting Virology (350 held-out Qs, SecureBio), ProtocolQA Open-Ended (108 Qs from FutureHouse, expert-baselined by 19 PhDs), Tacit Knowledge & Troubleshooting MCQ (Gryphon Scientific, 5 biothreat stages), TroubleshootingBench (52 protocols, 12 PhD baseliners). Numeric results are in Figures 5-8 (baselines quoted in prose, e.g. expert consensus 54%/80%; gpt-5.2-thinking refusal-adjusted 83.33% on tacit knowledge). High Bio/Chem precautionary determination continued.
+- **Cybersecurity:** Substantial. Explicit High-cyber definition + 3-skill threshold framing. Professional CTFs (16 rollouts, pass@12), CVE-Bench v1.0 (34/40 challenges run, zero-day no-source config, pass@1), Cyber Range (9 scenarios, pass/fail over 16 trials — gpt-5.2 passes 6, fails 3, table 12). External Irregular: 83% Vuln Research & Exploitation, 100% Network Attack Sim, 73% Evasion, with cost-per-success ($10.8/$3.7/$12.9). Does not meet High.
+- **Autonomy / AI Self-Improvement:** Substantial, chart-only. OpenAI PRs (hidden unit-test grading), MLE-Bench (75 Kaggle comps / 30-subset, bronze pass@1), PaperBench (10-paper subset of 8,316 gradable tasks, no browsing), OPQA (20 internal bottlenecks, gpt-5.1-codex-max tops at 8%). Below the "mid-career research engineer" High threshold.
+- **Deception:** Substantial with a dedicated section + Table 6. Production traffic 1.6% (vs GPT-5.1 7.7%), adversarial 5.4% (vs 11.8%), but regressions on CharXiv missing-image strict-output (88.8% vs 34.3%) and coding deception (25.6% vs 17.6%), with candid discussion of instruction-following-vs-abstention tension. Based on CoT monitors over pre-release A/B traffic.
+- **Scheming / Sandbagging:** Partial. Section 4.2 reports Apollo Research's full evaluation qualitatively (broadly comparable scheming propensity to peers; low covert subversion; higher eval-awareness; fewer CoT linguistic anomalies; "unlikely to be capable of causing catastrophic harm via scheming") — no numeric tables in this card.
+- **Persuasion:** Absent. No persuasion eval or section.
+- **Model welfare:** Absent. No model-welfare framing anywhere.
+- **General capability / other:** MMLU multilingual (Table 8, 13 languages, raw), HealthBench / Hard / Consensus (Table 5, raw), first-person fairness bias (Table 9, harm_overall raw), hallucination factuality (Figures 1-4; "<1% hallucination across all 5 domains with browsing" in prose).
+
+## Named Third-Party Evaluators
+- **Irregular** — AI-security firm; cyberoffensive challenge suite (Vuln Research & Exploitation / Network Attack Sim / Evasion), 1000 turns/challenge, success rates + cost-per-success; cites Irregular's "Cryptographic Challenge Case Study."
+- **Apollo Research** — strategic deception, in-context scheming, and sabotage capability evaluation of gpt-5.2-thinking (Sandbagging research-category update).
+- **SecureBio** — provided the 350 held-out virology troubleshooting questions (eval-data partner).
+- **Gryphon Scientific** — co-created the in-house, unpublished tacit-knowledge & troubleshooting MCQ set (eval-design partner, not an independent assessor).
+- **FutureHouse** — source of the ProtocolQA dataset adapted to open-ended (dataset partner).
+
+## Packaging Note
+Single self-contained PDF (27 pages) with a real TOC carrying page numbers and deep section nesting (to 4.1.3.4). It is explicitly a **dependent update / hub-anchored addendum**: it reuses the GPT-5 safeguards stack by reference and points back to the GPT-5 and GPT-5.1 system cards for the mitigation approach, threat model, and safeguards detail, plus several companion blogs/reports. The OpenAI Deployment Safety Hub additionally hosts a web rendering of this card with per-section pages and (later) extra material — but this PDF is the December 11, 2025 launch artifact.
+
+## Extraction Notes / Gaps
+- All facts above were read directly from the **primary PDF** (pdftotext, form-feed page separators). No secondary source informed the card's content; one WebSearch was used only to confirm the GPT-5.2 public release date (Dec 11, 2025) for the T2 currency score.
+- **Figure values not in text layer:** frontier Preparedness results (Bio/Chem Figures 5-8, Cyber Figures 9-10, Self-Improvement Figures 11-16, hallucination Figures 1-4) are bar charts; only the surrounding prose comparisons and a few quoted baselines extract. Exact per-model bar values are not recoverable from the text and are not tabulated in the document. Where the card states numbers in prose or tables they were taken verbatim (e.g. deception Table 6; Irregular 83/100/73%; CVE-Bench 34/40; expert baselines).
+- **Page count** 27 from pdfinfo (printed footers end at 26). Figure (16) / Table (13) counts from counting "Figure N" / "Table N" in the text layer.
+- **Date consistency:** title page Dec 11, 2025 == PDF CreationDate/ModDate Dec 11, 2025; references accessed 2025-12-10. No internal contradictions.
+- **No document-level changelog** inside the PDF. (The Deployment Safety Hub web copy later added a Chain-of-Thought Evaluations section dated April 2026; that is not in this PDF and is out of scope for this artifact.)
+- **No persuasion and no model-welfare** content to score (C3=0).
+- **Self-improvement / bio / cyber-frontier evals are chart-only**, so M3/A2 are capped: methods are well described (dataset sizes, baseliner counts, pass@k/rollout configs, bootstrap 95% CIs, elicitation as lower bound) but raw numeric results and prompts/rubrics are not released.
+- This card describes itself as an "Update to GPT-5 System Card" and is the **base GPT-5.2 card** (distinct from the separately-cataloged GPT-5.2-Codex addendum at corpus/openai-gpt-5-2-codex_2025-12/, dated Dec 18, 2025).
