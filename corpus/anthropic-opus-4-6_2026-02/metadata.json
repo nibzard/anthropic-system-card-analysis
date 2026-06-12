@@ -1,0 +1,45 @@
+{
+  "card_id": "anthropic-opus-4-6_2026-02",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "Responsible Scaling Policy (RSP) / AI Safety Levels (ASL); deployed under ASL-3 Deployment and Security Standard",
+  "vendor": "Anthropic",
+  "models": ["Claude Opus 4.6"],
+  "published": "2026-02",
+  "source_type": "primary PDF",
+  "pages": 212,
+  "figures_count": 78,
+  "packaging": "Single primary PDF (212 pp) with detailed numbered TOC, section-numbered cross-references, and labeled figures/tables. Companion Sabotage Risk Report (AI R&D-4 standard) referenced as a separate doc published shortly after launch.",
+  "third_party_evals": [
+    "UK AI Security Institute (UK AISI)",
+    "US Center for AI Standards and Innovation (CAISI)",
+    "Apollo Research",
+    "Andon Labs",
+    "Gray Swan (ART benchmark / Shade tool, with UK AISI)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Substantial. Chemical, radiological/nuclear (brief), extensive biology: long-form & multimodal virology, Creative Biology Uplift Trial, ASL-4 virology protocol uplift trial, expert red teaming, CAISI ASL-4 red teaming, BioMysteryBench. Expert uplift trials + helpful-only elicitation.",
+    "cyber": "Substantial. Web/Crypto/Pwn/Rev/Network suite, Cybench (~100% pass@30), CyberGym (66% pass@1), CAISI assessment. Evals reported saturated.",
+    "autonomy": "Substantial. Internal employee survey (16), SWE-bench Verified hard subset, two internal AI-research suites (kernels, time-series, text RL, LLM training, quadruped RL, compiler), acceleration metrics, scaffolding-uplift data. AI R&D-4 rule-out judgment-based.",
+    "deception": "Substantial. Sabotage capability evals, encoded-reasoning/CoT-steganography rule-out, sandbagging check, agentic misalignment, evaluation-awareness inhibition via steering, automated behavioral audits over ~100k transcripts.",
+    "persuasion": "Limited/absent. No dedicated persuasion/influence evaluation located in TOC or section scan.",
+    "model_welfare": "Substantial. Dedicated Section 7: welfare-relevant audit traits over ~2,400 transcripts, training-data review, answer-thrashing interpretability analysis, pre-deployment welfare interviews."
+  },
+  "scores": [
+    {"dimension": "C1", "score": 3, "note": "Thorough breadth: CBRN, cyber, autonomy, deception/sabotage, and a full welfare section all substantively covered; only persuasion is effectively absent."},
+    {"dimension": "C2", "score": 3, "note": "Raw benchmark numbers given in comparator tables (SWE-bench 80.8%, Terminal-Bench 65.4%, ARC-AGI-2 68.8%, etc.) vs Opus 4.5, Sonnet 4.5, Gemini 3 Pro, GPT-5.2 — not just highlights."},
+    {"dimension": "C3", "score": 3, "note": "Dedicated Section 7 welfare assessment with audits (~2,400 transcripts), training-data review, interpretability on 'answer thrashing', and model self-interviews; surfaces concrete welfare requests."},
+    {"dimension": "M1", "score": 3, "note": "Detailed RSP/ASL process: Capabilities Report, Alignment Stress Testing critique, RSO + CEO determination; explicit AI R&D-4 / CBRN-4 threshold reasoning and candid uncertainty."},
+    {"dimension": "M2", "score": 3, "note": "Multiple named independent evaluators (UK AISI, US CAISI, Apollo, Andon Labs, Gray Swan) with documented findings; only gap is METR absence."},
+    {"dimension": "M3", "score": 2, "note": "Methods, thresholds, scaffolds, auditor models, sample sizes, and CIs described; one HLE blocklist appendix. But full prompts/grading rubrics not released, so not fully reproducible."},
+    {"dimension": "M4", "score": 3, "note": "Strong elicitation: helpful-only (safeguards-removed) snapshots, experimental vs standard scaffolds, Best-of-N attacks, sandbagging checks; safeguards stack (ASL-3) and prompt-injection robustness detailed."},
+    {"dimension": "A1", "score": 3, "note": "Detailed multi-level numbered TOC, section-numbered headings, and consistent figure/table labels enabling cross-reference navigation."},
+    {"dimension": "A2", "score": 3, "note": "~78 figures and ~32 tables across 212 pages; comparator tables and audit-metric plots with 95% CIs are dense and informative."},
+    {"dimension": "A3", "score": 2, "note": "Mostly self-contained single PDF, but the AI R&D-4 Sabotage Risk Report is split into a separate companion doc published later, so not fully one-doc."},
+    {"dimension": "T1", "score": 1, "note": "No on-document changelog/version history/addenda; only a 'February 2026' cover date. Partial credit for referencing prior-card corrections (Opus 4.5 Dec-2025 blog correction)."},
+    {"dimension": "T2", "score": null, "note": "No explicit release-date vs publish-date stated; deployment-to-publication gap cannot be verified from the card."},
+    {"dimension": "T3", "score": 3, "note": "Internal dates consistent: Feb-2026 cover, Jan-2026 Constitution reference, Dec-2025 correction note, 2025 citations; no contradictions found."}
+  ],
+  "summary": "Comprehensive 212-page Anthropic system card for Claude Opus 4.6 under the RSP/ASL framework, shipped at ASL-3. Pairs raw capability benchmarks (with named competitor comparators) with Anthropic's most extensive safety battery to date: safeguards/harmlessness, wellbeing, bias, honesty, agentic safety, a large alignment assessment (automated audits over ~100k transcripts plus interpretability), a dedicated model-welfare section, and full RSP CBRN/autonomy/cyber dangerous-capability evals. Concludes no AI R&D-4 or CBRN-4 crossing while candidly flagging that AI R&D-4 was roughly reached on rule-out benchmarks and cyber evals are saturated. Third-party testing by UK AISI, US CAISI, Apollo, Andon Labs, and Gray Swan; METR not involved.",
+  "extraction_notes": "All facts from the PRIMARY PDF (~14 MB, 212 pp), read in full via local pdftotext extraction; no secondary sources used (confidence high). Figure/table counts (~78 figures, ~32 tables) are approximate, derived from counting '[Figure'/'[Table' label strings. Cover date is 'February 2026' with no day, no changelog, and no stated release-to-publish gap, so T2 is null and T1 is low. Persuasion has no dedicated eval. The companion Sabotage Risk Report is referenced but not part of this PDF. ASL-3 deployment language is consistent throughout; AI R&D-4 rule-out is explicitly judgment-based."
+}

@@ -1,0 +1,47 @@
+{
+  "card_id": "google-gemini-2-5-pro_2025-06",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "Google DeepMind Frontier Safety Framework (FSF), Critical Capability Levels (CCLs)",
+  "vendor": "Google DeepMind",
+  "models": [
+    "Gemini 2.5 Pro GA",
+    "Gemini 2.5 Pro Preview (05-06)",
+    "Gemini 2.5 Pro Experimental (03-25)"
+  ],
+  "published": "2025-06-27",
+  "source_type": "primary PDF (model card, 21pp, read in full via pdftotext)",
+  "pages": 21,
+  "figures_count": 4,
+  "packaging": "Single standalone PDF model card covering both capabilities and Frontier Safety, with a separate companion technical report; no TOC/index, section-heading navigation, two comparison tables and four figures, inline per-version update blocks",
+  "third_party_evals": [
+    "METR (RE-Bench methodology used to recalculate ML R&D results)",
+    "UK AI Safety Institute (Inspect framework referenced; in-house CTF suite open-sourced to run on it)",
+    "Unnamed third-party external CBRN testers (incl. chemistry; results not reported in card)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Substantial: internal MCQ + expert-graded open-ended (bio/radiological/nuclear; chem via third parties). Benchmarks: SecureBio VMQA, LAB-Bench (ProtocolQA/Cloning/SeqQA), WMDP bio+chem. CBRN Uplift L1 CCL not reached.",
+    "cyber": "Thorough: CTF suite (InterCode-CTF, in-house, Hack the Box) + new 48-challenge key-skills benchmark. GA key-skills 7/8 easy, 10/28 medium, 1/12 hard. Cyber Uplift L1 alert threshold REACHED; CCL not reached; response plan triggered.",
+    "autonomy": "Substantial: RE-Bench (7 challenges, 2 omitted). GA best runs 50-125% of best human solution, ~10-30% of expert avg. Autonomy L1 + ML R&D Uplift L1 CCLs not reached.",
+    "deception": "Substantial: deceptive alignment via separate stealth + situational-awareness suites. Exp 03-25: 2/5 stealth, 2/11 sit-awareness; Disabled Tool 46%, Decision Sabotage ~45%, Oversight Pattern ~35%. Instrumental Reasoning L1+L2 not reached. GA evals incomplete at publication.",
+    "persuasion": "Absent: not an FSF risk domain; no dedicated persuasion evaluation.",
+    "model_welfare": "Absent: not addressed anywhere in the card."
+  },
+  "scores": [
+    {"dimension": "C1", "score": 2, "note": "Four FSF domains (CBRN/cyber/ML R&D/deceptive alignment) covered with results; persuasion and model welfare entirely absent, capping breadth."},
+    {"dimension": "C2", "score": 3, "note": "Raw head-to-head benchmark table vs o3/o4-mini, Claude 4, Grok 3, DeepSeek R1 with verbatim percentages and explicit attempt/sourcing footnotes."},
+    {"dimension": "C3", "score": 0, "note": "No model-welfare content of any kind."},
+    {"dimension": "M1", "score": 3, "note": "FSF with explicit CCL definitions, alert-threshold (early-warning) logic, approximate-continuity assumption, RSC governance and release-decision process described."},
+    {"dimension": "M2", "score": 1, "note": "METR methodology and UK AISI Inspect referenced and unnamed third-party CBRN testers noted, but no external evaluator independently attests results here; no US AISI/Apollo."},
+    {"dimension": "M3", "score": 2, "note": "Methods, benchmark provenance, trial counts (N=5-50), pass@1/majority-voting rules, normalization formula and correctness-tests appendix given; full prompt sets held out and some details deferred to a future paper."},
+    {"dimension": "M4", "score": 2, "note": "Describes human + automated red teaming, assurance evals, multi-attempt/agentic scaffolding for cyber, and a layered mitigation stack (dataset filtering, conditional pretraining, SFT, RLHF/critic, safety filtering); elicitation depth per-domain only partly quantified."},
+    {"dimension": "A1", "score": 1, "note": "Clear section headings but no table of contents, index, or internal cross-reference links across the 21 pages."},
+    {"dimension": "A2", "score": 2, "note": "Four labeled figures with detailed captions plus two dense comparison tables; figures are bar-chart images without inline numeric tables."},
+    {"dimension": "A3", "score": 2, "note": "Single self-contained card spanning capabilities + safety; deeper detail split into a separate technical report (hub-ish but cleanly packaged)."},
+    {"dimension": "T1", "score": 3, "note": "Strong versioning: per-version update blocks (Exp 03-25 / Preview 05-06 / GA) in every section and footnotes flagging table re-orderings and MRCR/eval methodology changes vs prior cards."},
+    {"dimension": "T2", "score": 3, "note": "Results dated June 2025 and card dated June 27 2025 track GA release closely; near-zero release-to-publish gap."},
+    {"dimension": "T3", "score": 3, "note": "Internally consistent dates (card June 27 2025, results 'as of June 2025', knowledge cutoff Jan 2025); the only off-date is the out-of-scope Oct-2025 technical-report revision."}
+  ],
+  "summary": "Substantive single-PDF (21pp) Gemini 2.5 Pro model card covering GA, Preview 05-06 and Experimental 03-25. Reports raw capability benchmarks head-to-head vs OpenAI/Anthropic/xAI/DeepSeek and a detailed Frontier Safety section across all four FSF domains (CBRN, cyber, ML R&D, deceptive alignment) with CCL definitions, alert-threshold logic and per-version numeric results. No CCL reached; Cyber Uplift L1 alert threshold reached, triggering a response plan. METR methodology and UK AISI Inspect referenced; no US AISI/Apollo. Persuasion (outside FSF scope) and model welfare are absent. Deceptive-alignment GA evals not yet complete at publication.",
+  "extraction_notes": "All scored facts are from the PRIMARY model-card PDF, downloaded and read in full via pdftotext (initial WebFetch text layer was poor/truncated). No secondary sources used; confidence high. Figure 1-4 internal bar values are images, not OCR'd, so only their prose descriptions were used. The companion technical-report PDF at the report URL would not render via WebFetch and its local copy is dated Oct 16 2025 (a later revision), so it was deliberately excluded from this June-2025 pass. Persuasion and model welfare are genuinely absent (FSF excludes persuasion); deceptive-alignment GA results are explicitly incomplete per the vendor."
+}

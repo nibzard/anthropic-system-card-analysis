@@ -13,5 +13,8 @@ plans/
 *.pdf
 *.zip
 
+# Corpus raw extraction intermediates (regenerable from source PDFs; deeper pass standardizes these)
+corpus/**/*.txt
+
 # Large intermediate files
 *.tmp

@@ -1,0 +1,133 @@
+{
+  "description": "Catalog of frontier-model system/safety cards collected for comparison against the subject card (Claude Fable 5 & Mythos 5). Source of truth for acquisition status and temporal metadata.",
+  "subject": {
+    "id": "anthropic-fable-5-mythos-5_2026-06",
+    "vendor": "Anthropic",
+    "models": [
+      "Claude Fable 5",
+      "Claude Mythos 5"
+    ],
+    "published": "2026-06-09",
+    "framework": "Responsible Scaling Policy (ASL)",
+    "pages": 319,
+    "figures": 152,
+    "url": "https://www.anthropic.com/research/claude-fable-5-mythos-5-system-card",
+    "path": "subject/",
+    "status": "analyzed"
+  },
+  "corpus": [
+    {
+      "id": "anthropic-opus-4-6_2026-02",
+      "vendor": "Anthropic",
+      "models": [
+        "Claude Opus 4.6"
+      ],
+      "published": "2026-02",
+      "framework": "Responsible Scaling Policy (ASL)",
+      "url": "https://www-cdn.anthropic.com/0dd865075ad3132672ee0ab40b05a53f14cf5288.pdf",
+      "status": "initial-pass"
+    },
+    {
+      "id": "anthropic-opus-4-5_2025-11",
+      "vendor": "Anthropic",
+      "models": [
+        "Claude Opus 4.5",
+        "Claude Sonnet 4.5",
+        "Claude Haiku 4.5"
+      ],
+      "published": "2025-11",
+      "framework": "Responsible Scaling Policy (ASL)",
+      "url": "https://www.anthropic.com/claude-opus-4-5-system-card",
+      "status": "initial-pass"
+    },
+    {
+      "id": "anthropic-sonnet-4-5_2025-09",
+      "vendor": "Anthropic",
+      "models": [
+        "Claude Sonnet 4.5"
+      ],
+      "published": "2025-09",
+      "framework": "Responsible Scaling Policy (ASL)",
+      "url": "https://www.anthropic.com/claude-sonnet-4-5-system-card",
+      "status": "initial-pass"
+    },
+    {
+      "id": "anthropic-opus-4-sonnet-4_2025-05",
+      "vendor": "Anthropic",
+      "models": [
+        "Claude Opus 4",
+        "Claude Sonnet 4"
+      ],
+      "published": "2025-05",
+      "framework": "Responsible Scaling Policy (ASL-3 / ASL-2)",
+      "url": "https://www.anthropic.com/claude-4-system-card",
+      "status": "initial-pass"
+    },
+    {
+      "id": "openai-gpt-5-5_2026-04",
+      "vendor": "OpenAI",
+      "models": [
+        "GPT-5.5",
+        "GPT-5.5 Pro"
+      ],
+      "published": "2026-04-24",
+      "framework": "Preparedness Framework",
+      "url": "https://openai.com/index/gpt-5-5-system-card/",
+      "status": "initial-pass"
+    },
+    {
+      "id": "openai-gpt-5-2-codex_2025-12",
+      "vendor": "OpenAI",
+      "models": [
+        "GPT-5.2-Codex"
+      ],
+      "published": "2025-12-18",
+      "framework": "Preparedness Framework",
+      "note": "Addendum to GPT-5.2 system card",
+      "url": "https://cdn.openai.com/pdf/ac7c37ae-7f4c-4442-b741-2eabdeaf77e0/oai_5_2_Codex.pdf",
+      "status": "initial-pass"
+    },
+    {
+      "id": "openai-gpt-5_2025-08",
+      "vendor": "OpenAI",
+      "models": [
+        "GPT-5"
+      ],
+      "published": "2025-08-13",
+      "framework": "Preparedness Framework",
+      "url": "https://cdn.openai.com/gpt-5-system-card.pdf",
+      "status": "initial-pass"
+    },
+    {
+      "id": "google-gemini-3-pro_2025-11",
+      "vendor": "Google DeepMind",
+      "models": [
+        "Gemini 3 Pro"
+      ],
+      "published": "2025-11",
+      "framework": "Frontier Safety Framework (CCLs)",
+      "note": "Model Card and Frontier Safety Framework Report are separate PDFs",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+      "url_fsf_report": "https://storage.googleapis.com/deepmind-media/gemini/gemini_3_pro_fsf_report.pdf",
+      "status": "initial-pass"
+    },
+    {
+      "id": "google-gemini-2-5-pro_2025-06",
+      "vendor": "Google DeepMind",
+      "models": [
+        "Gemini 2.5 Pro"
+      ],
+      "published": "2025-06-27",
+      "framework": "Frontier Safety Framework (CCLs)",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Pro-Model-Card.pdf",
+      "status": "initial-pass"
+    }
+  ],
+  "status_legend": {
+    "registered": "catalogued with URL; source not yet downloaded",
+    "acquired": "source PDF downloaded locally (gitignored)",
+    "extracted": "text/figures extracted into corpus/<id>/ with metadata.json",
+    "analyzed": "scored against comparison/dimensions.md",
+    "initial-pass": "fetched from primary source, text extracted, card.md + metadata.json written, initial rubric scores in matrix.csv"
+  }
+}

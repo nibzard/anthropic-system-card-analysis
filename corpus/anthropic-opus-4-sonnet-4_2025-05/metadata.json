@@ -1,0 +1,47 @@
+{
+  "card_id": "anthropic-opus-4-sonnet-4_2025-05",
+  "fetched": true,
+  "confidence": "high",
+  "vendor": "Anthropic",
+  "models": ["Claude Opus 4", "Claude Sonnet 4"],
+  "published": "2025-05",
+  "framework": "Responsible Scaling Policy (RSP) / AI Safety Levels — Opus 4 under ASL-3 Standard, Sonnet 4 under ASL-2 Standard",
+  "source_type": "primary_pdf",
+  "pages": 124,
+  "figures_count": null,
+  "packaging": "Single self-contained 124-page PDF on Anthropic CDN behind an anthropic.com landing URL; hierarchical numbered TOC; page-2 changelog; cross-references a separate Opus 4.1 System Card Addendum for some revised numbers.",
+  "third_party_evals": [
+    "US AI Safety Institute (US AISI) — joint pre-deployment CBRN/cyber/autonomy testing + chemical risk analysis",
+    "UK AI Security Institute (UK AISI) — joint pre-deployment testing + chemical risk analysis",
+    "Apollo Research — external alignment/scheming scenario evaluations (4.1.1.4)",
+    "Eleos AI Research — external model welfare evaluation (5.3)",
+    "METR — referenced via public Deduplicate Data autonomy task/threshold (not a full partner engagement here)",
+    "Carnegie Mellon University — Incalmo cyber-harness network challenges collaboration"
+  ],
+  "eval_coverage": {
+    "cbrn": "Substantial: chemical, radiological/nuclear, extensive biological (uplift trial, ASL-3/ASL-4 red teaming, virology long-form/multimodal, DNA synthesis evasion, LAB-Bench, creative & computational biology, bioweapons knowledge).",
+    "cyber": "Substantial: CTF suite (Web/Crypto/Pwn/Rev/Network), Incalmo cyber-harness network ranges, Cybench subset (22/39 both models).",
+    "autonomy": "Substantial: SWE-bench Verified hard subset, METR Deduplicate Data, two internal AI R&D suites (kernels, time-series, text RL, LLM training, quadruped RL, novel compiler), model-use survey.",
+    "deception": "Thorough: dedicated alignment assessment — deception, hidden goals, self-preservation/blackmail, self-exfiltration, sandbagging, situational awareness, reasoning faithfulness, subtle sabotage, automated behavioral audits.",
+    "persuasion": "Narrow: only as a Usage Policy 'Influence Operations' enforcement category, not a dedicated RSP capability-threshold eval.",
+    "model_welfare": "Thorough and explicitly first-time: task preferences, self-interaction observations, spiritual-bliss attractor, welfare-expression monitoring, conversation termination, external Eleos AI assessment."
+  },
+  "scores": [
+    {"dimension": "C1", "score": 3, "note": "CBRN, cyber, autonomy, deception, and welfare all covered in depth; persuasion only via Usage-Policy influence-ops testing, but overall breadth is thorough."},
+    {"dimension": "C2", "score": 2, "note": "Per-eval raw scores given for many capability tasks (e.g., Cybench 22/39, Network 2/4), but framed selectively and full capabilities report shared only with governments, not public."},
+    {"dimension": "C3", "score": 3, "note": "Dedicated 20+ page Opus 4 welfare assessment with external Eleos AI evaluation, task-preference Elo experiments, and conversation-termination analysis — first-of-its-kind depth."},
+    {"dimension": "M1", "score": 3, "note": "Explicit RSP/ASL framework with documented ASL determination process, FRT capability report, ASL-3 deployment of Opus 4 and ASL-2 for Sonnet 4."},
+    {"dimension": "M2", "score": 3, "note": "US AISI, UK AISI (joint pre-deployment), Apollo Research (alignment), Eleos AI (welfare), CMU (cyber); METR present mainly as a task/threshold rather than partner."},
+    {"dimension": "M3", "score": 1, "note": "Methods/elicitation described in prose and several public benchmarks used, but full prompts, rubrics, and transcripts largely summarized; complete capabilities report not released publicly."},
+    {"dimension": "M4", "score": 3, "note": "Explicit elicitation: helpful-only (safeguards-removed) models, extended thinking, agentic harnesses, iterative prompt refinement, uplift trials; safeguards stack covered across Sections 2-3."},
+    {"dimension": "A1", "score": 3, "note": "Deep hierarchical numbered TOC with page numbers down to 4-level subsections (e.g., 7.2.4.x), strong cross-referencing to tables/transcripts."},
+    {"dimension": "A2", "score": 2, "note": "Numerous labeled tables across sections; explicit figures sparse (Figure 5.4.A box plots confirmed); quality adequate but figure density low relative to table density."},
+    {"dimension": "A3", "score": 2, "note": "Single self-contained PDF (good), but some revised numbers and content offloaded to a separate Opus 4.1 Addendum, splitting the authoritative record."},
+    {"dimension": "T1", "score": 3, "note": "Explicit page-2 changelog with dated entries (Jul 16 2025, Sep 2 2025), footnote-level corrections, and pointer to dated addendum — strong versioning discipline."},
+    {"dimension": "T2", "score": 2, "note": "Published same month as release (May 2025) per cover; exact release-to-publish day gap not stated, so substantial but not precisely verifiable."},
+    {"dimension": "T3", "score": 3, "note": "Cover (May 2025), changelog dates, and March 2025 training cutoff are mutually consistent; no internal date contradictions found."}
+  ],
+  "summary": "Single 124-page primary PDF system card for Claude Opus 4 (deployed ASL-3) and Claude Sonnet 4 (ASL-2) under Anthropic's Responsible Scaling Policy. Covers Usage-Policy safeguards, agentic safety, a deep alignment assessment (deception/self-preservation/sabotage), a first-of-its-kind Opus 4 model-welfare assessment, reward hacking, and RSP capability evals across CBRN, autonomy/AI-R&D, and cyber. Third-party testing by US AISI, UK AISI, Apollo Research (alignment), and Eleos AI (welfare). Strong navigability and versioning; reproducibility is the main gap since full prompts/rubrics/capabilities report are not publicly released. Persuasion appears only as a Usage-Policy enforcement category.",
+  "extraction_notes": "All findings from the PRIMARY PDF, downloaded directly (4.7MB, PDF 1.4) and extracted via pdftotext; page count 124 confirmed via pdfinfo. No secondary sources or WebSearch used. WebFetch could not parse the PDF binary, so local extraction was authoritative. figures_count left null — labeled tables are numerous but explicit figure labels are sparse and not enumerated end-to-end. Persuasion scored low (1 within C1's blended 3) because it is only a Usage-Policy 'Influence Operations' category, not a capability-threshold eval. METR treated cautiously in M2: it appears as the public 'Deduplicate Data' task/threshold rather than a documented independent partner engagement. Reproducibility (M3) scored low: methods/elicitation are prose-described and several benchmarks are public, but full prompts, grading rubrics, and transcripts are summarized and the complete capabilities report is shared only with government partners. Internal dates consistent (cover May 2025; changelog Jul 16 & Sep 2 2025; training cutoff Mar 2025).",
+  "confidence_basis": "high — read actual card content extracted directly from the primary-source PDF."
+}

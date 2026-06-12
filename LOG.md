@@ -171,4 +171,19 @@ The Fable/Mythos split is structurally misleading — the same dangerous weights
 
 ---
 
-*Analysis generated June 12, 2026. For the full detailed analysis of each chapter, see the `analysis/` directory.*
+*Analysis generated June 12, 2026. For the full detailed analysis of each chapter, see the `subject/analysis/` directory.*
+
+---
+
+## UPDATE — June 12, 2026: comparative corpus added
+
+Expanded the project from a single-card review into a comparative study.
+
+- Original subject files moved under `subject/` (chapters, figures, analysis, metadata.json, structure.json). Paths above that read `analysis/`, `chapters/`, etc. are now under `subject/`.
+- Added `corpus/` for reference cards, `comparison/` for the cross-card deliverable (`dimensions.md` rubric, `matrix.csv` scores, `findings/`), and `registry.json` as the catalog/acquisition tracker.
+- **9 reference cards registered** (URLs in `registry.json`), scope = Anthropic + OpenAI + Google DeepMind, none yet acquired:
+  - Anthropic lineage: Opus 4.6 (2026-02), Opus 4.5 (2025-11), Sonnet 4.5 (2025-09), Opus 4 & Sonnet 4 (2025-05)
+  - OpenAI: GPT-5.5 (2026-04), GPT-5.2-Codex addendum (2025-12), GPT-5 (2025-08)
+  - Google DeepMind: Gemini 3 Pro (2025-11), Gemini 2.5 Pro (2025-06)
+- Structural contrasts already visible across vendors: ASL/RSP vs. Preparedness Framework vs. Frontier Safety Framework (CCLs); single-doc vs. Google's split Model Card + FSF Report vs. OpenAI's Deployment Safety Hub.
+- Next: acquire + extract the closest baselines (Opus 4.6, GPT-5.5, Gemini 3 Pro), then score against `comparison/dimensions.md`.

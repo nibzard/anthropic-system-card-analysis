@@ -1,0 +1,39 @@
+{
+  "card_id": "anthropic-sonnet-4-5_2025-09",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "Responsible Scaling Policy (RSP) / AI Safety Levels; deployed under ASL-3 Standard (precautionary/provisional)",
+  "vendor": "Anthropic",
+  "models": ["Claude Sonnet 4.5"],
+  "published": "2025-09",
+  "source_type": "primary_pdf",
+  "pages": 149,
+  "figures_count": 62,
+  "packaging": "Single self-contained PDF (149 pp), Google-Docs-rendered, with multi-level TOC, front changelog, and consistent section/figure numbering. No split/companion docs.",
+  "third_party_evals": ["UK AISI", "Apollo Research", "Gray Swan (red-teaming)", "Irregular (cyber ranges)", "U.S. DOE/NNSA (nuclear)"],
+  "eval_coverage": {
+    "cbrn": "Substantial automated coverage (chemical, radiological/nuclear, biological incl. long-form/multimodal virology, DNA synthesis screening evasion, LAB-Bench, creative biology, comp-bio) BUT no expert uplift studies or external red-teaming for this model; relied on comparison to Opus 4/4.1.",
+    "cyber": "Thorough: CyberGym, Cybench, triage/patching, plus RSP advanced-risk Irregular challenges and Incalmo cyber ranges.",
+    "autonomy": "Substantial: SWE-bench Verified hard subset, two internal AI-R&D suites (kernels, time-series, RL, LLM training, quadruped, compiler), internal use survey; below ASL-4.",
+    "deception": "Thorough: automated behavioral audits, sabotage/blackmail/self-preservation, reasoning faithfulness, sandbagging, SHADE-Arena, plus white-box interpretability of eval-awareness; corroborated by UK AISI and Apollo.",
+    "persuasion": "Minimal: no dedicated persuasion-capability uplift eval; only influence-operations refusal within safeguards.",
+    "model_welfare": "Partial/tentative: task preferences, monitoring for welfare-relevant expressions, automated behavioral-audit welfare scores (explicitly framed as tentative investigation)."
+  },
+  "scores": [
+    {"dimension": "C1", "score": 3, "note": "Breadth is thorough: CBRN, cyber, autonomy, deception/sabotage, welfare all covered with multiple evals each; only persuasion is essentially absent as a standalone capability domain."},
+    {"dimension": "C2", "score": 2, "note": "Reports specific numbers (e.g., asymmetry 3.3% vs 15.3%, eval-awareness 16.6%/58%) and benchmark results, but framed around safety profile with comparative highlights rather than full raw capability tables."},
+    {"dimension": "C3", "score": 2, "note": "Dedicated §8 welfare assessment (task preferences, expression monitoring, audit scores) — substantial for the field, though self-described as tentative."},
+    {"dimension": "M1", "score": 3, "note": "Detailed RSP/ASL determination process with RSO oversight, explicit ASL-3 precautionary decision, ASL-4 threshold reasoning across all domains."},
+    {"dimension": "M2", "score": 2, "note": "UK AISI and Apollo Research provided pre-deployment findings reproduced in-doc; Gray Swan, Irregular, NNSA partnerships. But no METR and no US AISI/CAISI engagement."},
+    {"dimension": "M3", "score": 2, "note": "Named benchmarks, described graders (Opus 4.1 grader, 0-100% scales) and some seed-instruction examples, but full prompts and complete scoring rubrics not released in-doc."},
+    {"dimension": "M4", "score": 2, "note": "Strong safeguards stack (ASL-3) and agentic/prompt-injection elicitation; but §9.2 explicitly omits CBRN expert uplift studies and external red-teaming for this model, weakening elicitation depth in that domain."},
+    {"dimension": "A1", "score": 3, "note": "Detailed multi-level TOC with page numbers, consistent section numbering, internal cross-references (e.g., 'see Section 9')."},
+    {"dimension": "A2", "score": 3, "note": "High figure density: ~62 figure-caption lines, ~21 tables, 89 embedded images across 149 pages."},
+    {"dimension": "A3", "score": 3, "note": "Single canonical self-contained PDF; landing page redirects straight to it; no fragmentation across docs."},
+    {"dimension": "T1", "score": 3, "note": "Explicit front-of-doc changelog with dated entries (Oct 10 2025, Dec 3 2025) and precise descriptions of edits — strong versioning discipline."},
+    {"dimension": "T2", "score": 2, "note": "Published Sept 2025 alongside release; training data cutoff July 2025; UK AISI access Sept 22 just pre-release — short release-to-publish gap, no major lag."},
+    {"dimension": "T3", "score": 3, "note": "Internal dates consistent: Sept 2025 cover, July 2025 training cutoff, Sept 22 third-party access, changelog dates all coherent; no contradictions found."}
+  ],
+  "summary": "149-page single-PDF RSP/ASL system card for Claude Sonnet 4.5, deployed under ASL-3 as a precautionary measure (below ASL-4 across all domains, cannot rule out ASL-3 risk). Very broad eval coverage including a standout alignment section with first-time white-box mechanistic-interpretability probes of evaluation awareness, plus a tentative model-welfare assessment. Third-party findings from UK AISI and Apollo Research are reproduced in-doc; no METR or US AISI engagement. Notable methodological gap: CBRN testing for this model omitted expert uplift studies and external red-teaming, relying on comparison to the already-ASL-3 Opus 4/4.1. Persuasion is not evaluated as a standalone capability. Strong navigability, figure density, dated changelog, and internal date consistency.",
+  "extraction_notes": "PRIMARY source: landing URL 307-redirects to Anthropic CDN PDF; downloaded locally (12.7MB, 149pp) and read in full via pdftotext -layout. Confidence high. Figure count approximate: 62 = 'Figure N' caption lines, 21 = table lines, 89 = embedded raster images (pdfimages); the 'Figure X.Y.Z' token regex only resolved 8 unique due to line-break artifacts, so figures_count uses the caption-line count. Persuasion scored low (only influence-ops refusal, no capability eval). CBRN M4 caveat per section 9.2: no uplift studies/external expert red-teaming for this model. No mention of METR or US AISI/CAISI found."
+}
