@@ -199,3 +199,12 @@ Expanded the project from a single-card review into a comparative study.
   - `next-card-report.md` + `next-card-report.pdf` (15 pp., pandoc/xelatex) — Part I quality assessment + 10-card benchmark; Part II proposed structure, production process (8-week timeline, roles, open-threads protocol, definition of done), 5 QA gates, 6 eval-portfolio gaps. For the job application.
 - `job-description.md` saved at root; CLAUDE.md notes the writing sample context.
 - Possible next steps: OCR figure-locked benchmark numbers (OpenAI/Google cards); cross-framework normalization table (ASL ↔ Preparedness ↔ CCL); deeper chapter-level extraction of Opus 4.6 / GPT-5.5 / Gemini 3 Pro.
+
+---
+
+## UPDATE — June 12, 2026 (reframe): deliverables refocused on document quality at the meta level
+
+Per Niko's direction, both deliverables were reframed away from fact-drilling (e.g. UK AISI release timing) toward the meta-thesis: the card's defects form one family — locally coherent sections, globally inconsistent document — the signature of context-fragmented authoring, identical whether the fragments are many human contributors or many AI-assisted sessions (context breaking, consistency loss across runs, boilerplate where bookkeeping should be, non-repeatable assembly). No claim is made about how the card was produced; the diagnosis holds for any authorship mix.
+
+- `x-article.md`: new central sections "a 319-page document with a state problem" and "the system card as a build artifact"; AISI timing drama removed; checkpoint issue reframed as provenance bookkeeping.
+- `next-card-report.md`/`.pdf` (now 14 pp.): "Temporal Integrity" → "Provenance"; new §5 "The Pattern: State Kept in Prose" (diagnosis) and §8 "The Single Source of Truth: the Card as a Build Artifact" (results store, provenance-by-construction, terminology registry, claims ledger, repeatable assembly); exec summary findings reworded accordingly; internal cross-references re-verified after renumbering.

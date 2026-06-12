@@ -13,7 +13,7 @@ colorlinks: true
 linkcolor: NavyBlue
 urlcolor: NavyBlue
 abstract: |
-  Anthropic's Claude Fable 5 & Claude Mythos 5 system card (June 9, 2026; 319 pages, 152 figures) is the most comprehensive safety disclosure published by any AI lab. This report reviews the document as a communication and accountability artifact rather than as a body of science: its information architecture, its temporal integrity, and the health of the evaluation portfolio it reports on. It benchmarks the card against nine other frontier system cards published since May 2025 on a 14-dimension rubric, and closes with a concrete proposal — structure, templates, production timeline, and quality gates — for the next system card cycle. The analysis was prepared as an independent analysis for the the editorial role role.
+  Anthropic's Claude Fable 5 & Claude Mythos 5 system card (June 9, 2026; 319 pages, 152 figures) is the most comprehensive safety disclosure published by any AI lab. This report reviews the document as a communication and accountability artifact rather than as a body of science: its information architecture, the provenance clarity of its results, and the consistency of its claims across chapters. Its central diagnosis is that the card's defects form one recognizable family — locally coherent sections, globally inconsistent document — which is the signature of context-fragmented authoring, whether the fragments are many human contributors or many AI-assisted drafting sessions. The remedy proposed is the same for both: move document state out of prose and into structured, buildable artifacts. The report benchmarks the card against nine other frontier system cards on a 14-dimension rubric, and closes with a concrete proposal — document structure, a single-source-of-truth production model, timeline, roles, and quality gates — for the next system card cycle. Prepared as an independent analysis for the the editorial role role.
 ---
 
 # Executive Summary
@@ -22,20 +22,22 @@ This report applies the standard it proposes: the summary below contains the fin
 
 **The subject.** The Fable 5 / Mythos 5 system card leads all ten frontier system cards reviewed here on content: it is the only card from any vendor with a model welfare assessment, the deepest alignment assessment in the corpus, and one of the few reporting raw benchmark scores at scale. On a 14-dimension rubric it scores highest on coverage breadth, capabilities reporting, welfare, and elicitation/safeguards documentation.
 
-**The findings.** The document's weaknesses are concentrated in architecture and temporal integrity, not science:
+**The findings.** The document's weaknesses are concentrated in architecture, provenance, and cross-chapter consistency — not in the science:
 
 | # | Finding | Evidence | Severity |
 |---|---------|----------|----------|
 | 1 | Executive summary contains no quantitative data | pp. 2–3 are entirely qualitative prose | High |
 | 2 | Six safety regressions dispersed across four chapters with no consolidated view | −16pp self-harm; 5× browser injection; −5pp/−8pp malicious compliance; −9pp hallucination; 7× prefill | High |
 | 3 | Fable/Mythos configuration split never tabulated | Evaluated configuration switches throughout 319 pp. without a reference table | High |
-| 4 | "Final snapshots" claim contradicted by at least four checkpoint exceptions | UK AISI, METR pre-release; grader-awareness on "another version"; fixes developed concurrently | High |
-| 5 | External red-teaming incomplete at general release | UK AISI agentic cyber attack concluded after publication | Medium |
+| 4 | Result provenance is untracked: a global "final snapshots" claim coexists with at least four local checkpoint exceptions | UK AISI, METR pre-release; grader-awareness on "another version"; near-final system prompt | High |
+| 5 | Cross-chapter claims are not reconciled | "Most resilient against prompt injection to date" (§5.2) and a 5× injection regression (§5.2.2.3) never reference each other | Medium |
 | 6 | Evaluation suite saturating without a systemic account | TM-2 "less clear"; ART at 0.1% ASR for 3 generations; GPQA retired; CB-2 tabletop-only | Medium |
-| 7 | Comparability boilerplate undermines all trend claims | "Routine evaluation updates" footnote under 8+ tables in Ch. 4 alone | Medium |
+| 7 | Comparability boilerplate where a methodology ledger should be | Identical "routine evaluation updates" footnote under 8+ tables in Ch. 4 alone | Medium |
 | 8 | Versioning discipline regressed within Anthropic's own lineage | Opus 4.5 card had a dated changelog; Opus 4.6 and Fable/Mythos do not | Low |
 
-**The proposal.** Part II specifies the next card's skeleton (risk posture matrix, configuration table, checkpoint audit trail, testing-status-at-release table, evaluation health section), a production process (an eight-week timeline with named roles, an open-threads protocol, and a definition of done), five automatable consistency gates, and six evaluation-portfolio gaps to commission. None of it requires new science; all of it is document and process engineering, deliverable in one release cycle.
+**The diagnosis.** Findings 1–7 are one family: every section of the card is locally coherent, and the document as a whole is not. This is the characteristic signature of context-fragmented authoring — whether the contexts are many human contributors on different teams or many AI-assisted drafting sessions, each without memory of what the others wrote, framed, or promised. The failure modes are identical in both cases: state kept in prose, boilerplate where bookkeeping should be, claims that do not know about each other, and non-repeatable assembly across cycles.
+
+**The proposal.** Part II specifies the next card's skeleton (risk posture matrix, configuration table, checkpoint audit trail, evaluation health section), a single-source-of-truth production model in which tables and front matter are compiled from a structured data layer rather than typed into prose, a production process (an eight-week timeline with named roles, an open-threads protocol, and a definition of done), five automatable consistency gates, and six evaluation-portfolio gaps to commission. None of it requires new science; all of it is document and process engineering, deliverable in one release cycle — and applicable to any organization shipping long, many-author technical documents.
 
 \newpage
 
@@ -90,7 +92,7 @@ The stakes are concrete: the card's most alarming numbers (29.7% injection ASR, 
 
 The footnote "results for previous models show variance from previous system cards due to routine evaluation updates" appears under at least eight tables in Chapter 4 alone, and recurs through Chapters 5 and 8. As boilerplate, it is a blanket disclaimer that the comparison baseline is unstable — and nearly every safety claim in the card is a comparison against that baseline. The variance should be quantified, the baselines re-run, or the trend claims explicitly downgraded to approximations.
 
-# Temporal Integrity: Evaluations of a Moving Target
+# Provenance: Which Model Does Each Number Describe?
 
 ## The checkpoint problem
 
@@ -101,11 +103,9 @@ The introduction asserts: "Unless otherwise specified, all evaluations discussed
 - **The grader-awareness analysis** — the card's most novel white-box finding — was conducted on "another version of the model, which differs from the final Claude Mythos 5 in important ways that could lead to significantly different results" (§6.5.1).
 - **Internal usage data** (886 transcripts) came from a "near-final version" (§2.3.3–2.3.4); safeguards evaluations used a "near-final" system prompt still being revised during testing (§4.1).
 
-With this many exceptions, the default should be inverted: state that evaluations used multiple checkpoints and point to a per-evaluation audit table (§6 of this report) recording exactly which version each result describes.
+None of these exceptions is hidden — each is disclosed, honestly, in its own section. The problem is structural, not ethical: the global claim and the local exceptions were never reconciled, because no artifact in the production process tracks which checkpoint produced which number. Where the tested artifact changed during evaluation (the browser-injection and self-harm mitigations were both developed in response to findings, so the evaluated and released configurations differ by construction), the reader has no systematic way to know which results carry over.
 
-## Released while red-teaming was in progress
-
-At general release on June 9, UK AISI had demonstrated a single-turn cyber jailbreak "within a few hours" and was "progressing modifications" toward full agentic rollouts — work the card reports as succeeding "within a few more days," i.e., after publication. The browser-injection fix and the self-harm system-prompt fix were developed in response to evaluation findings, meaning the evaluated model and the released model had different safety profiles by construction. Each fact is disclosed; the aggregate picture — *the primary external red-teamer's headline attack concluded after the model reached general availability* — must be assembled by the reader.
+With this many exceptions, the default should be inverted: state that evaluations used multiple checkpoints and point to a per-evaluation audit table (§7 of this report) recording exactly which version each result describes, when, and whether it was re-validated on the final model. This is bookkeeping, not blame — and it is the difference between a claim a reader must trust and a claim a reader can check.
 
 ## The evaluation suite is losing discriminative power
 
@@ -118,6 +118,23 @@ Evidence distributed through the card:
 - The AECI acceleration trajectory rests on two frontier data points above trend (p. 46).
 
 The card is transparent about each instance but silent on the systemic implication: the safety case for each release is "approximately as safe as the last," and that argument requires instruments able to detect the difference. As evaluations saturate, the safety case slides from measurement toward narrative. This deserves a named section with named replacement plans, not five scattered admissions.
+
+# The Pattern: State Kept in Prose
+
+Sections 3–5 describe what look like separate defects. They are one defect observed from different angles:
+
+- Regressions dispersed across four chapters, synthesized nowhere (§3.2).
+- A configuration distinction maintained locally ("noted clearly throughout") but never consolidated (§3.3).
+- Identical boilerplate stamped under eight-plus tables where per-evaluation specifics belong (§3.4).
+- A global provenance claim contradicted by its own local exceptions (§4.1).
+- Superlative claims and regression findings in the same domain, forty pages apart, neither aware of the other (Finding 5).
+- Terminology — "comparable," "safe to deploy," "frontier" — drifting across chapters as each defines it locally.
+
+In every case: **the section is coherent; the document is not.** Nothing is wrong inside any single author's context. The defects live between contexts — in the synthesis, reconciliation, and bookkeeping work that no individual contributor owns.
+
+This is the characteristic failure signature of context-fragmented document production, and it is worth naming precisely because it is about to become ubiquitous. A document assembled by dozens of human contributors on different teams exhibits it. A document assembled across dozens of AI-assisted drafting sessions — each starting from a fresh context window, with no memory of what previous sessions wrote, framed, or promised — exhibits *exactly the same modes*: context breaking between sessions, consistency loss across runs, boilerplate where specifics should be, non-repeatable assembly from cycle to cycle. (No claim is made here about how this card was produced; the diagnosis holds for either authorship mix, which is precisely the point.) As labs and every other institution shift toward hybrid human–AI document pipelines, the number of contexts per document goes up, not down — and with it, this defect class.
+
+The remedy is also the same for both, and it is well understood in software engineering if not yet in document production: stop keeping state in prose. Part II builds the proposal around this principle.
 
 # Comparative Benchmark: Ten Frontier System Cards
 
@@ -162,7 +179,7 @@ The skeleton below preserves the current card's depth while inverting its orient
 
 **Front matter (pp. 1–6):**
 
-1. **Risk posture matrix [new]** — one page. One row per risk domain (CB-1, CB-2, Autonomy, Cyber, Alignment, Safeguards, Welfare): threshold status, confidence, trend vs. prior model, headline number with a section pointer. Every number must trace to a table in the body (Gate 4, §8).
+1. **Risk posture matrix [new]** — one page. One row per risk domain (CB-1, CB-2, Autonomy, Cyber, Alignment, Safeguards, Welfare): threshold status, confidence, trend vs. prior model, headline number with a section pointer. Every number must trace to a table in the body (Gate 4, §10).
 2. **Regression and improvement callout [new]** — every domain where the model performs worse or better than its predecessor, with numbers and mitigation status. The §3.1 table is the template; it should never again need to be assembled by a reader.
 3. **Configuration table [new]** — safeguards by configuration, surfaces by configuration, evaluated configuration by chapter. Re-referenced at every configuration switch in the body.
 4. **Quantitative chapter summary** — one paragraph per chapter, each containing its key figures.
@@ -178,9 +195,21 @@ The skeleton below preserves the current card's depth while inverting its orient
 9. **Cross-reference index [new]** — reader concerns mapped to all relevant sections.
 10. Table of contents (relocated from pp. 4–10), appendices.
 
+# The Single Source of Truth: the Card as a Build Artifact
+
+The structural proposals in §7 fail if they are maintained by hand — a hand-maintained audit table is one more piece of prose state to drift. The durable fix is to treat the system card as a **reproducible build from a structured data layer**, with prose as the human layer on top:
+
+1. **An evaluation results store.** Every result is a record: evaluation name and version, value, model checkpoint, date, methodology-change flag, external tester. Every table in the card — and the entire front matter — is compiled from this store, never typed. The audit table (§7, item 6) is a *view* of the store, not a separately maintained artifact.
+2. **Provenance tags by construction.** Because each number enters the document only through a record that carries its checkpoint and date, a "final snapshots unless otherwise specified" sentence is replaced by a specification that cannot disagree with the body. The §4.1 inconsistency becomes structurally impossible rather than procedurally discouraged.
+3. **A terminology registry.** One owned definition per load-bearing term ("comparable," "safe to deploy," "frontier," "state of the art"), linted against every chapter at build time. Drift is caught by the build, not by a careful reader after publication.
+4. **A claims ledger for superlatives and trends.** Any "most/best/first/to date" claim is registered with its supporting record and automatically checked against regression records in the same domain — forcing, e.g., the prompt-injection superlative and the browser-injection regression into one mutually-aware passage.
+5. **Repeatable assembly across cycles.** The next card starts from the same store, templates, and gates — not from a blank document. Per-cycle deltas (new evals, retired evals, changed methodologies) become diffs against the store, which is what makes the changelog (§7, item 5) cheap to produce and the cross-card trend claims trustworthy.
+
+This is modest tooling — a structured store, a document compiler, a handful of lint rules — not a platform. Its value is independent of authorship mix: it makes a forty-human document consistent, and it makes a forty-session AI-assisted document consistent, for the same reason. State that lives outside prose survives context boundaries; state that lives in prose does not.
+
 # Production Process
 
-System card production is a many-author, hard-deadline document program. The process below assumes the observed ~8-week cycle between final training checkpoints and release.
+System card production is a many-author, hard-deadline document program. The process below assumes the observed ~8-week cycle between final training checkpoints and release, and presumes the data layer of §8.
 
 ## Timeline and milestones
 
@@ -240,7 +269,9 @@ Six domains absent from the current card, ordered by deployment relevance:
 
 # Closing Note
 
-Nothing in Part II requires new research. The science in the current card is strong enough to support a far sharper document than the one wrapped around it; the gap is structure, process, and tooling — all closeable in a single release cycle. The system card is the closest thing this industry has to a public accountability instrument, and Anthropic's is the best of the genre. The proposals here are offered in the spirit of keeping it that way.
+Nothing in Part II requires new research. The science in the current card is strong enough to support a far sharper document than the one wrapped around it; the gap is structure, process, and tooling — all closeable in a single release cycle.
+
+The larger opportunity is generic. Long, many-author, high-stakes technical documents are increasingly assembled from fragments — by people, by AI assistance, and by both — and the defect family diagnosed in Part I will appear wherever that happens without a state discipline. The system card is the closest thing this industry has to a public accountability instrument, and Anthropic's is the best of the genre. The lab that first treats such documents as built artifacts rather than manuscripts will not just ship a better system card; it will set the template for how this class of document gets made.
 
 \newpage
 
