@@ -12,6 +12,7 @@ plans/
 # Build artifacts
 *.pdf
 *.zip
+!deliverables/*.pdf
 
 # Corpus raw extraction intermediates (regenerable from source PDFs; deeper pass standardizes these)
 corpus/**/*.txt

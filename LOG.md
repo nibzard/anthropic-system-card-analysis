@@ -187,3 +187,15 @@ Expanded the project from a single-card review into a comparative study.
   - Google DeepMind: Gemini 3 Pro (2025-11), Gemini 2.5 Pro (2025-06)
 - Structural contrasts already visible across vendors: ASL/RSP vs. Preparedness Framework vs. Frontier Safety Framework (CCLs); single-doc vs. Google's split Model Card + FSF Report vs. OpenAI's Deployment Safety Hub.
 - Next: acquire + extract the closest baselines (Opus 4.6, GPT-5.5, Gemini 3 Pro), then score against `comparison/dimensions.md`.
+
+---
+
+## UPDATE — June 12, 2026 (later): initial pass completed; deliverables produced
+
+- **Initial pass done**: all 9 corpus cards fetched from primary-source PDFs (pdftotext), scored on the 14-dimension rubric, written to `corpus/<id>/{card.md,metadata.json}`. Cross-card synthesis in `comparison/findings/00-initial-pass.md`; matrix fully populated including the subject row (scored from `subject/analysis/`). Registry statuses → `initial-pass`.
+- **Headline cross-card findings**: model welfare is Anthropic-only (C3: 2–3 vs. 0 everywhere else); persuasion tested as a capability by only 1 of 10 cards (Gemini 3 Pro); OpenAI leads external validation (GPT-5 names 9 evaluators, Google anonymizes); Anthropic's changelog discipline regressed Opus 4.5 → 4.6 → Fable/Mythos; subject card's A1 navigability (1) is the lowest of any Anthropic card.
+- **Deliverables** (in `deliverables/`):
+  - `x-article.md` — long-form X article, constructive-critic tone, no application mention. Audience: Anthropic employees.
+  - `next-card-report.md` + `next-card-report.pdf` (15 pp., pandoc/xelatex) — Part I quality assessment + 10-card benchmark; Part II proposed structure, production process (8-week timeline, roles, open-threads protocol, definition of done), 5 QA gates, 6 eval-portfolio gaps. For the job application.
+- `job-description.md` saved at root; CLAUDE.md notes the writing sample context.
+- Possible next steps: OCR figure-locked benchmark numbers (OpenAI/Google cards); cross-framework normalization table (ASL ↔ Preparedness ↔ CCL); deeper chapter-level extraction of Opus 4.6 / GPT-5.5 / Gemini 3 Pro.

@@ -2,6 +2,8 @@
 
 Critical analysis of Anthropic's **Claude Fable 5 & Claude Mythos 5 System Card** (June 9, 2026), benchmarked against a corpus of other frontier-model cards. Prose-only project — no code, no build, no tests. See @README.md for purpose and disclaimer.
 
+Built as a writing sample for Anthropic's **the editorial role** role (@job-description.md) — the cross-artifact consistency, editorial precision, and accuracy-guarding this analysis demonstrates map directly to that job's responsibilities.
+
 ## Layout
 
 - `subject/` — the card under review (Fable 5 / Mythos 5).
