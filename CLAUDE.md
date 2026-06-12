@@ -10,7 +10,7 @@ Built as a writing sample for Anthropic's **the editorial role** role (@job-desc
   - `chapters/` — source card split into markdown (`00-cover` … `10-appendix`). Read-only source; don't edit.
   - `analysis/` — per-chapter reviews + `subject/analysis/system-card-review-memo.md` (synthesis — START HERE).
   - `figures/` — 152 PNGs, `fig_PAGE_IDX_WxH.png`. `metadata.json` super-TOC/figure index. `structure.json` raw structure.
-- `corpus/` — reference cards for comparison, one dir per card (`{vendor}-{model}_{YYYY-MM}/`), each mirroring the subject schema (extracted text + `figures/` + `metadata.json`). Source PDFs are gitignored.
+- `corpus/` — reference cards for comparison, one dir per card (`{vendor}-{model}_{YYYY-MM}/`), each mirroring the subject schema: `card.md` (initial-pass review), `chapters/` (full text mechanically split from the source PDF), `metadata.json`. Source PDFs + raw `.txt` are local-only (gitignored).
 - `comparison/` — the cross-card deliverable: @comparison/dimensions.md (rubric), `matrix.csv` (card × dimension scores), `findings/` (per-axis write-ups).
 - @registry.json — catalog of every card (vendor, date, framework, URL, acquisition status). Source of truth for what exists and what's been acquired.
 - @LOG.md — master analysis log, findings synthesis, project history.

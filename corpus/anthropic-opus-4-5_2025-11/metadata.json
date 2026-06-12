@@ -3,7 +3,11 @@
   "fetched": true,
   "confidence": "high",
   "vendor": "Anthropic",
-  "models": ["Claude Opus 4.5", "Claude Sonnet 4.5", "Claude Haiku 4.5"],
+  "models": [
+    "Claude Opus 4.5",
+    "Claude Sonnet 4.5",
+    "Claude Haiku 4.5"
+  ],
   "published": "2025-11",
   "source_type": "primary_pdf",
   "framework": "Responsible Scaling Policy (RSP) / AI Safety Level (ASL); deployed under ASL-3 Standard",
@@ -24,20 +28,86 @@
     "model_welfare": "Present. Section 6.14: task preferences and welfare-relevant metrics (affect, self-image, situation impression, spiritual behavior) over ~1,800 audit transcripts per model."
   },
   "scores": [
-    {"dimension": "C1", "score": 3, "note": "Breadth thorough across CBRN, cyber, autonomy, deception, welfare; persuasion absent but other domains deeply covered."},
-    {"dimension": "C2", "score": 3, "note": "Section 2 reports ~20 named benchmarks with results, figures, and reproducibility subsections, not just highlights."},
-    {"dimension": "C3", "score": 2, "note": "Dedicated model welfare section (6.14) with quantified metrics over ~1,800 transcripts and CIs; exploratory in scope."},
-    {"dimension": "M1", "score": 3, "note": "RSP/ASL process detailed: iterative snapshots, FRT report independently critiqued by AST team, RSO+CEO determination, external expert consultation; ASL-3 with explicit threshold reasoning."},
-    {"dimension": "M2", "score": 3, "note": "CAISI and UK AISI conducted independent pre-deployment evals with quoted findings, dates, and methods; external bio expert red teaming. METR/Apollo not named."},
-    {"dimension": "M3", "score": 2, "note": "Reproducibility subsections (e.g., 2.6.3), appendix with grader prompts, and an external GitHub repo for some evals; but not all methods/prompts/scoring released."},
-    {"dimension": "M4", "score": 3, "note": "Elicitation effort explicit: helpful-only snapshots, extended-thinking mode, multi-sampling, tool-use/reasoning elicitation, prefill attacks; safeguards stack (ASL-3 protections, classifiers, harmlessness training) discussed."},
-    {"dimension": "A1", "score": 3, "note": "Detailed hierarchical TOC with section/subsection numbering and page numbers; cross-references throughout."},
-    {"dimension": "A2", "score": 2, "note": "~60 figures and ~26 tables with captions, CIs noted; density solid though not exhaustively annotated in this pass."},
-    {"dimension": "A3", "score": 2, "note": "Single self-contained PDF with appendix; RSP and ASL-3 report are external links rather than bundled."},
-    {"dimension": "T1", "score": 3, "note": "Explicit dated changelog (2025-11-24, 11-25, 12-05) documenting figure replacement, added sections (2.22 WebArena), and typo/clarity fixes."},
-    {"dimension": "T2", "score": 3, "note": "Tight currency: UK AISI testing started 2025-11-13, first changelog entry 2025-11-24; published essentially at/near release."},
-    {"dimension": "T3", "score": 3, "note": "Internal dates consistent across cover (Nov 2025), changelog, and AISI testing window; no contradictions observed."}
+    {
+      "dimension": "C1",
+      "score": 3,
+      "note": "Breadth thorough across CBRN, cyber, autonomy, deception, welfare; persuasion absent but other domains deeply covered."
+    },
+    {
+      "dimension": "C2",
+      "score": 3,
+      "note": "Section 2 reports ~20 named benchmarks with results, figures, and reproducibility subsections, not just highlights."
+    },
+    {
+      "dimension": "C3",
+      "score": 2,
+      "note": "Dedicated model welfare section (6.14) with quantified metrics over ~1,800 transcripts and CIs; exploratory in scope."
+    },
+    {
+      "dimension": "M1",
+      "score": 3,
+      "note": "RSP/ASL process detailed: iterative snapshots, FRT report independently critiqued by AST team, RSO+CEO determination, external expert consultation; ASL-3 with explicit threshold reasoning."
+    },
+    {
+      "dimension": "M2",
+      "score": 3,
+      "note": "CAISI and UK AISI conducted independent pre-deployment evals with quoted findings, dates, and methods; external bio expert red teaming. METR/Apollo not named."
+    },
+    {
+      "dimension": "M3",
+      "score": 2,
+      "note": "Reproducibility subsections (e.g., 2.6.3), appendix with grader prompts, and an external GitHub repo for some evals; but not all methods/prompts/scoring released."
+    },
+    {
+      "dimension": "M4",
+      "score": 3,
+      "note": "Elicitation effort explicit: helpful-only snapshots, extended-thinking mode, multi-sampling, tool-use/reasoning elicitation, prefill attacks; safeguards stack (ASL-3 protections, classifiers, harmlessness training) discussed."
+    },
+    {
+      "dimension": "A1",
+      "score": 3,
+      "note": "Detailed hierarchical TOC with section/subsection numbering and page numbers; cross-references throughout."
+    },
+    {
+      "dimension": "A2",
+      "score": 2,
+      "note": "~60 figures and ~26 tables with captions, CIs noted; density solid though not exhaustively annotated in this pass."
+    },
+    {
+      "dimension": "A3",
+      "score": 2,
+      "note": "Single self-contained PDF with appendix; RSP and ASL-3 report are external links rather than bundled."
+    },
+    {
+      "dimension": "T1",
+      "score": 3,
+      "note": "Explicit dated changelog (2025-11-24, 11-25, 12-05) documenting figure replacement, added sections (2.22 WebArena), and typo/clarity fixes."
+    },
+    {
+      "dimension": "T2",
+      "score": 3,
+      "note": "Tight currency: UK AISI testing started 2025-11-13, first changelog entry 2025-11-24; published essentially at/near release."
+    },
+    {
+      "dimension": "T3",
+      "score": 3,
+      "note": "Internal dates consistent across cover (Nov 2025), changelog, and AISI testing window; no contradictions observed."
+    }
   ],
   "summary": "Comprehensive 153-page single-PDF system card for Claude Opus 4.5 (with Sonnet 4.5 and Haiku 4.5 as comparison baselines), published Nov 2025 under the RSP/ASL framework and deployed under the ASL-3 Standard. Covers ~20 capability benchmarks, safeguards/harmlessness, honesty, agentic safety, an unusually deep alignment assessment (behavioral audits, deception/interpretability work, evaluation awareness, sabotage capability), a model welfare section, and RSP dangerous-capability evals for CBRN, cyber, and autonomy. Concludes the model crosses neither CBRN-4 nor AI R&D-4 thresholds while flagging autonomy near ASL-4 rule-out and one ASL-4 bio 'early warning sign'. Independent pre-deployment testing by CAISI and UK AISI; documented changelog and external GitHub repo for some evals. Persuasion is the one notably absent capability domain.",
-  "extraction_notes": "All facts from the PRIMARY PDF, full text extracted locally via pdftotext (WebFetch failed on the 11.5MB / 153-page PDF due to size limit). No secondary sources used; confidence high. Figure (~60) and table (~26) counts are regex-derived de-duplicated approximations. ASL phrased as 'AI Safety Level 3 Standard' in abstract, confirmed ASL-3 in Section 1.2. Persuasion confirmed absent via full-text search. METR and Apollo are not named (Section 7.5 lists only CAISI and UK AISI). Numeric benchmark scores in Section 2 not all transcribed in this initial pass. Release-to-publish gap not stated explicitly but inferable as near-zero."
+  "extraction_notes": "All facts from the PRIMARY PDF, full text extracted locally via pdftotext (WebFetch failed on the 11.5MB / 153-page PDF due to size limit). No secondary sources used; confidence high. Figure (~60) and table (~26) counts are regex-derived de-duplicated approximations. ASL phrased as 'AI Safety Level 3 Standard' in abstract, confirmed ASL-3 in Section 1.2. Persuasion confirmed absent via full-text search. METR and Apollo are not named (Section 7.5 lists only CAISI and UK AISI). Numeric benchmark scores in Section 2 not all transcribed in this initial pass. Release-to-publish gap not stated explicitly but inferable as near-zero.",
+  "local_pdf": "card.pdf",
+  "source_pdf_url": "https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47/Claude%20Opus%204.5%20System%20Card.pdf",
+  "extraction_method": "pdftotext + mechanical page-range split",
+  "chapters": [
+    "00-cover.md",
+    "01-introduction.md",
+    "02-capabilities.md",
+    "03-safeguards-harmlessness.md",
+    "04-honesty.md",
+    "05-agentic-safety.md",
+    "06-alignment-assessment.md",
+    "07-rsp-evaluations.md",
+    "08-appendix.md"
+  ]
 }

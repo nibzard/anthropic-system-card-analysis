@@ -208,3 +208,11 @@ Per Niko's direction, both deliverables were reframed away from fact-drilling (e
 
 - `x-article.md`: new central sections "a 319-page document with a state problem" and "the system card as a build artifact"; AISI timing drama removed; checkpoint issue reframed as provenance bookkeeping.
 - `next-card-report.md`/`.pdf` (now 14 pp.): "Temporal Integrity" → "Provenance"; new §5 "The Pattern: State Kept in Prose" (diagnosis) and §8 "The Single Source of Truth: the Card as a Build Artifact" (results store, provenance-by-construction, terminology registry, claims ledger, repeatable assembly); exec summary findings reworded accordingly; internal cross-references re-verified after renumbering.
+
+---
+
+## UPDATE — June 12, 2026: corpus fully deconstructed to subject schema
+
+All 9 corpus cards now mirror the subject layout: original PDF downloaded locally (gitignored) + full text mechanically split into `chapters/NN-slug.md` (awk/sed on pdftotext form-feed page boundaries — no retyping; ~100% char coverage verified per card; chapter boundaries spot-checked against each document's own TOC). 97 chapter files total; Gemini 3 Pro captures both PDFs of its split release (model card + FSF report, `fsf-` prefixed chapters). `metadata.json` per card gained `local_pdf`, `chapters`, `extraction_method` (+ `source_pdf_url` where resolved). Registry statuses → `extracted`.
+
+Extraction quirks worth remembering (recorded per-card in metadata/chapter headers): printed-vs-PDF page offsets differ per vendor (GPT-5 and Sonnet 4.5 offset by 1); benchmark tables in OpenAI/Google cards reflow as fragmented columns; raster-figure numbers remain unextractable without OCR; GPT-5.5's PDF CreationDate (Dec 2025) again contradicts its stated April 2026 date.

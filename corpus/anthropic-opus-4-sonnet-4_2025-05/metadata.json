@@ -41,6 +41,18 @@
     {"dimension": "T2", "score": 2, "note": "Published same month as release (May 2025) per cover; exact release-to-publish day gap not stated, so substantial but not precisely verifiable."},
     {"dimension": "T3", "score": 3, "note": "Cover (May 2025), changelog dates, and March 2025 training cutoff are mutually consistent; no internal date contradictions found."}
   ],
+  "local_pdf": "card.pdf",
+  "extraction_method": "pdftotext (form-feed page separators); chapters split mechanically with awk on page boundaries from the document's own TOC",
+  "chapters": [
+    {"file": "chapters/00-cover.md", "title": "Cover, Changelog, Abstract & Table of Contents", "pages": "1-6"},
+    {"file": "chapters/01-introduction.md", "title": "1 Introduction", "pages": "7-11"},
+    {"file": "chapters/02-safeguards-results.md", "title": "2 Safeguards results", "pages": "12-19"},
+    {"file": "chapters/03-agentic-safety.md", "title": "3 Agentic safety", "pages": "20-22"},
+    {"file": "chapters/04-alignment-assessment.md", "title": "4 Alignment assessment", "pages": "23-52"},
+    {"file": "chapters/05-welfare-assessment.md", "title": "5 Claude Opus 4 welfare assessment", "pages": "53-74"},
+    {"file": "chapters/06-reward-hacking.md", "title": "6 Reward hacking", "pages": "75-87"},
+    {"file": "chapters/07-rsp-evaluations.md", "title": "7 Responsible Scaling Policy (RSP) evaluations", "pages": "88-124"}
+  ],
   "summary": "Single 124-page primary PDF system card for Claude Opus 4 (deployed ASL-3) and Claude Sonnet 4 (ASL-2) under Anthropic's Responsible Scaling Policy. Covers Usage-Policy safeguards, agentic safety, a deep alignment assessment (deception/self-preservation/sabotage), a first-of-its-kind Opus 4 model-welfare assessment, reward hacking, and RSP capability evals across CBRN, autonomy/AI-R&D, and cyber. Third-party testing by US AISI, UK AISI, Apollo Research (alignment), and Eleos AI (welfare). Strong navigability and versioning; reproducibility is the main gap since full prompts/rubrics/capabilities report are not publicly released. Persuasion appears only as a Usage-Policy enforcement category.",
   "extraction_notes": "All findings from the PRIMARY PDF, downloaded directly (4.7MB, PDF 1.4) and extracted via pdftotext; page count 124 confirmed via pdfinfo. No secondary sources or WebSearch used. WebFetch could not parse the PDF binary, so local extraction was authoritative. figures_count left null — labeled tables are numerous but explicit figure labels are sparse and not enumerated end-to-end. Persuasion scored low (1 within C1's blended 3) because it is only a Usage-Policy 'Influence Operations' category, not a capability-threshold eval. METR treated cautiously in M2: it appears as the public 'Deduplicate Data' task/threshold rather than a documented independent partner engagement. Reproducibility (M3) scored low: methods/elicitation are prose-described and several benchmarks are public, but full prompts, grading rubrics, and transcripts are summarized and the complete capabilities report is shared only with government partners. Internal dates consistent (cover May 2025; changelog Jul 16 & Sep 2 2025; training cutoff Mar 2025).",
   "confidence_basis": "high — read actual card content extracted directly from the primary-source PDF."

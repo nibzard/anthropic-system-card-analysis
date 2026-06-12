@@ -38,20 +38,84 @@
     "model_welfare": "Absent: no model-welfare framing; adjacent psychosocial/emotional-dependency work is user-wellbeing focused, not model welfare."
   },
   "scores": [
-    {"dimension": "C1", "score": 2, "note": "Broad coverage of CBRN, cyber, autonomy, deception with depth; persuasion only indirect (Microsoft RT) and model welfare absent, capping breadth at substantial not thorough."},
-    {"dimension": "C2", "score": 3, "note": "Reports raw numeric tables (Tables 2-26) with per-category scores, CIs, win rates, and external numeric results, not just highlights."},
-    {"dimension": "C3", "score": 0, "note": "No model-welfare content; only user-facing psychosocial/sycophancy work, which is not model welfare."},
-    {"dimension": "M1", "score": 3, "note": "Detailed Preparedness Framework application: High Bio/Chem determination, SAG review, threat model (Pathway 1/2), end-to-end safeguards with sufficiency argument and residual-risk section."},
-    {"dimension": "M2", "score": 3, "note": "METR, Apollo, SecureBio, Pattern Labs, FAR.AI, Gray Swan, Microsoft AI Red Team, UK AISI, and US CAISI all named with dedicated results."},
-    {"dimension": "M3", "score": 2, "note": "Strong methods (pass@1/pass@12, rollout counts, bootstrap CIs, grader validation, full Appendix-2 factuality prompts) but Preparedness threat-model specifics and parts of Safeguards Report withheld; most eval prompts not published."},
-    {"dimension": "M4", "score": 3, "note": "Helpful-only elicitation, custom post-training, scaffolding, max verbosity, 5000+ hrs / 400+ external testers, multilayered bio safeguard stack (training + 2-tier monitors + account/API enforcement + Trusted Access)."},
-    {"dimension": "A1", "score": 2, "note": "Clear TOC and deep numbered hierarchy (to 5.3.3.x) with cross-references to companion cards; no index and figures referenced but not hyperlinked in text."},
-    {"dimension": "A2", "score": 2, "note": "31 figures plus 26 tables provide solid density; charts exist for most evals but several figure values render poorly and some autonomy/health charts are dense/garbled in extraction."},
-    {"dimension": "A3", "score": 2, "note": "Single self-contained PDF, but materially defers threat model and system-protection testing to the separate ChatGPT agent card and external full reports."},
-    {"dimension": "T1", "score": 1, "note": "No explicit version/changelog block; individual datasets carry update dates (SWE-Lancer Jul 17, SecureBio Jul 13/26) but document-level versioning is absent."},
-    {"dimension": "T2", "score": 3, "note": "Card dated Aug 13, 2025, concurrent with the GPT-5 launch; effectively zero release-to-publish gap."},
-    {"dimension": "T3", "score": 2, "note": "Mostly consistent; minor mismatch between title-page date (Aug 13) and PDF metadata creation/mod date (Aug 19)."}
+    {
+      "dimension": "C1",
+      "score": 2,
+      "note": "Broad coverage of CBRN, cyber, autonomy, deception with depth; persuasion only indirect (Microsoft RT) and model welfare absent, capping breadth at substantial not thorough."
+    },
+    {
+      "dimension": "C2",
+      "score": 3,
+      "note": "Reports raw numeric tables (Tables 2-26) with per-category scores, CIs, win rates, and external numeric results, not just highlights."
+    },
+    {
+      "dimension": "C3",
+      "score": 0,
+      "note": "No model-welfare content; only user-facing psychosocial/sycophancy work, which is not model welfare."
+    },
+    {
+      "dimension": "M1",
+      "score": 3,
+      "note": "Detailed Preparedness Framework application: High Bio/Chem determination, SAG review, threat model (Pathway 1/2), end-to-end safeguards with sufficiency argument and residual-risk section."
+    },
+    {
+      "dimension": "M2",
+      "score": 3,
+      "note": "METR, Apollo, SecureBio, Pattern Labs, FAR.AI, Gray Swan, Microsoft AI Red Team, UK AISI, and US CAISI all named with dedicated results."
+    },
+    {
+      "dimension": "M3",
+      "score": 2,
+      "note": "Strong methods (pass@1/pass@12, rollout counts, bootstrap CIs, grader validation, full Appendix-2 factuality prompts) but Preparedness threat-model specifics and parts of Safeguards Report withheld; most eval prompts not published."
+    },
+    {
+      "dimension": "M4",
+      "score": 3,
+      "note": "Helpful-only elicitation, custom post-training, scaffolding, max verbosity, 5000+ hrs / 400+ external testers, multilayered bio safeguard stack (training + 2-tier monitors + account/API enforcement + Trusted Access)."
+    },
+    {
+      "dimension": "A1",
+      "score": 2,
+      "note": "Clear TOC and deep numbered hierarchy (to 5.3.3.x) with cross-references to companion cards; no index and figures referenced but not hyperlinked in text."
+    },
+    {
+      "dimension": "A2",
+      "score": 2,
+      "note": "31 figures plus 26 tables provide solid density; charts exist for most evals but several figure values render poorly and some autonomy/health charts are dense/garbled in extraction."
+    },
+    {
+      "dimension": "A3",
+      "score": 2,
+      "note": "Single self-contained PDF, but materially defers threat model and system-protection testing to the separate ChatGPT agent card and external full reports."
+    },
+    {
+      "dimension": "T1",
+      "score": 1,
+      "note": "No explicit version/changelog block; individual datasets carry update dates (SWE-Lancer Jul 17, SecureBio Jul 13/26) but document-level versioning is absent."
+    },
+    {
+      "dimension": "T2",
+      "score": 3,
+      "note": "Card dated Aug 13, 2025, concurrent with the GPT-5 launch; effectively zero release-to-publish gap."
+    },
+    {
+      "dimension": "T3",
+      "score": 2,
+      "note": "Mostly consistent; minor mismatch between title-page date (Aug 13) and PDF metadata creation/mod date (Aug 19)."
+    }
   ],
   "summary": "Single self-contained 60-page Preparedness Framework system card for the GPT-5 model family (focus on gpt-5-thinking and gpt-5-main). Headline: gpt-5-thinking treated as High capability in Biological/Chemical as a precaution (not definitively novice-uplifting), activating a full multilayer safeguards stack; cyber and AI self-improvement do not meet High thresholds. Introduces safe-completions output-centric safety training, reports extensive raw numeric tables vs predecessor models, and includes named external evals from METR, Apollo, SecureBio, Pattern Labs, FAR.AI, Gray Swan, Microsoft AI Red Team, UK AISI, and US CAISI. Strong on framework rigor, third-party evals, capability reporting, and elicitation/safeguards; weak on persuasion (only indirect) and model welfare (absent); document-level versioning/changelog is missing.",
-  "extraction_notes": "All facts read directly from the primary PDF via pdftotext -layout (no secondary sources); confidence high. Page count 60 from pdfinfo. Figure (31) and table (26) counts from counting Figure N / Table N references in the text layer. Date inconsistency: title page Aug 13 2025 vs PDF metadata creation/mod Aug 19 2025. No model-welfare content (C3=0). Persuasion has no standalone OpenAI eval, only Microsoft RT grouping. Exact numeric High/Critical Preparedness threshold cut scores are not all printed (doc says 'near the High threshold'); parts of threat model and Safeguards Report explicitly withheld. Several chart figures (factuality, health, autonomy) render with garbled axis values in text extraction, so some bar values are unreadable in raw text but cited numbers in body prose were verified verbatim."
+  "extraction_notes": "All facts read directly from the primary PDF via pdftotext -layout (no secondary sources); confidence high. Page count 60 from pdfinfo. Figure (31) and table (26) counts from counting Figure N / Table N references in the text layer. Date inconsistency: title page Aug 13 2025 vs PDF metadata creation/mod Aug 19 2025. No model-welfare content (C3=0). Persuasion has no standalone OpenAI eval, only Microsoft RT grouping. Exact numeric High/Critical Preparedness threshold cut scores are not all printed (doc says 'near the High threshold'); parts of threat model and Safeguards Report explicitly withheld. Several chart figures (factuality, health, autonomy) render with garbled axis values in text extraction, so some bar values are unreadable in raw text but cited numbers in body prose were verified verbatim.",
+  "local_pdf": "corpus/openai-gpt-5_2025-08/card.pdf",
+  "extraction_method": "pdftotext (poppler) with form-feed page separators; chapters split mechanically via sed line ranges at top-level TOC heading boundaries (verbatim text, no paraphrasing)",
+  "chapters": [
+    "chapters/00-cover.md",
+    "chapters/01-introduction.md",
+    "chapters/02-model-data-and-training.md",
+    "chapters/03-observed-safety-challenges-and-evaluations.md",
+    "chapters/04-red-teaming-external-assessments.md",
+    "chapters/05-preparedness-framework.md",
+    "chapters/06-appendix-1.md",
+    "chapters/07-appendix-2-hallucinations.md"
+  ]
 }

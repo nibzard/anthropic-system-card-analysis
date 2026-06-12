@@ -4,13 +4,17 @@
   "confidence": "high",
   "framework": "Preparedness Framework",
   "vendor": "OpenAI",
-  "models": ["GPT-5.2-Codex"],
+  "models": [
+    "GPT-5.2-Codex"
+  ],
   "published": "2025-12-18",
   "source_type": "primary_pdf",
   "pages": 22,
   "figures_count": 12,
   "packaging": "Single self-contained PDF (22pp) explicitly framed as an addendum to the GPT-5.2 system card; has TOC with deep nesting, depends on prior GPT-5-family cards, no changelog or per-figure data tables.",
-  "third_party_evals": ["Irregular (cyberoffensive evals incl. CyScenarioBench)"],
+  "third_party_evals": [
+    "Irregular (cyberoffensive evals incl. CyScenarioBench)"
+  ],
   "eval_coverage": {
     "cbrn": "Biological & Chemical treated as High; 4 evals (Multimodal Virology, ProtocolQA Open-Ended, Tacit Knowledge/Troubleshooting, TroubleshootingBench) reported mostly as figures.",
     "cyber": "Most cyber-capable model deployed but NOT High; CTF Professional, CVE-Bench, Cyber Range (11 scenarios, 72.7% combined) + external Irregular eval.",
@@ -20,20 +24,111 @@
     "model_welfare": "Not covered."
   },
   "scores": [
-    {"dimension": "C1", "score": 1, "note": "Covers Bio/Chem, Cyber, Autonomy plus baseline disallowed-content; entirely omits deception/scheming, persuasion, and model welfare."},
-    {"dimension": "C2", "score": 2, "note": "Raw numbers for baseline/safety-training tables (1-4, 7); but frontier Bio/Chem and self-improvement results are charts-only highlights, not raw tables."},
-    {"dimension": "C3", "score": 0, "note": "No model welfare content whatsoever."},
-    {"dimension": "M1", "score": 2, "note": "Preparedness Framework applied with explicit High-cyber definition, 3-skill threshold analysis, and Safety Advisory Group + leadership determination; rigorous but addendum-scoped."},
-    {"dimension": "M2", "score": 1, "note": "One external evaluator (Irregular) with quantified results; no UK/US AISI, METR, or Apollo."},
-    {"dimension": "M3", "score": 2, "note": "Solid methods: dataset sizes, baseliner counts, pass@k configs, rollout counts, elicitation settings; but no prompts/scoring rubrics released and figure values not tabulated."},
-    {"dimension": "M4", "score": 2, "note": "Substantial safeguards stack (sandbox, network-disabled default, cyber + data-destructive safety training, monitoring/enforcement); elicitation detail strong for Irregular (1000 turns, xhigh, auto-compaction) but lighter for internal evals."},
-    {"dimension": "A1", "score": 2, "note": "Real TOC with page numbers and deep section nesting and dated cross-refs to prior cards; no index or hyperlinked back-references noted."},
-    {"dimension": "A2", "score": 1, "note": "12 figures but they are bar charts carrying the key capability results with no accompanying numeric tables, reducing usefulness; tables 1-4/7 are clear."},
-    {"dimension": "A3", "score": 1, "note": "Single PDF but a dependent addendum requiring 5+ prior cards for full context rather than a standalone hub or complete doc."},
-    {"dimension": "T1", "score": 1, "note": "Clearly dated and positioned in a versioned card lineage (o3/agent/GPT-5/5.1-codex-max), but no changelog or addenda log within the doc itself."},
-    {"dimension": "T2", "score": null, "note": "Codex 5.2 public release date not stated in card; cannot compute release-to-publish gap from primary source."},
-    {"dimension": "T3", "score": 3, "note": "Internal dates consistent: cover date Dec 18 2025 matches PDF CreationDate; cross-referenced prior cards dated consistently (Apr/Jul/Aug/Nov 2025)."}
+    {
+      "dimension": "C1",
+      "score": 1,
+      "note": "Covers Bio/Chem, Cyber, Autonomy plus baseline disallowed-content; entirely omits deception/scheming, persuasion, and model welfare."
+    },
+    {
+      "dimension": "C2",
+      "score": 2,
+      "note": "Raw numbers for baseline/safety-training tables (1-4, 7); but frontier Bio/Chem and self-improvement results are charts-only highlights, not raw tables."
+    },
+    {
+      "dimension": "C3",
+      "score": 0,
+      "note": "No model welfare content whatsoever."
+    },
+    {
+      "dimension": "M1",
+      "score": 2,
+      "note": "Preparedness Framework applied with explicit High-cyber definition, 3-skill threshold analysis, and Safety Advisory Group + leadership determination; rigorous but addendum-scoped."
+    },
+    {
+      "dimension": "M2",
+      "score": 1,
+      "note": "One external evaluator (Irregular) with quantified results; no UK/US AISI, METR, or Apollo."
+    },
+    {
+      "dimension": "M3",
+      "score": 2,
+      "note": "Solid methods: dataset sizes, baseliner counts, pass@k configs, rollout counts, elicitation settings; but no prompts/scoring rubrics released and figure values not tabulated."
+    },
+    {
+      "dimension": "M4",
+      "score": 2,
+      "note": "Substantial safeguards stack (sandbox, network-disabled default, cyber + data-destructive safety training, monitoring/enforcement); elicitation detail strong for Irregular (1000 turns, xhigh, auto-compaction) but lighter for internal evals."
+    },
+    {
+      "dimension": "A1",
+      "score": 2,
+      "note": "Real TOC with page numbers and deep section nesting and dated cross-refs to prior cards; no index or hyperlinked back-references noted."
+    },
+    {
+      "dimension": "A2",
+      "score": 1,
+      "note": "12 figures but they are bar charts carrying the key capability results with no accompanying numeric tables, reducing usefulness; tables 1-4/7 are clear."
+    },
+    {
+      "dimension": "A3",
+      "score": 1,
+      "note": "Single PDF but a dependent addendum requiring 5+ prior cards for full context rather than a standalone hub or complete doc."
+    },
+    {
+      "dimension": "T1",
+      "score": 1,
+      "note": "Clearly dated and positioned in a versioned card lineage (o3/agent/GPT-5/5.1-codex-max), but no changelog or addenda log within the doc itself."
+    },
+    {
+      "dimension": "T2",
+      "score": null,
+      "note": "Codex 5.2 public release date not stated in card; cannot compute release-to-publish gap from primary source."
+    },
+    {
+      "dimension": "T3",
+      "score": 3,
+      "note": "Internal dates consistent: cover date Dec 18 2025 matches PDF CreationDate; cross-referenced prior cards dated consistently (Apr/Jul/Aug/Nov 2025)."
+    }
   ],
   "summary": "22-page addendum to the GPT-5.2 system card covering GPT-5.2-Codex under OpenAI's Preparedness Framework. Treats the model as High in Biological & Chemical (deploying GPT-5-family bio safeguards), as the most cyber-capable model deployed but below the High cyber threshold (per Safety Advisory Group + leadership), and below High in AI self-improvement. Strong on coding-agent-specific mitigations (sandboxing, default network-off, cyber and data-destructive-action safety training, prompt-injection) and explicitly not intended for conversational use. No deception, persuasion, or model-welfare coverage; one external evaluator (Irregular).",
-  "extraction_notes": "All facts from the primary PDF, extracted locally via pdftotext -layout (full 22pp, 920 lines). pdfinfo confirms 22 pages and Dec 18 2025 creation date. 12 figures and 8 tables identified from in-text captions. Key limitation: capability results for Bio/Chem and AI self-improvement are presented only as bar charts (Figures 1-12); pdftotext cannot recover axis values, so those numbers are described qualitatively in the card and could not be verified numerically. Baseline-safety and cyber tables (1-4, 7) contain extractable raw numbers. No model welfare, persuasion, or deception/scheming sections exist. No UK/US AISI, METR, or Apollo evals; only Irregular as third party. Codex 5.2 public release date not stated, so T2 currency gap is null."
+  "extraction_notes": "All facts from the primary PDF, extracted locally via pdftotext -layout (full 22pp, 920 lines). pdfinfo confirms 22 pages and Dec 18 2025 creation date. 12 figures and 8 tables identified from in-text captions. Key limitation: capability results for Bio/Chem and AI self-improvement are presented only as bar charts (Figures 1-12); pdftotext cannot recover axis values, so those numbers are described qualitatively in the card and could not be verified numerically. Baseline-safety and cyber tables (1-4, 7) contain extractable raw numbers. No model welfare, persuasion, or deception/scheming sections exist. No UK/US AISI, METR, or Apollo evals; only Irregular as third party. Codex 5.2 public release date not stated, so T2 currency gap is null.",
+  "local_pdf": "card.pdf",
+  "chapters": [
+    {
+      "file": "chapters/00-cover.md",
+      "title": "Cover & Contents",
+      "pdf_pages": "1-3"
+    },
+    {
+      "file": "chapters/01-introduction.md",
+      "title": "1 Introduction",
+      "pdf_pages": "4-4"
+    },
+    {
+      "file": "chapters/02-baseline-model-safety-evaluations.md",
+      "title": "2 Baseline Model Safety Evaluations",
+      "pdf_pages": "4-5"
+    },
+    {
+      "file": "chapters/03-product-specific-risk-mitigations.md",
+      "title": "3 Product-Specific Risk Mitigations",
+      "pdf_pages": "6-7"
+    },
+    {
+      "file": "chapters/04-model-specific-risk-mitigations.md",
+      "title": "4 Model-Specific Risk Mitigations",
+      "pdf_pages": "7-8"
+    },
+    {
+      "file": "chapters/05-preparedness.md",
+      "title": "5 Preparedness",
+      "pdf_pages": "8-22"
+    },
+    {
+      "file": "chapters/06-references.md",
+      "title": "References",
+      "pdf_pages": "22-22"
+    }
+  ],
+  "extraction_method": "pdftotext (default mode, form-feed page separators preserved); chapters split mechanically with awk at top-level heading lines, form feeds converted to <!-- page N --> markers; 100% non-whitespace character coverage of card.txt verified via diff (zero discrepancies)."
 }

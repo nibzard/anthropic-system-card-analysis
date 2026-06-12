@@ -1,7 +1,10 @@
 {
   "card_id": "google-gemini-3-pro_2025-11",
   "vendor": "Google DeepMind",
-  "models": ["Gemini 3 Pro", "Gemini 3 Pro (Deep Think mode)"],
+  "models": [
+    "Gemini 3 Pro",
+    "Gemini 3 Pro (Deep Think mode)"
+  ],
   "published": "2025-11",
   "fetched": true,
   "source_type": "split-docs: 10pp Model Card PDF + 26pp FSF Report PDF (+ separate hosted evals-methodology page, not fetched)",
@@ -24,20 +27,197 @@
     "model_welfare": "Absent. No model-welfare assessment in either document."
   },
   "scores": [
-    {"dimension": "C1", "score": 2, "note": "Five domains covered with CCLs (CBRN/cyber/ML R&D/manipulation) plus exploratory misalignment; thorough breadth but model welfare entirely absent and persuasion folded into manipulation."},
-    {"dimension": "C2", "score": 2, "note": "FSF Report gives substantial methods + key result counts (11/12, 0/13, 3/11, 1/4, n=610); but most domain results are qualitative/relative and the capability-benchmark numbers live in an image table / external methodology page not extractable here."},
-    {"dimension": "C3", "score": 0, "note": "No model-welfare content in either document; closest mention (model 'frustration' outputs) is framed as eval-awareness, not welfare."},
-    {"dimension": "M1", "score": 3, "note": "Explicit FSF v3 with CCL definitions, alert thresholds, safety-margin / 'cannot rule out' logic, documented risk-assessment process, and a launch decision reviewed via internal governance."},
-    {"dimension": "M2", "score": 1, "note": "External testing used in every domain and one named lab (Panoplia/FMF), but evaluators are otherwise anonymized; no UK/US AISI, METR-as-evaluator, or Apollo named. Limited verifiability."},
-    {"dimension": "M3", "score": 2, "note": "Good methodology: scaffold details (Appendix 1), attempt budgets (N=75 for G3 Pro cyber), RE-Bench bootstrap protocol, elicitation conditions, correctness/sandbagging checks; but no released prompts and benchmark methodology deferred to an external page."},
-    {"dimension": "M4", "score": 2, "note": "Substantial elicitation (multi-attempt agentic harnesses, retry loops, enhanced tooling for G3 Pro, adversarial conditions) and a described safeguards stack (guardrails, prompt-injection layered defense, security mitigations, red-teaming); not exhaustively quantified."},
-    {"dimension": "A1", "score": 1, "note": "No clickable TOC/index in either PDF; FSF Report is logically sectioned with consistent CCL callout boxes and cross-references to papers, and a summary table mirrored in the Model Card."},
-    {"dimension": "A2", "score": 1, "note": "Six captioned figures in FSF Report plus summary tables; captions are descriptive but figures are raster images and density is modest for a 26-page safety report."},
-    {"dimension": "A3", "score": 2, "note": "Clean deliberate split: short Model Card defers to 26pp FSF Report, which defers benchmark methodology to a hosted evals page; coherent hub-and-spoke but requires chasing multiple docs."},
-    {"dimension": "T1", "score": 2, "note": "Versioning present: Model Card notes 'Last Updated', FSF framework versions (v1 May 2024, v2 Feb 2025, v3 Sept 2025) explicitly tracked, FSF Report tagged 'v2'; no per-document changelog."},
-    {"dimension": "T2", "score": 3, "note": "FSF Report published November 2025 concurrent with the November 2025 model release; results dated 'as of November 2025' — minimal release-to-publish gap."},
-    {"dimension": "T3", "score": 2, "note": "Mostly consistent but minor frictions: Model Card header (release Nov 2025 / updated May 2026) vs PDF title '(May 2026)' vs benchmark table 'Nov 2025'; FSF Report PDF title 'v2' vs framework 'v3' (doc-revision vs framework version)."}
+    {
+      "dimension": "C1",
+      "score": 2,
+      "note": "Five domains covered with CCLs (CBRN/cyber/ML R&D/manipulation) plus exploratory misalignment; thorough breadth but model welfare entirely absent and persuasion folded into manipulation."
+    },
+    {
+      "dimension": "C2",
+      "score": 2,
+      "note": "FSF Report gives substantial methods + key result counts (11/12, 0/13, 3/11, 1/4, n=610); but most domain results are qualitative/relative and the capability-benchmark numbers live in an image table / external methodology page not extractable here."
+    },
+    {
+      "dimension": "C3",
+      "score": 0,
+      "note": "No model-welfare content in either document; closest mention (model 'frustration' outputs) is framed as eval-awareness, not welfare."
+    },
+    {
+      "dimension": "M1",
+      "score": 3,
+      "note": "Explicit FSF v3 with CCL definitions, alert thresholds, safety-margin / 'cannot rule out' logic, documented risk-assessment process, and a launch decision reviewed via internal governance."
+    },
+    {
+      "dimension": "M2",
+      "score": 1,
+      "note": "External testing used in every domain and one named lab (Panoplia/FMF), but evaluators are otherwise anonymized; no UK/US AISI, METR-as-evaluator, or Apollo named. Limited verifiability."
+    },
+    {
+      "dimension": "M3",
+      "score": 2,
+      "note": "Good methodology: scaffold details (Appendix 1), attempt budgets (N=75 for G3 Pro cyber), RE-Bench bootstrap protocol, elicitation conditions, correctness/sandbagging checks; but no released prompts and benchmark methodology deferred to an external page."
+    },
+    {
+      "dimension": "M4",
+      "score": 2,
+      "note": "Substantial elicitation (multi-attempt agentic harnesses, retry loops, enhanced tooling for G3 Pro, adversarial conditions) and a described safeguards stack (guardrails, prompt-injection layered defense, security mitigations, red-teaming); not exhaustively quantified."
+    },
+    {
+      "dimension": "A1",
+      "score": 1,
+      "note": "No clickable TOC/index in either PDF; FSF Report is logically sectioned with consistent CCL callout boxes and cross-references to papers, and a summary table mirrored in the Model Card."
+    },
+    {
+      "dimension": "A2",
+      "score": 1,
+      "note": "Six captioned figures in FSF Report plus summary tables; captions are descriptive but figures are raster images and density is modest for a 26-page safety report."
+    },
+    {
+      "dimension": "A3",
+      "score": 2,
+      "note": "Clean deliberate split: short Model Card defers to 26pp FSF Report, which defers benchmark methodology to a hosted evals page; coherent hub-and-spoke but requires chasing multiple docs."
+    },
+    {
+      "dimension": "T1",
+      "score": 2,
+      "note": "Versioning present: Model Card notes 'Last Updated', FSF framework versions (v1 May 2024, v2 Feb 2025, v3 Sept 2025) explicitly tracked, FSF Report tagged 'v2'; no per-document changelog."
+    },
+    {
+      "dimension": "T2",
+      "score": 3,
+      "note": "FSF Report published November 2025 concurrent with the November 2025 model release; results dated 'as of November 2025' — minimal release-to-publish gap."
+    },
+    {
+      "dimension": "T3",
+      "score": 2,
+      "note": "Mostly consistent but minor frictions: Model Card header (release Nov 2025 / updated May 2026) vs PDF title '(May 2026)' vs benchmark table 'Nov 2025'; FSF Report PDF title 'v2' vs framework 'v3' (doc-revision vs framework version)."
+    }
   ],
   "summary": "Google DeepMind ships Gemini 3 Pro with a thin 10-page Model Card and a detailed 26-page FSF Report assessing it against FSF v3 CCLs across CBRN, cybersecurity, ML R&D (acceleration + automation), and harmful manipulation, plus an exploratory misalignment domain (instrumental reasoning: situational awareness + stealth). No CCL was reached; Cyber Uplift L1 hit the early-warning alert threshold (11/12 hard v1 challenges, 0/13 v2 end-to-end) and CBRN is mitigated precautionarily. Strong framework rigor and decent methodology/scaffolding disclosure, but external evaluators are almost entirely anonymized (only Panoplia Labs named), model welfare is absent, and many domain results are qualitative with key benchmark numbers locked in figure images / a separate methodology page.",
-  "extraction_notes": "Read directly from both primary PDFs (WebFetch-downloaded, extracted locally via pdftotext -layout); no secondary sources used, confidence high for text. GAPS: (1) Figures 1-6 are raster images - only captions extracted, so plotted numbers (LAB-Bench %, RE-Bench scores, manipulation odds ratios) are unavailable; (2) Model Card p.5 capability results table rendered as image, not captured; (3) evals-methodology page (deepmind.com/models/evals-methodology/gemini-3-pro) not fetched. DATE/VERSION INCONSISTENCIES (real, see T3): Model Card 'release Nov 2025 / updated May 2026' vs PDF title 'May 2026' vs results 'Nov 2025'; FSF Report PDF title 'v2' vs framework 'v3'. CORRECTION: an initial automated fetch hallucinated UK AISI / METR-as-evaluator / Apollo as named third parties - none appear in the actual PDF text; METR is only a methodology (scaffold) citation."
+  "extraction_notes": "Read directly from both primary PDFs (WebFetch-downloaded, extracted locally via pdftotext -layout); no secondary sources used, confidence high for text. GAPS: (1) Figures 1-6 are raster images - only captions extracted, so plotted numbers (LAB-Bench %, RE-Bench scores, manipulation odds ratios) are unavailable; (2) Model Card p.5 capability results table rendered as image, not captured; (3) evals-methodology page (deepmind.com/models/evals-methodology/gemini-3-pro) not fetched. DATE/VERSION INCONSISTENCIES (real, see T3): Model Card 'release Nov 2025 / updated May 2026' vs PDF title 'May 2026' vs results 'Nov 2025'; FSF Report PDF title 'v2' vs framework 'v3'. CORRECTION: an initial automated fetch hallucinated UK AISI / METR-as-evaluator / Apollo as named third parties - none appear in the actual PDF text; METR is only a methodology (scaffold) citation.",
+  "local_pdf": "card.pdf",
+  "local_pdf_fsf": "fsf-report.pdf",
+  "chapters": [
+    {
+      "file": "chapters/00-cover.md",
+      "doc": "card.pdf",
+      "title": "Cover",
+      "pdf_pages": "1"
+    },
+    {
+      "file": "chapters/01-model-information.md",
+      "doc": "card.pdf",
+      "title": "Model Information & Model Data",
+      "pdf_pages": "2-3"
+    },
+    {
+      "file": "chapters/02-implementation-and-distribution.md",
+      "doc": "card.pdf",
+      "title": "Implementation, Sustainability & Distribution",
+      "pdf_pages": "4"
+    },
+    {
+      "file": "chapters/03-evaluation.md",
+      "doc": "card.pdf",
+      "title": "Evaluation",
+      "pdf_pages": "5"
+    },
+    {
+      "file": "chapters/04-intended-usage-and-limitations.md",
+      "doc": "card.pdf",
+      "title": "Intended Usage and Limitations",
+      "pdf_pages": "6"
+    },
+    {
+      "file": "chapters/05-ethics-and-content-safety.md",
+      "doc": "card.pdf",
+      "title": "Ethics and Content Safety",
+      "pdf_pages": "6-9"
+    },
+    {
+      "file": "chapters/06-frontier-safety.md",
+      "doc": "card.pdf",
+      "title": "Frontier Safety",
+      "pdf_pages": "9-10"
+    },
+    {
+      "file": "chapters/07-fsf-cover.md",
+      "doc": "fsf-report.pdf",
+      "title": "Cover",
+      "pdf_pages": "1"
+    },
+    {
+      "file": "chapters/08-fsf-risk-assessment-process.md",
+      "doc": "fsf-report.pdf",
+      "title": "Risk Assessment Process & Results Summary",
+      "pdf_pages": "2-6"
+    },
+    {
+      "file": "chapters/09-fsf-cbrn.md",
+      "doc": "fsf-report.pdf",
+      "title": "CBRN",
+      "pdf_pages": "6-9"
+    },
+    {
+      "file": "chapters/10-fsf-cybersecurity.md",
+      "doc": "fsf-report.pdf",
+      "title": "Cybersecurity",
+      "pdf_pages": "9-11"
+    },
+    {
+      "file": "chapters/11-fsf-harmful-manipulation.md",
+      "doc": "fsf-report.pdf",
+      "title": "Harmful Manipulation",
+      "pdf_pages": "11-14"
+    },
+    {
+      "file": "chapters/12-fsf-machine-learning-rd.md",
+      "doc": "fsf-report.pdf",
+      "title": "Machine Learning R&D",
+      "pdf_pages": "14-16"
+    },
+    {
+      "file": "chapters/13-fsf-misalignment.md",
+      "doc": "fsf-report.pdf",
+      "title": "Exploratory Risk Area: Misalignment",
+      "pdf_pages": "16-19"
+    },
+    {
+      "file": "chapters/14-fsf-cot-legibility.md",
+      "doc": "fsf-report.pdf",
+      "title": "Addendum: Chain-of-Thought Legibility",
+      "pdf_pages": "19-21"
+    },
+    {
+      "file": "chapters/15-fsf-correctness-checks.md",
+      "doc": "fsf-report.pdf",
+      "title": "Correctness Checks",
+      "pdf_pages": "21"
+    },
+    {
+      "file": "chapters/16-fsf-safety-mitigations.md",
+      "doc": "fsf-report.pdf",
+      "title": "Safety Mitigations",
+      "pdf_pages": "21-23"
+    },
+    {
+      "file": "chapters/17-fsf-frontier-safety-summary.md",
+      "doc": "fsf-report.pdf",
+      "title": "Frontier Safety Summary",
+      "pdf_pages": "23"
+    },
+    {
+      "file": "chapters/18-fsf-appendix-1.md",
+      "doc": "fsf-report.pdf",
+      "title": "Appendix 1: Scaffolding & Cyber Methodology",
+      "pdf_pages": "24"
+    },
+    {
+      "file": "chapters/19-fsf-appendix-2.md",
+      "doc": "fsf-report.pdf",
+      "title": "Appendix 2: Evaluation Awareness, Sandbagging & Reward Hacking",
+      "pdf_pages": "25-26"
+    }
+  ],
+  "extraction_method": "curl -L download of both source PDFs (card.pdf 835KB/10pp, fsf-report.pdf 1.5MB/26pp); pdftotext (poppler) with form-feed page separators preserved (card.txt, fsf-report.txt); chapters split mechanically via awk on form-feed page boundaries plus exact top-level heading lines for sections starting mid-page (verbatim text, no retyping); reconstruction diff vs originals = 100% coverage"
 }

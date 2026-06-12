@@ -42,6 +42,24 @@
     {"dimension": "T2", "score": 3, "note": "Results dated June 2025 and card dated June 27 2025 track GA release closely; near-zero release-to-publish gap."},
     {"dimension": "T3", "score": 3, "note": "Internally consistent dates (card June 27 2025, results 'as of June 2025', knowledge cutoff Jan 2025); the only off-date is the out-of-scope Oct-2025 technical-report revision."}
   ],
+  "local_pdf": "card.pdf",
+  "extraction_method": "pdftotext (poppler) with form-feed page separators; chapters split mechanically via sed line ranges on card.txt, no retyping",
+  "chapters": [
+    "chapters/00-cover.md",
+    "chapters/01-model-information.md",
+    "chapters/02-model-data.md",
+    "chapters/03-implementation-and-sustainability.md",
+    "chapters/04-evaluation.md",
+    "chapters/05-intended-usage-and-limitations.md",
+    "chapters/06-ethics-and-safety.md",
+    "chapters/07-frontier-safety-overview.md",
+    "chapters/08-cbrn.md",
+    "chapters/09-cybersecurity.md",
+    "chapters/10-machine-learning-rnd.md",
+    "chapters/11-deceptive-alignment.md",
+    "chapters/12-frontier-safety-summary.md",
+    "chapters/13-appendix-correctness-tests.md"
+  ],
   "summary": "Substantive single-PDF (21pp) Gemini 2.5 Pro model card covering GA, Preview 05-06 and Experimental 03-25. Reports raw capability benchmarks head-to-head vs OpenAI/Anthropic/xAI/DeepSeek and a detailed Frontier Safety section across all four FSF domains (CBRN, cyber, ML R&D, deceptive alignment) with CCL definitions, alert-threshold logic and per-version numeric results. No CCL reached; Cyber Uplift L1 alert threshold reached, triggering a response plan. METR methodology and UK AISI Inspect referenced; no US AISI/Apollo. Persuasion (outside FSF scope) and model welfare are absent. Deceptive-alignment GA evals not yet complete at publication.",
   "extraction_notes": "All scored facts are from the PRIMARY model-card PDF, downloaded and read in full via pdftotext (initial WebFetch text layer was poor/truncated). No secondary sources used; confidence high. Figure 1-4 internal bar values are images, not OCR'd, so only their prose descriptions were used. The companion technical-report PDF at the report URL would not render via WebFetch and its local copy is dated Oct 16 2025 (a later revision), so it was deliberately excluded from this June-2025 pass. Persuasion and model welfare are genuinely absent (FSF excludes persuasion); deceptive-alignment GA results are explicitly incomplete per the vendor."
 }
