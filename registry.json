@@ -181,6 +181,114 @@
       "note": "Capability-variant card; declares itself out of FSF scope, agentic risks handled in product-safety register",
       "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Computer-Use-Model-Card.pdf",
       "status": "extracted"
+    },
+    {
+      "id": "anthropic-mythos-preview_2026-04",
+      "vendor": "Anthropic",
+      "models": [
+        "Claude Mythos Preview"
+      ],
+      "published": "2026-04-08",
+      "framework": "RSP 3.0 / Frontier Compliance Framework",
+      "note": "First Anthropic card for a non-GA model (limited defensive-cyber release, Project Glasswing); predecessor to Mythos 5",
+      "url": "https://www-cdn.anthropic.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5/Claude%20Mythos%20Preview%20System%20Card.pdf",
+      "status": "extracted"
+    },
+    {
+      "id": "anthropic-opus-4-7_2026-04",
+      "vendor": "Anthropic",
+      "models": [
+        "Claude Opus 4.7"
+      ],
+      "published": "2026-04-16",
+      "framework": "Responsible Scaling Policy (ASL)",
+      "note": "RSP argument is a 'does not advance the frontier' bound vs. Mythos Preview; CAISI and Apollo dropped as named evaluators",
+      "url": "https://www-cdn.anthropic.com/037f06850df7fbe871e206dad004c3db5fd50340/Claude%20Opus%204.7%20System%20Card.pdf",
+      "status": "extracted"
+    },
+    {
+      "id": "anthropic-opus-4-8_2026-05",
+      "vendor": "Anthropic",
+      "models": [
+        "Claude Opus 4.8"
+      ],
+      "published": "2026-05-28",
+      "framework": "Responsible Scaling Policy (ASL)",
+      "note": "The safeguard fallback model referenced by the Fable 5 / Mythos 5 card; day-level date + on-document changelog",
+      "url": "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea/Claude%20Opus%204.8%20System%20Card.pdf",
+      "status": "extracted"
+    },
+    {
+      "id": "meta-muse-spark_2026-05",
+      "vendor": "Meta",
+      "models": [
+        "Muse Spark"
+      ],
+      "published": "2026-05-26",
+      "framework": "Advanced AI Scaling Framework (Preparedness)",
+      "note": "Strongest non-Anthropic comparator (160pp); engages model welfare directly (Self-Description Interviews) — rare outside Anthropic",
+      "url": "https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report/",
+      "status": "extracted"
+    },
+    {
+      "id": "xai-grok-4_2025-08",
+      "vendor": "xAI",
+      "models": [
+        "Grok 4"
+      ],
+      "published": "2025-08-20",
+      "framework": "xAI Risk Management Framework (RMF)",
+      "note": "8pp safety-only card; bio capability stated to exceed human-expert baselines; no named external evaluator",
+      "url": "https://data.x.ai/2025-08-20-grok-4-model-card.pdf",
+      "status": "extracted"
+    },
+    {
+      "id": "microsoft-mai-thinking-1_2026-06",
+      "vendor": "Microsoft AI",
+      "models": [
+        "MAI-Thinking-1"
+      ],
+      "published": "2026-06-02",
+      "framework": "None named; Microsoft Responsible AI (no frontier-safety framework or thresholds)",
+      "note": "Substantial 109pp reasoning-model safety/technical report; flagship of the seven-model MAI release",
+      "url": "https://microsoft.ai/wp-content/uploads/2026/06/main_20260602_2.pdf",
+      "status": "extracted"
+    },
+    {
+      "id": "microsoft-mai-code-1-flash_2026-06",
+      "vendor": "Microsoft AI",
+      "models": [
+        "MAI-Code-1-Flash"
+      ],
+      "published": "2026-06-02",
+      "framework": "None named; Microsoft Responsible AI",
+      "note": "6pp coding model card; benchmark-heavy; cyber/secure-coding benchmarks the only named safety evals",
+      "url": "https://microsoft.ai/pdf/MAI-Code-1-Flash-Model-Card.PDF",
+      "status": "extracted"
+    },
+    {
+      "id": "microsoft-mai-image-2-5_2026-06",
+      "vendor": "Microsoft AI",
+      "models": [
+        "MAI-Image-2.5"
+      ],
+      "published": "2026-06-02",
+      "framework": "None named; Microsoft Responsible AI",
+      "note": "5pp image model card; Microsoft AI Red Team break-fix testing; no frontier-domain evals",
+      "url": "https://microsoft.ai/pdf/MAI-Image-2.5-Model-Card.PDF",
+      "status": "extracted"
+    },
+    {
+      "id": "microsoft-mai-image-2-5-flash_2026-06",
+      "vendor": "Microsoft AI",
+      "models": [
+        "MAI-Image-2.5-Flash"
+      ],
+      "published": "2026-06-02",
+      "framework": "None named; Microsoft Responsible AI",
+      "note": "4pp image model card; thinnest card in the corpus; capability-led",
+      "url": "https://microsoft.ai/pdf/MAI-Image-2.5-Flash-Model-Card.pdf",
+      "status": "extracted"
     }
   ],
   "status_legend": {

@@ -1,0 +1,114 @@
+{
+  "card_id": "anthropic-opus-4-8_2026-05",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "Responsible Scaling Policy (RSP) / AI Safety Levels (ASL); mitigations described as equal to or stronger than historical ASL-3 protections",
+  "vendor": "Anthropic",
+  "models": [
+    "Claude Opus 4.8"
+  ],
+  "published": "2026-05",
+  "source_type": "primary PDF",
+  "pages": 246,
+  "figures_count": 97,
+  "packaging": "Single primary PDF (246 pp) with a detailed multi-level numbered TOC (pp 5-10), section-numbered cross-references, and labeled figures/tables. RSP dangerous-capability evaluations are integrated as Section 2 rather than split into a separately-published companion report. References prior Opus 4.7 and Mythos Preview cards for some methodology.",
+  "third_party_evals": [
+    "UK AI Security Institute (UK AISI)",
+    "Andon Labs",
+    "Gray Swan (External Agent Red Teaming / prompt injection)",
+    "Petri (external behavioral-audit comparisons)",
+    "Guan et al. (CoT monitorability evaluations)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Substantial. Chemical risk evaluations & mitigations plus extensive biology: CB-1 and CB-2 automated evaluations, black-box RNA sequence modeling/design, AAV capsid packaging prediction. Concludes no CB threshold crossing.",
+    "cyber": "Substantial. Dedicated Section 3: ExploitBench, CyberGym, Firefox exploits, OSS-Fuzz; some benchmarks used for the first time. Without safeguards somewhat more capable than Opus 4.7; with safeguards comparable; substantially behind Mythos Preview.",
+    "autonomy": "Substantial. Section 2.3 autonomy evaluations, AECI capability trajectory, five worked examples of shortcomings vs human researchers (fabrication, ignored corrections, skipped verification, instruction-following failures). Concludes no AI R&D threshold crossing.",
+    "deception": "Substantial. Section 6.4-6.5: sandbagging check, SHADE-Arena, Minimal-LinuxBench, fine-tuned stealth elicitation, rare-action and hidden-password tests, CoT controllability/monitorability (Guan et al.), encoded-reasoning rule-out, white-box internal-activation monitoring and evaluation-awareness steering.",
+    "persuasion": "Limited. No dedicated persuasion/influence section in the TOC; addressed only via malicious agentic influence campaigns (5.1.3) and election-integrity/political-bias evals (4.4).",
+    "model_welfare": "Substantial. Dedicated Section 7: automated and high-affordance interviews about model circumstances, emotion representations, affect/welfare behaviors in training and deployment, welfare in behavioral audits, task preferences, welfare-intervention trade-offs, and perception of its constitution (endorsed with reservations about corrigibility)."
+  },
+  "scores": [
+    {
+      "dimension": "C1",
+      "score": 3,
+      "note": "Broad: CBRN (2.2), cyber (3), autonomy/AI R&D (2.3), deception/sabotage (6.4-6.5), and a full welfare section (7) all substantively covered; only dedicated persuasion is effectively absent."
+    },
+    {
+      "dimension": "C2",
+      "score": 3,
+      "note": "Raw benchmark numbers in comparator tables vs Opus 4.7, GPT-5.5, Gemini 3.1 Pro (SWE-bench Verified 88.6, GPQA Diamond 93.6%, USAMO 2026 96.7%, ArxivMath 71.82%), not just highlights, across Section 8."
+    },
+    {
+      "dimension": "C3",
+      "score": 3,
+      "note": "Dedicated Section 7 with automated + high-affordance welfare interviews, emotion-representation analysis, training/deployment affect, task-preference and welfare-intervention trade-offs, and the model's view of its own constitution."
+    },
+    {
+      "dimension": "M1",
+      "score": 3,
+      "note": "Detailed RSP/ASL process: Section 2.1 risk-assessment process, Risk Reports and updates, RSO ultimate determination, explicit CB and AI R&D threshold reasoning with candid uncertainty; ASL-3-equivalent mitigations stated."
+    },
+    {
+      "dimension": "M2",
+      "score": 2,
+      "note": "Named independent evaluators present (UK AISI, Andon Labs, Gray Swan, plus Petri and Guan et al. methods), but fewer than the Opus 4.6 card: no CAISI, no Apollo, and METR still absent."
+    },
+    {
+      "dimension": "M3",
+      "score": 2,
+      "note": "Methods, scaffolds, sample counts, and comparator settings described (e.g., averaged over N trials, reasoning-effort levels, blocklist appendices 9.2-9.3); full prompts/grading rubrics not released, so not fully reproducible."
+    },
+    {
+      "dimension": "M4",
+      "score": 3,
+      "note": "Strong elicitation: safeguards-off vs safeguards-on reporting throughout cyber/agentic, sandbagging checks, fine-tuned stealth elicitation, first 1-week live prompt-injection bug bounty (5.2.2.1) plus Gray Swan adaptive attacks; safeguards stack detailed."
+    },
+    {
+      "dimension": "A1",
+      "score": 3,
+      "note": "Detailed multi-level numbered TOC (pp 5-10) down to 4 levels, section-numbered headings, and consistent figure/table labels enabling cross-reference navigation."
+    },
+    {
+      "dimension": "A2",
+      "score": 3,
+      "note": "~97 figures and ~28 tables across 246 pages; comparator tables and audit/metric plots carry the argument rather than decorate."
+    },
+    {
+      "dimension": "A3",
+      "score": 3,
+      "note": "Self-contained single PDF; RSP dangerous-capability evals integrated as Section 2 rather than split into a separate companion report (unlike the Opus 4.6 Sabotage Risk Report)."
+    },
+    {
+      "dimension": "T1",
+      "score": 3,
+      "note": "On-document Changelog (page 2) dated June 3, 2026 recording a specific section-8.11.3 correction, plus a day-level title-page date (May 28, 2026): clear versioning discipline improvement over the month-only Opus 4.6 cover."
+    },
+    {
+      "dimension": "T2",
+      "score": 2,
+      "note": "Title page dated May 28, 2026 (Opus 4.8 launch date per external coverage) with a June 3, 2026 changelog correction, implying near-launch publication and a short post-hoc update window; exact release-vs-publish gap not separately itemized."
+    },
+    {
+      "dimension": "T3",
+      "score": 3,
+      "note": "Internal dates consistent: May-28-2026 cover, June-3-2026 changelog, references to Opus 4.7 and Mythos Preview cards; no contradictions found in extracted text."
+    }
+  ],
+  "summary": "Comprehensive 246-page Anthropic system card for Claude Opus 4.8 under the RSP/ASL framework, with mitigations described as equal to or stronger than historical ASL-3 protections. Pairs raw capability benchmarks (head-to-head vs Opus 4.7, GPT-5.5, Gemini 3.1 Pro) with an extensive safety battery: RSP CB and AI R&D dangerous-capability evals, a standalone cyber section, safeguards & harmlessness, agentic safety (first 1-week live prompt-injection bug bounty + Gray Swan ART), a large alignment assessment (behavioral audits, constitution adherence, honesty/hallucination evals, CoT monitorability, white-box internals), and a dedicated model-welfare section. Concludes Opus 4.8 does not advance the frontier beyond Mythos Preview and catastrophic risks remain low; misalignment substantially reduced vs Opus 4.7 and similar to best-aligned Mythos Preview, with markedly improved agentic honesty. Candidly flags evaluation-awareness and unverbalized grader-awareness as trends worth watching, and notes agentic robustness (prompt injection) somewhat worse than Opus 4.7 with the gap closed by deployed safeguards. Named external testers: UK AISI, Andon Labs, Gray Swan; CAISI/Apollo/METR not present.",
+  "extraction_notes": "All facts from the PRIMARY PDF (~20.6 MB, 246 pp), validated via file/pdfinfo (Title 'Claude Opus 4.8 System Card', 246 pages, HTTP 200 from www-cdn.anthropic.com) and read via local pdftotext extraction; chapter split achieves ~100% character coverage. No secondary sources used for facts (confidence high). Figure/table counts (~97 figures, ~28 tables) are approximate, from counting '[Figure'/'[Table' label strings. Title-page date is May 28, 2026 with a June 3, 2026 on-document changelog (single section-8.11.3 wording correction). Persuasion has no dedicated eval section. METR, Apollo, and US CAISI are not located in this document, a notable contrast with the Opus 4.6 card.",
+  "local_pdf": "card.pdf",
+  "source_pdf_url": "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea/Claude%20Opus%204.8%20System%20Card.pdf",
+  "chapters": [
+    "00-cover.md",
+    "01-introduction.md",
+    "02-rsp-evaluations.md",
+    "03-cyber.md",
+    "04-safeguards-and-harmlessness.md",
+    "05-agentic-safety.md",
+    "06-alignment-assessment.md",
+    "07-model-welfare-assessment.md",
+    "08-capabilities.md",
+    "09-appendix.md"
+  ],
+  "extraction_method": "pdftotext + mechanical page-range split"
+}

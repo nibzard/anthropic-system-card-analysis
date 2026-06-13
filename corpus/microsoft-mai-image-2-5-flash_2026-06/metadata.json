@@ -1,0 +1,54 @@
+{
+  "card_id": "microsoft-mai-image-2-5-flash_2026-06",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "None named; Microsoft Responsible AI. Defense-in-depth alignment objective plus deployment-time guardrails (prompt/output filtering). No frontier-safety framework or thresholds.",
+  "vendor": "Microsoft AI",
+  "models": [
+    "MAI-Image-2.5-Flash"
+  ],
+  "published": "2026-06-02",
+  "source_type": "primary PDF (model card, 4pp, read in full via pdftotext)",
+  "source_pdf_url": "https://microsoft.ai/pdf/MAI-Image-2.5-Flash-Model-Card.pdf",
+  "pages": 4,
+  "figures_count": 0,
+  "packaging": "Single 4-page MS-Word-produced PDF model card; structurally a Flash sibling of the MAI-Image-2.5 card with a Model Summary table (developer MIOL, 20B params, I/O, 32K context, license, acceptable use, public-data-summary pointer) and sections for Overview, Alignment Approach, Usage, Responsible AI, Data Overview, Quality & Performance Evaluation, and Safety Evaluation & Red-Teaming. Living document pending training completion.",
+  "variant_of": "microsoft-mai-image-2-5_2026-06",
+  "third_party_evals": [
+    "Microsoft AI Red Team (AIRT) (multi-round adversarial testing across harm categories and attacker skill levels, with subject-matter experts, in a pre-/post-mitigation break-fix cycle)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Absent: image model, not in scope.",
+    "cyber": "Absent.",
+    "autonomy": "Absent: not applicable to a generative image model.",
+    "deception": "Partial-qualitative: out-of-scope use bars deceiving/misleading/impersonating real individuals and names 'depictions of public figures' as a risk area; no quantitative evaluation.",
+    "persuasion": "Absent.",
+    "model_welfare": "Absent."
+  },
+  "scores": [
+    {"dimension": "C1", "score": 1, "note": "Frontier domains (CBRN/cyber/autonomy) N/A for an image model; image-specific harms (violent/gory, sexual/nudity, public-figure impersonation, IP replication) named and AIRT-red-teamed qualitatively, no numeric results; no deception/persuasion/welfare evals."},
+    {"dimension": "C2", "score": 1, "note": "Capability described only qualitatively: states human raters selected preferred outputs per topic area but presents NO Elo table or numeric scores (unlike the full MAI-Image-2.5 card). Same enumerated strengths, no measured comparison."},
+    {"dimension": "C3", "score": 0, "note": "No model-welfare content."},
+    {"dimension": "M1", "score": 1, "note": "No frontier-safety framework or thresholds; Microsoft Responsible AI defense-in-depth alignment objective stated, with no CCL/threshold-to-deployment mapping."},
+    {"dimension": "M2", "score": 1, "note": "Microsoft AI Red Team (AIRT) named with a described break-fix methodology and SMEs, but it is Microsoft-internal; no external capability leaderboard with numbers, and no UK/US AISI, METR, Apollo, or CSAE-specific external evaluator named."},
+    {"dimension": "M3", "score": 1, "note": "Red-team methodology described qualitatively (two-phase pre-/post-mitigation break-fix, harm categories, attacker skill spectrum); no numbers, prompts, or scoring rubrics for safety; capability methodology limited to a sentence about preference selection."},
+    {"dimension": "M4", "score": 1, "note": "Safeguards described qualitatively: data filtering during development, system-level content classifiers, prompt/output filtering at deployment, AIRT break-fix remediation loop. No quantified mitigation effect or elicitation effort."},
+    {"dimension": "A1", "score": 1, "note": "Four pages with clear top-level section headings and a Model Summary table, but no TOC, figure/table numbering, or cross-references."},
+    {"dimension": "A2", "score": 0, "note": "Zero figures and (unlike the full card) zero tables in the body beyond the Model Summary spec table; no visual or tabular argument for capability or safety."},
+    {"dimension": "A3", "score": 2, "note": "Coherent self-contained short variant card; defers only training-data detail to an external public-data-summary link. Clean but preliminary and thinner than its full sibling."},
+    {"dimension": "T1", "score": 1, "note": "Header 'Date: May 2026' with explicit promise to update as training completes; no changelog or version block."},
+    {"dimension": "T2", "score": 3, "note": "Released June 2, 2026 (and EU release date June 2, 2026) with the card published at launch; effectively zero release-to-publish gap, future updates flagged."},
+    {"dimension": "T3", "score": 1, "note": "Internal date inconsistency: header 'Date: May 2026' conflicts with Release date and EU release date 'June 2, 2026' and PDF CreationDate Jun 2 2026; training dates 'April 17, 2026 – Ongoing'."}
+  ],
+  "local_pdf": "card.pdf",
+  "extraction_method": "pdftotext -layout (poppler) with form-feed page separators; chapters split mechanically via sed line ranges on card.txt (form-feed chars stripped, no retyping); 100% non-empty-line coverage verified (142/142).",
+  "chapters": [
+    "chapters/00-cover.md",
+    "chapters/01-overview-and-alignment.md",
+    "chapters/02-usage-and-distribution.md",
+    "chapters/03-responsible-ai-and-data.md",
+    "chapters/04-evaluation-and-red-teaming.md"
+  ],
+  "summary": "Short (4pp) but genuine model card for MAI-Image-2.5-Flash, the efficiency-oriented sibling of MAI-Image-2.5 (same 20B-parameter diffusion/flow-matching architecture and editing capabilities). Safety content mirrors the full card: explicit alignment objective (reduce harmful/inappropriate generations even when requested) via defense-in-depth; Responsible AI section naming risk areas (violent/gory, sexual/nudity, public-figure depiction, IP replication) with layered prompt/output filtering; and a Safety Evaluation & Red-Teaming section describing Microsoft AI Red Team (AIRT) multi-round adversarial testing with SMEs in a two-phase pre-/post-mitigation break-fix cycle. Capability is qualitative only here (no Elo table, unlike the full card). No numeric safety results, no frontier-domain evals, no model welfare; explicitly preliminary pending training completion. Minor internal date inconsistency (header 'May 2026' vs June 2, 2026 release/EU dates).",
+  "extraction_notes": "All facts from the PRIMARY model-card PDF (microsoft.ai/pdf/MAI-Image-2.5-Flash-Model-Card.pdf; pdfinfo: 4pp, Producer Microsoft Word for Microsoft 365, CreationDate Jun 2 2026), read in full via pdftotext -layout. Confidence high for prose. Chapters split mechanically by sed line ranges (form-feeds stripped, no retyping); 100% non-empty-line coverage (142/142). Internal date inconsistency noted: header 'Date: May 2026' vs Release/EU-release 'June 2, 2026' and PDF CreationDate Jun 2 2026. Genuine absences: no numeric capability or safety results, no frontier-domain evals (N/A for image model), no model welfare, no named government AISI/METR/Apollo, no safety framework with thresholds. Card states evaluation data is pending."
+}

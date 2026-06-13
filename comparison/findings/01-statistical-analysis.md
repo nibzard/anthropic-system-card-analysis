@@ -1,4 +1,11 @@
-# Statistical Analysis: 15 Frontier System Cards, May 2025 – June 2026
+# Statistical Analysis: Frontier System Cards, May 2025 – June 2026
+
+> **Update (June 13, 2026): corpus expanded 15 → 24 documents (six vendors).** The tables below were authored against the original 15-document, three-vendor pass; the figures and `cards-stats.csv` have since been regenerated over all 24 (adding Anthropic's Mythos Preview / Opus 4.7 / Opus 4.8, Meta's Muse Spark, xAI's Grok 4, and four Microsoft AI MAI cards). Three headline claims changed and are carried correctly in the deliverables (`deliverables/full-report.*`): (1) **welfare is no longer Anthropic-only** — Meta's Muse Spark scores C3=2 (the lone non-Anthropic exception); (2) the **Anthropic length climb is now continuous** (Opus 4.6→4.7→4.8→Mythos Preview→Fable/Mythos), strengthening the monolith story; (3) the **"integrated long report" camp now includes Meta (160pp) and Microsoft's MAI-Thinking-1 (109pp)**, so the divergence is "big integrated reports vs. fragmented/thin," not "Anthropic vs. everyone." The 2.5× growth, CBRN→agentic migration, update-class-asserts-more, and risk-dominant-framing findings all hold. Numbers in the original sections below are retained as the 15-document snapshot.
+
+---
+
+## Original pass (15 documents, three vendors)
+
 
 Computed by `comparison/stats/compute_stats.py` (re-runnable; output in `comparison/stats/cards-stats.csv`) over the full extracted text of the subject card and all 14 corpus cards. Charts are rendered by `comparison/stats/plot_stats.py` into `comparison/stats/figures/` (length divergence, topic migration, rubric heatmap, framing scatter, evaluator counts). Method notes and caveats at the end.
 

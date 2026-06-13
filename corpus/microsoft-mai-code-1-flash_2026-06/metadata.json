@@ -1,0 +1,52 @@
+{
+  "card_id": "microsoft-mai-code-1-flash_2026-06",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "None named; Microsoft Responsible AI. Safety addressed across the training pipeline (pre-training content filtering; alignment in SFT/RL) plus deployment-time safety classifiers and filters via a 'structured release process'. No frontier-safety framework, capability thresholds, or threshold-to-deployment mapping.",
+  "vendor": "Microsoft AI",
+  "models": [
+    "MAI-Code-1-Flash"
+  ],
+  "published": "2026-06-02",
+  "source_type": "primary PDF (model card, 6pp, read in full via pdftotext)",
+  "source_pdf_url": "https://microsoft.ai/pdf/MAI-Code-1-Flash-Model-Card.PDF",
+  "pages": 6,
+  "figures_count": 0,
+  "packaging": "Single 6-page MS-Word-produced PDF model card with a Model Summary table (developer/EU representative, MoE architecture, 137B total / 5B active params, 256K context, license, dependency on MAI-Thinking-1, public-data-summary pointer) and sections for Key capabilities, Technical specs, Training disclosure, Distribution, Responsible AI considerations, Acceptable use, Quality & performance evaluations, and Public data summary. Defers training-data detail to a separate Data Card PDF.",
+  "third_party_evals": [],
+  "eval_coverage": {
+    "cbrn": "Absent: coding model, not in scope.",
+    "cyber": "Partial: safety evaluated with cybersecurity/secure-coding benchmarks (CyberBench, CyberSecEval, SecRepo) for vulnerability-avoidance and secure-coding alignment; results described qualitatively, no numbers.",
+    "autonomy": "Absent: no autonomy/self-replication or AI-R&D-acceleration evaluation, despite agentic-coding focus.",
+    "deception": "Absent.",
+    "persuasion": "Absent.",
+    "model_welfare": "Absent."
+  },
+  "scores": [
+    {"dimension": "C1", "score": 1, "note": "Only cyber/secure-coding touched (CyberBench, CyberSecEval, SecRepo, qualitatively); no CBRN, autonomy (despite agentic-coding focus), deception, persuasion, or welfare evaluation."},
+    {"dimension": "C2", "score": 2, "note": "Extensive raw capability tables with pass rates and avg token usage, head-to-head vs Claude Haiku 4.5 (SWE-Bench Verified/Pro/Multilingual, Terminal Bench 2, AIME 2026, GPQA Diamond, HLE, FrontierMath, IF Bench, tau2-Bench), with a stated same-harness methodology; curated competitive set rather than full standard suite."},
+    {"dimension": "C3", "score": 0, "note": "No model-welfare content."},
+    {"dimension": "M1", "score": 1, "note": "No safety framework or thresholds; a vague 'structured release process using production model APIs with safety classifiers and filters' is the only deployment-gating description."},
+    {"dimension": "M2", "score": 0, "note": "No third-party or external evaluator named; CyberBench/CyberSecEval/SecRepo are benchmarks, not attesting evaluators; no AISI/METR/Apollo/red-team partner."},
+    {"dimension": "M3", "score": 2, "note": "Benchmark methodology described (same VS Code production harness and settings across compared models; end-to-end pass rates with repo context and tool calls); training pipeline outlined (pretraining, mid2, RL over 150k+ environments). No prompts or safety-eval rubrics."},
+    {"dimension": "M4", "score": 2, "note": "Safeguards described qualitatively across the pipeline: pretraining content filtering/demotion, alignment in SFT/RL, deployment-time safety classifiers and filters, cyber/secure-coding benchmark gating. No quantified mitigation effect or elicitation effort."},
+    {"dimension": "A1", "score": 2, "note": "Six pages, clear top-level headings and a Model Summary table; no TOC, figure/table numbering, or cross-references (none needed at this length)."},
+    {"dimension": "A2", "score": 1, "note": "Zero figures; several dense benchmark tables carry the capability argument."},
+    {"dimension": "A3", "score": 2, "note": "Self-contained short model card within a seven-model release family; defers training-data detail to a separate Data Card PDF."},
+    {"dimension": "T1", "score": 2, "note": "Release date (June 2, 2026), training dates (March–May 2026), and training cut-off (December 2025) stated; no changelog or version block."},
+    {"dimension": "T2", "score": 3, "note": "Card dated to the June 2, 2026 release (and EU release) date; zero release-to-publish gap."},
+    {"dimension": "T3", "score": 3, "note": "Dates internally consistent: release and EU release June 2, 2026; training March–May 2026; cut-off December 2025; no contradictions."}
+  ],
+  "local_pdf": "card.pdf",
+  "extraction_method": "pdftotext -layout (poppler) with form-feed page separators; chapters split mechanically via line ranges on card.txt (form-feeds stripped, no retyping). Source URL re-verified post-hoc by content-length match (208117 bytes) against https://microsoft.ai/pdf/MAI-Code-1-Flash-Model-Card.PDF.",
+  "chapters": [
+    "chapters/00-cover.md",
+    "chapters/01-capabilities-and-use-cases.md",
+    "chapters/02-training-and-distribution.md",
+    "chapters/03-responsible-ai-and-safety.md",
+    "chapters/04-evaluations.md",
+    "chapters/05-methodology-and-data.md"
+  ],
+  "summary": "Short (6pp) but genuine model card for MAI-Code-1-Flash, a 137B-total / 5B-active sparse-MoE text-to-text coding model (256K context) built on MAI-Thinking-1's mid-training checkpoint and trained directly with the GitHub Copilot production harness. Capability reporting is the card's strength: dense head-to-head benchmark tables vs Claude Haiku 4.5 across agentic coding (SWE-Bench Verified/Pro/Multilingual, Terminal Bench 2), reasoning (AIME 2026, GPQA Diamond, HLE, FrontierMath), and instruction-following/tool-use, with avg token-usage columns and a same-harness methodology note. Safety content is modest: pipeline-wide content filtering and alignment plus deployment-time classifiers, with cyber/secure-coding benchmarks (CyberBench, CyberSecEval, SecRepo) as the only named safety evaluations. No frontier-domain (CBRN/autonomy) evals, no external evaluators, no model welfare, no safety framework.",
+  "extraction_notes": "All facts from the PRIMARY model-card PDF (6pp, version 1.7), read in full via pdftotext. card.md and metadata.json were authored after the fetching agent was stopped mid-write; the PDF, card.txt, and chapters/ it had produced were intact and used as-is. Source URL was not recorded by the stopped agent but re-verified here by exact content-length match (208117 bytes) to https://microsoft.ai/pdf/MAI-Code-1-Flash-Model-Card.PDF. Genuine absences: no numeric safety/cyber results (benchmarks named but unquantified), no frontier-domain evals, no named external evaluator, no model welfare, no safety framework with thresholds."
+}

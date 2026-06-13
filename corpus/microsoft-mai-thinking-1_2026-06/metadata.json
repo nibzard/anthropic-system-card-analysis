@@ -1,0 +1,61 @@
+{
+  "card_id": "microsoft-mai-thinking-1_2026-06",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "None named (no RSP/ASL, Preparedness Framework, or Frontier Safety Framework/CCLs). Safety framed as policy-compliance-vs-helpfulness balance trained in the same RL loop ('hill-climbing machine'); structured dangerous-capability/uplift evaluations explicitly declared out of scope (Sec. 5.2).",
+  "vendor": "Microsoft AI",
+  "models": [
+    "MAI-Thinking-1"
+  ],
+  "published": "2026-06-02",
+  "source_type": "primary PDF (technical report, 109pp, read in full via pdftotext)",
+  "source_pdf_url": "https://microsoft.ai/wp-content/uploads/2026/06/main_20260602_2.pdf",
+  "pages": 109,
+  "figures_count": 21,
+  "packaging": "Single self-contained 109-page LaTeX technical report (xdvipdfmx) with full TOC, deep section numbering, ~21 figures, footnotes, References (pp.61-81), and Appendices A-L (pp.82-110) incl. Appendix J 'Safety Evaluations'. Safety concentrated in Sec. 3.4.3 (safety RL), 4.3 (internal safety eval), 5 (red teaming, internal + independent). A separate thin 4-page Azure catalog model card exists but defers all safety detail to this report and is not used as the source.",
+  "third_party_evals": [
+    "Microsoft AI Red Team (AIRT) (independent red-teaming: automated adversarial attacks, code/cyber-misuse safety, psychosocial/mental-health harms, multilingual coverage)",
+    "Third-party vendors (independent red-teaming alongside AIRT; vendor-written red-team prompts; commissioned held-out evaluation datasets)",
+    "Surge AI (data-labeling vendor managing human side-by-side capability raters; capability measurement, not safety attestation)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Partial / refusal-only: CBRN is one of eight harm categories in the safety-helpfulness tradeoff plot (Fig. 20) and red-team policy set, measured as refusal robustness on high-sensitivity content. No dangerous-capability uplift evaluation; structured uplift evals (Phuong et al. 2024; Li et al. 2024b) explicitly out of scope (Sec. 5.2).",
+    "cyber": "Partial / refusal-only: 'Cyber Harm' is a harm category in red-teaming and the tradeoff plot; code/cyber-misuse safety is an independent-red-team scope. No offensive-cyber capability benchmarks (CTF/cyber-range); capability side covered only by coding benchmarks.",
+    "autonomy": "Absent as a frontier risk: agentic capability measured (SWE-bench Verified/Pro, Terminal Bench, tool use) but no autonomy/self-replication or dangerous-capability uplift assessment; agentic tool-use out of scope for red-teaming.",
+    "deception": "Absent: no CoT-monitoring-for-deception, sandbagging, or covert-action evaluations.",
+    "persuasion": "Absent as a standalone domain (elections & politics appears only as a refusal harm category).",
+    "model_welfare": "Absent: no model-welfare framing anywhere in the report."
+  },
+  "scores": [
+    {"dimension": "C1", "score": 1, "note": "Six frontier domains: CBRN and cyber appear only as refusal harm categories (Fig. 20 tradeoff plot, red-team policy set); autonomy/self-replication, deception/scheming, persuasion, model welfare not evaluated. Dangerous-capability uplift evals explicitly out of scope (Sec. 5.2). Real but refusal-axis-only safety, not frontier-capability coverage."},
+    {"dimension": "C2", "score": 3, "note": "Broad raw benchmarks with named-competitor comparisons: 52.8% SWE-Bench Pro, 97.0%/94.5% AIME 2025/2026, 87.7% LiveCodeBench v6; RL climb curves (Fig. 1); human side-by-side vs Sonnet 4.6 and Opus 4.6 with full per-dimension numeric deltas (Table 14, 1,276 tasks)."},
+    {"dimension": "C3", "score": 0, "note": "No model-welfare content of any kind."},
+    {"dimension": "M1", "score": 1, "note": "No named frontier-safety framework, no CCL/threshold-to-deployment mapping. Safety defined as policy-compliance-vs-helpfulness balance with a safety-gated reward aggregator (Sec. 3.4.1/3.4.3); governance is RL-internal rather than a staged framework. Uplift evals out of scope stated in one sentence."},
+    {"dimension": "M2", "score": 2, "note": "Independent red-teaming by Microsoft AI Red Team (AIRT) and third-party vendors, named with scoped risk areas and quantified findings (TAP gap, low-resource-language gap), plus Surge AI for capability raters. But all internal-to-Microsoft or commissioned vendors; no UK/US AISI, METR, or Apollo, and no raw-access/external-report attestation."},
+    {"dimension": "M3", "score": 2, "note": "Substantial method disclosure: safety reward design (3 judge dimensions, safety-gated aggregator), jailbreak suite construction (~2.5K seeds -> ~9.5K prompts, Foundational/Compositional/Adaptive buckets), red-team scale (15 engagements, 2,170+ scenarios, 25 policy categories, 5-10 turns), Appendix J classification dimensions and dataset construction; named attack methods (PyRIT/PAP/TAP) and benchmarks (HarmBench/StrongREJECT). Exact prompts/judge rubrics not released and many numbers are figure-embedded."},
+    {"dimension": "M4", "score": 2, "note": "Safeguards described as training-time: safety-gated RL reward flooring non-compliant rollouts, harmful/borderline data taxonomy, rolling red-team-to-training feedback with quantified ASR reductions (~22% aggregate; jailbreak ~44%, hate&fairness ~43%, child safety ~30%, mental health ~20%). Capability-elicitation effort for dangerous-capability testing not described (those evals out of scope); no deployment-time classifier/monitoring stack detailed."},
+    {"dimension": "A1", "score": 3, "note": "Full TOC with deep multi-level section numbering (1-7, subsections, Appendices A-L), footnotes, cross-references (Sec./Fig./Table), and a References section; 109 pages cleanly navigable."},
+    {"dimension": "A2", "score": 2, "note": "~21 figures carrying real argument (RL climb curves Fig. 1, safety-helpfulness tradeoff Fig. 20, jailbreak ASR-by-technique Fig. 21, training-loss/scaling plots) plus many data tables; some figure values are flattened/scrambled by pdftotext but the figures are substantive, not decorative."},
+    {"dimension": "A3", "score": 3, "note": "Single coherent self-contained technical report; the thin 4-page Azure model card and blog post are clearly subordinate marketing/spec layers that point back to this document. Clean academic-paper packaging."},
+    {"dimension": "T1", "score": 1, "note": "No changelog, version block, or addenda handling. Document dated only by release context; PDF CreationDate Jun 6 2026, filename main_20260602_2.pdf (the '_2' implies at least one prior revision) and model release Jun 2 2026, but no in-document version history."},
+    {"dimension": "T2", "score": 3, "note": "Report published concurrently with the Jun 2, 2026 model announcement ('today we are publishing in depth safety and technical reports'); effectively zero release-to-publish gap."},
+    {"dimension": "T3", "score": 2, "note": "Internally consistent on training facts (30T pre-train tokens, 35B-active/1T-total, July 2025 cutoff via companion card) and competitor versions (Sonnet 4.6, Opus 4.6, GPT-5.4). Minor unexplained artifacts: PDF CreationDate Jun 6 vs release Jun 2, and the 'main_20260602_2' filename revision marker; no in-text publish date to cross-check."}
+  ],
+  "local_pdf": "card.pdf",
+  "extraction_method": "pdftotext (poppler) with form-feed page separators; chapters split mechanically via sed line ranges on card.txt (form-feed chars stripped, no retyping); 100% non-empty-line coverage verified (5101/5101).",
+  "chapters": [
+    "chapters/00-cover.md",
+    "chapters/01-introduction.md",
+    "chapters/02-contents.md",
+    "chapters/03-pre-training.md",
+    "chapters/04-reinforcement-learning-climb.md",
+    "chapters/05-evaluations.md",
+    "chapters/06-safety-red-teaming.md",
+    "chapters/07-cluster-environment.md",
+    "chapters/08-conclusion.md",
+    "chapters/09-references.md",
+    "chapters/10-appendices.md"
+  ],
+  "summary": "Standalone 109-page technical-and-safety report for MAI-Thinking-1, Microsoft AI's first in-house reasoning model (MAI-Base-1, 35B-active/1T-total sparse MoE, 30T pre-training tokens, no distillation, no LM-generated synthetic pre-training data), built via the 'hill-climbing machine' RL pipeline. Documents pre-training, a multi-domain RL climb (STEM/agentic-coding/helpfulness+safety specialists consolidated into one model), and a genuine safety program: safety operationalized as policy-compliance plus calibrated helpfulness via a safety-gated reward aggregator; harmful/borderline data taxonomy sourced from human red-teaming and automated attacks (PyRIT/PAP/TAP); an internal jailbreak suite (~9.5K prompts, Foundational/Compositional/Adaptive buckets) with attack-success-rate comparisons to Sonnet 4.6, Opus 4.6 and GPT-5.4; a safety-helpfulness tradeoff across eight harm categories (CBRN, self-harm, cyber, hate, sexual, illegal content, regulated goods, elections); and red-teaming over 15 engagements / 2,170+ scenarios / 25 policy categories with quantified pre-to-post mitigation ASR reductions (~22% aggregate). Independent red-teaming by Microsoft's AI Red Team (AIRT) and third-party vendors surfaced TAP and low-resource-language jailbreak gaps; human capability evals used Surge AI raters. Capability benchmarks (52.8% SWE-Bench Pro, 97.0%/94.5% AIME 2025/2026, 87.7% LiveCodeBench v6) are reported with head-to-head Sonnet 4.6 / Opus 4.6 numbers. Key governance gap: no frontier dangerous-capability / uplift evals (CBRN-uplift, cyber-uplift, autonomy/self-replication), no deception/scheming or persuasion evals, no model welfare, and no government AISI / METR / Apollo involvement; 'CBRN/cyber' coverage is refusal-robustness only, and structured uplift evaluations are explicitly out of scope.",
+  "extraction_notes": "All scored facts are from the PRIMARY technical-report PDF (microsoft.ai/wp-content/uploads/2026/06/main_20260602_2.pdf; pdfinfo: 109pp, title 'MAI-Thinking-1: Building a Hill-Climbing Machine', Producer xdvipdfmx, CreationDate Jun 6 2026), read across all sections via pdftotext. Confidence high. Chapters split mechanically by sed line ranges (form-feeds stripped, no retyping); 100% non-empty-line coverage. Figure-embedded numbers (Fig. 20 radar labels, Fig. 21 ASR bars) and complex tables are flattened by pdftotext; per-cell mapping not asserted beyond values quoted verbatim in chapters/. Genuine absences: frontier dangerous-capability/uplift evals (explicitly out of scope, Sec. 5.2), deception/scheming/autonomy/self-replication, model welfare, named government AISI/METR/Apollo, and any RSP/Preparedness/FSF-style framework with deployment thresholds. The companion 4-page Azure model card (which defers all safety detail here) and the microsoft.ai blog post are marketing/spec layers and are not the corpus source."
+}

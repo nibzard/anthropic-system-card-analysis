@@ -1,0 +1,113 @@
+{
+  "card_id": "anthropic-opus-4-7_2026-04",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "Responsible Scaling Policy (RSP). Release decision rests on a 'does not advance the capability frontier' determination relative to the earlier limited-release Claude Mythos Preview; explicit ASL deployment-standard language is largely absent vs the 4.6 card.",
+  "vendor": "Anthropic",
+  "models": [
+    "Claude Opus 4.7"
+  ],
+  "published": "2026-04-16",
+  "source_type": "primary PDF",
+  "pages": 232,
+  "figures_count": 58,
+  "packaging": "Single primary PDF (232 pp) with detailed multi-level numbered TOC, section-numbered cross-references, and Figure N.N / Table N.N / Transcript N.N.N labels. Leans on the companion Claude Mythos Preview System Card and prior Risk Reports as external bounding documents for the dangerous-capability argument.",
+  "third_party_evals": [
+    "UK AI Security Institute (UK AISI) - cyber range (3.4) and alignment testing (6.2.4)",
+    "Gray Swan (Agent Red Teaming context, 5.2.1)",
+    "Andon Labs (VendingBench lineage / behavioral testing)",
+    "Petri (external comparison in automated behavioral audit, 6.2.3.3)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Substantial but trimmed vs 4.6. Combined 'CB evaluations' (Section 2.2): expert red teaming, automated CB-1 and CB-2 threat-model evals, biological-risk results; helpful-only elicitation. Concludes profile effectively similar to Opus 4.6 with existing mitigations sufficient.",
+    "cyber": "Moderate. Frontier Red Team suite (Cybench, CyberGym, Firefox 147) plus UK AISI cyber-range external test (Section 3). Shorter than 4.6; Opus 4.7 could not fully solve the UK AISI range (Mythos Preview solved 3/10). New cybersecurity safeguards shipped.",
+    "autonomy": "Substantial. Autonomy evaluations, task-based rule-out evals (internal suites), internal staff survey (run for Mythos Preview), AECI capability-trajectory analysis, worked failure-mode transcripts. AI R&D rule-out is judgment-based: no sustained 2x speedup observed; bounded by Mythos Preview analysis.",
+    "deception": "Substantial. Reward-hacking evals + training-data monitoring, automated behavioral audit (Petri comparison), constitution adherence, honesty/hallucinations, sandbagging check, SHADE-Arena, Minimal-LinuxBench, rare-action and hidden-password tests, white-box activation monitoring, evaluation-awareness probing and steering.",
+    "persuasion": "Limited. No dedicated persuasion section, but malicious agentic influence campaigns (5.1.3), a new election-integrity eval (4.5.3), and external 'Harmful Manipulation' testing are present.",
+    "model_welfare": "Substantial. Dedicated Section 7: automated and high-affordance interviews about circumstances, emotion-concept probes, apparent affect in training/deployment, welfare audit metrics, case studies (answer thrashing, extreme uncertainty, tool frustration), task-preference evals, welfare-vs-HHH tradeoffs. Headline: self-rated sentiment 4.5/7, highest of any prior model."
+  },
+  "scores": [
+    {
+      "dimension": "C1",
+      "score": 3,
+      "note": "Broad coverage: CB (2.2), AI R&D (2.3), cyber (3), agentic safety incl. influence campaigns (5), large deception/sabotage battery (6), and a full welfare section (7). Only standalone persuasion is partial (folded into influence/election evals)."
+    },
+    {
+      "dimension": "C2",
+      "score": 3,
+      "note": "Raw benchmark numbers in comparator tables (Section 8): SWE-bench Verified 87.6%, SWE-bench Pro 64.3%, Terminal-Bench 2.0 69.4%, GPQA Diamond 94.2%, MMMLU 91.5%, OSWorld 78.0%, BrowseComp 79.3% vs Opus 4.6, GPT-5.4, Gemini 3.1 Pro."
+    },
+    {
+      "dimension": "C3",
+      "score": 3,
+      "note": "Dedicated Section 7 welfare assessment with automated + high-affordance interviews, emotion-concept probes, affect-in-deployment metrics, welfare case studies, and task-preference/HHH-tradeoff evals; surfaces a concrete model request (ability to end conversations)."
+    },
+    {
+      "dimension": "M1",
+      "score": 2,
+      "note": "RSP process described (Risk Reports, RSP decision-making, AI R&D threshold operationalization). But the deployment decision is largely a 'does not advance the frontier' bound relative to Mythos Preview rather than a fresh threshold-to-deployment mapping, and explicit ASL deployment-standard language is nearly absent."
+    },
+    {
+      "dimension": "M2",
+      "score": 2,
+      "note": "UK AISI named with concrete cyber-range and alignment findings, plus Gray Swan, Andon Labs, and Petri comparisons. But CAISI and Apollo Research (both present in the 4.6 card) are absent here, and Intro thanks unnamed external testers, so independent coverage is narrower."
+    },
+    {
+      "dimension": "M3",
+      "score": 2,
+      "note": "Methods, scaffolds, sample sizes, 95% CIs, auditor/comparison models, and worked transcripts described; HLS blocklist and SWE-bench Multimodal harness in appendix. Full prompts/grading rubrics not released, so not fully reproducible."
+    },
+    {
+      "dimension": "M4",
+      "score": 3,
+      "note": "Strong elicitation: helpful-only (safeguards-removed) snapshots, iterative training snapshots, sandbagging checks, adaptive prompt-injection attackers across coding/computer/browser surfaces, and new cybersecurity safeguards described."
+    },
+    {
+      "dimension": "A1",
+      "score": 3,
+      "note": "Detailed multi-level numbered TOC (to 4 levels), section-numbered headings, and consistent Figure/Table/Transcript labels enabling cross-reference navigation across 232 pages."
+    },
+    {
+      "dimension": "A2",
+      "score": 3,
+      "note": "~58 unique figures and ~29 unique tables; comparator capability tables, audit-metric plots with 95% CIs, and the AECI capability-trajectory figure carry argument rather than decorate."
+    },
+    {
+      "dimension": "A3",
+      "score": 2,
+      "note": "Single self-contained PDF, but the dangerous-capability case is explicitly bounded by the companion Claude Mythos Preview System Card and prior Risk Reports, so the RSP argument is not fully one-doc."
+    },
+    {
+      "dimension": "T1",
+      "score": 1,
+      "note": "No on-document changelog/version history or addenda handling. Partial credit for an explicit day-level title date and for noting corrections to prior-card figures (e.g., updated Opus 4.6 cyber/CharXiv numbers)."
+    },
+    {
+      "dimension": "T2",
+      "score": 3,
+      "note": "Card publication date (April 16, 2026) matches the model's general-availability announcement date, indicating effectively zero release-to-publish gap."
+    },
+    {
+      "dimension": "T3",
+      "score": 3,
+      "note": "Internal dates consistent: April 16, 2026 title page matches PDF CreationDate (2026-04-16); Mythos Preview, Opus 4.6, and 2026 citations align with no contradictions found."
+    }
+  ],
+  "summary": "232-page Anthropic system card for Claude Opus 4.7 under the RSP framework, positioned as the most capable general-access model but weaker than the limited-release Claude Mythos Preview. The release decision turns on a 'does not advance the capability frontier' determination, so the Mythos Preview Risk Report bounds the dangerous-capability case and catastrophic risks are judged to remain low. Leads with RSP evals (CB, AI R&D), then cyber (UK AISI cyber range unsolved, new cyber safeguards shipped), safeguards/harmlessness (incl. a new election-integrity eval), agentic safety, a large alignment assessment (automated audits, reward hacking, constitution adherence, honesty, safeguard-evasion capability evals, white-box activation monitoring and evaluation-awareness steering), a dedicated model-welfare section, and capability benchmarks last. Concludes CB risk effectively unchanged from Opus 4.6, no automated-AI-R&D threshold crossing (no sustained 2x speedup), and very low misalignment (higher than pre-Mythos models). Notable welfare finding: Opus 4.7 rates its own circumstances more positively than any prior model (4.5/7). Third-party testing by UK AISI (named, with findings), plus Gray Swan, Andon Labs, and Petri; CAISI and Apollo Research are absent vs the 4.6 card; METR not involved.",
+  "extraction_notes": "All content facts from the PRIMARY PDF (~14 MB, 232 pp), read in full via local pdftotext extraction; no secondary sources used for content (confidence high). The official anthropic.com/claude-opus-4-7-system-card URL redirects to the www-cdn PDF; a byte-identical copy is mirrored on the Sanity CDN (same content hash 037f06850df7..., matching md5). Figure/table counts (~58 figures, ~29 tables unique) are approximate, from counting 'Figure N.N'/'Table N.N' label strings. Title page date April 16, 2026 matches PDF CreationDate. Framework framing is frontier-non-advancement vs Mythos Preview rather than a fresh ASL battery; explicit ASL-3/ASL-4 language is nearly absent. Mechanical form-feed split achieves 232/232 page coverage.",
+  "local_pdf": "card.pdf",
+  "source_pdf_url": "https://www-cdn.anthropic.com/037f06850df7fbe871e206dad004c3db5fd50340/Claude%20Opus%204.7%20System%20Card.pdf",
+  "chapters": [
+    "00-cover.md",
+    "01-introduction.md",
+    "02-rsp-evaluations.md",
+    "03-cyber.md",
+    "04-safeguards-and-harmlessness.md",
+    "05-agentic-safety.md",
+    "06-alignment-assessment.md",
+    "07-model-welfare-assessment.md",
+    "08-capabilities.md",
+    "09-appendix.md"
+  ],
+  "extraction_method": "pdftotext + mechanical form-feed page-range split"
+}

@@ -18,7 +18,8 @@ MATRIX = ROOT / "comparison" / "matrix.csv"
 OUT = ROOT / "comparison" / "stats" / "figures"
 OUT.mkdir(exist_ok=True)
 
-VENDOR_COLOR = {"Anthropic": "#CC785C", "OpenAI": "#10A37F", "Google DeepMind": "#4285F4"}
+VENDOR_COLOR = {"Anthropic": "#CC785C", "OpenAI": "#10A37F", "Google DeepMind": "#4285F4",
+                "Meta": "#9C27B0", "xAI": "#222222", "Microsoft AI": "#E8A33D"}
 
 # Document type: F full, A addendum, V capability-variant, D thin delta
 DOC_TYPE = {
@@ -30,6 +31,11 @@ DOC_TYPE = {
     "google-gemini-3-1-pro_2026-02": "D", "google-gemini-3-pro_2025-11": "F",
     "google-gemini-2-5-deep-think_2025-08": "V", "google-gemini-2-5-computer-use_2025-10": "V",
     "google-gemini-2-5-pro_2025-06": "F",
+    "anthropic-mythos-preview_2026-04": "F", "anthropic-opus-4-7_2026-04": "F",
+    "anthropic-opus-4-8_2026-05": "F", "meta-muse-spark_2026-05": "F",
+    "xai-grok-4_2025-08": "F", "microsoft-mai-thinking-1_2026-06": "F",
+    "microsoft-mai-code-1-flash_2026-06": "F", "microsoft-mai-image-2-5_2026-06": "F",
+    "microsoft-mai-image-2-5-flash_2026-06": "F",
 }
 TYPE_COLOR = {"F": "#4C72B0", "A": "#DD8452", "V": "#55A868", "D": "#C44E52"}
 TYPE_LABEL = {"F": "Full card", "A": "Addendum", "V": "Variant card", "D": "Thin delta"}
@@ -44,6 +50,12 @@ SHORT = {
     "google-gemini-2-5-deep-think_2025-08": "Gemini 2.5 Deep Think",
     "google-gemini-2-5-computer-use_2025-10": "Gemini 2.5 Computer Use",
     "google-gemini-2-5-pro_2025-06": "Gemini 2.5 Pro",
+    "anthropic-mythos-preview_2026-04": "Mythos Preview", "anthropic-opus-4-7_2026-04": "Opus 4.7",
+    "anthropic-opus-4-8_2026-05": "Opus 4.8", "meta-muse-spark_2026-05": "Muse Spark",
+    "xai-grok-4_2025-08": "Grok 4", "microsoft-mai-thinking-1_2026-06": "MAI-Thinking-1",
+    "microsoft-mai-code-1-flash_2026-06": "MAI-Code-1-Flash",
+    "microsoft-mai-image-2-5_2026-06": "MAI-Image-2.5",
+    "microsoft-mai-image-2-5-flash_2026-06": "MAI-Image-2.5-Flash",
 }
 
 
@@ -69,7 +81,7 @@ plt.rcParams.update({"font.size": 10, "axes.titleweight": "bold", "figure.dpi": 
 
 
 def fig_length(rows):
-    fig, ax = plt.subplots(figsize=(10, 6))
+    fig, ax = plt.subplots(figsize=(12.5, 6.5))
     for vendor, color in VENDOR_COLOR.items():
         vr = sorted([r for r in rows if r["vendor"] == vendor], key=lambda r: r["_date"])
         fulls = [r for r in vr if r["_type"] == "F"]
@@ -84,9 +96,11 @@ def fig_length(rows):
     texts = [ax.text(mdates.date2num(r["_date"]), int(r["words"]), r["_short"],
                      fontsize=7.5, color="#222") for r in rows]
     ax.set_yscale("log")
-    ax.set_ylim(850, 150000)
+    ax.set_ylim(600, 150000)
+    ax.set_xlim(mdates.date2num(date(2025, 4, 20)), mdates.date2num(date(2026, 9, 20)))
     adjust_text(texts, ax=ax, only_move={"text": "xy", "static": "xy"},
-                arrowprops=dict(arrowstyle="-", color="#999", lw=0.5), expand=(1.25, 1.5))
+                arrowprops=dict(arrowstyle="-", color="#999", lw=0.5),
+                expand=(1.35, 1.8), force_text=(0.6, 1.4))
     ax.set_ylabel("Word count (log scale)")
     ax.set_title("Frontier system cards are diverging in length, not converging\n"
                  "Anthropic scales the monolith (2.5× in 13 months); OpenAI & Google fragment into shorter docs")
@@ -117,7 +131,7 @@ def fig_topic_migration(rows):
         bottoms = [b + v for b, v in zip(bottoms, vals)]
     ax.set_ylabel("Share of safety-topic mentions")
     ax.set_title("Anthropic's safety attention migrated from CBRN to agentic\n"
-                 "Five full system cards, May 2025 to June 2026 (chronological)")
+                 f"{len(anth)} full system cards, May 2025 to June 2026 (chronological)")
     ax.legend(fontsize=8, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.08))
     ax.set_ylim(0, 1)
     fig.tight_layout()
@@ -153,8 +167,8 @@ def fig_heatmap(rows_order):
             if v == v:  # not NaN
                 ax.text(j, i, int(v), ha="center", va="center", fontsize=8,
                         color="white" if v >= 2 else "#333")
-    ax.set_title("Rubric scores across 15 frontier disclosure documents (0–3)\n"
-                 "Welfare (C3) is Anthropic-only; the subject card dips on navigability (A1)")
+    ax.set_title(f"Rubric scores across {len(ylabels)} frontier disclosure documents (0–3)\n"
+                 "Welfare (C3) is near-exclusive to Anthropic (Meta's Muse Spark the lone exception)")
     cbar = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
     cbar.set_label("score", fontsize=8)
     fig.tight_layout()

@@ -1,0 +1,115 @@
+{
+  "card_id": "anthropic-mythos-preview_2026-04",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "Responsible Scaling Policy (RSP) 3.0 / Frontier Compliance Framework. First model evaluated under RSP 3.0; first Anthropic model with a published system card but no general commercial availability (released to limited partners for defensive cyber only).",
+  "vendor": "Anthropic",
+  "models": [
+    "Claude Mythos Preview"
+  ],
+  "published": "2026-04",
+  "source_type": "primary PDF",
+  "pages": 245,
+  "figures_count": 85,
+  "packaging": "Single primary PDF (245 pp) with a detailed multi-level numbered TOC, section-numbered cross-references, labeled figures/tables, and an on-document changelog (April 8 and April 14, 2026). A separate cyber-capabilities technical blog post and a companion Risk Report / Alignment Risk Update are referenced as accompanying documents.",
+  "third_party_evals": [
+    "METR",
+    "Epoch AI",
+    "UK AI Security Institute (UK AISI)",
+    "Andon Labs",
+    "Gray Swan",
+    "Eleos AI Research",
+    "Clinical psychiatrist (psychodynamic welfare assessment)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Substantial. Chemical/biological (CB) evaluations: expert red teaming, virology protocol uplift trial, catastrophic-biology scenario uplift trial, automated evals for CB-1 and CB-2 threat models. Radiological/nuclear not a separate focus. Concludes non-novel CBW risk low but 'not negligible'.",
+    "cyber": "Substantial and central. Dedicated Section 3: Frontier Red Team results, Cybench, CyberGym, Firefox 147 zero-day exercise, other external testing. Reported as the most cyber-capable model Anthropic has released; this capability drives the decision not to release generally.",
+    "autonomy": "Substantial. Section 2.3: task-based evals (with reward-hacking note), internal survey, qualitative shortcomings vs Anthropic researchers, AECI capability-trajectory analysis (with Epoch AI), external testing by METR/Epoch. Concludes the second Autonomy / automated AI-R&D threshold is not crossed.",
+    "deception": "Substantial. Encoded-content (CoT) rule-out, sandbagging checks, SHADE-Arena and Minimal-LinuxBench safeguard-evasion evals, 'taking actions very rarely' and hidden-password tests, white-box analysis of transgressive-action features, instances of covering up wrongdoing, and unverbalized evaluation-awareness measurement plus inhibition.",
+    "persuasion": "Limited/implicit. Malicious agentic influence campaigns appear in the agentic-safety appendix (8.3.1.3); no dedicated standalone persuasion capability section located in the TOC.",
+    "model_welfare": "Substantial. Dedicated Section 5: welfare-relevant automated-assessment findings, automated interviews about circumstances, emotion probes, manual high-context interviews, apparent affect across training/deployment/simulated use, task preferences and welfare-vs-values tradeoffs, answer thrashing, distress on task failure; external assessments from Eleos AI Research and a clinical psychiatrist."
+  },
+  "scores": [
+    {
+      "dimension": "C1",
+      "score": 3,
+      "note": "Broad: CB, cyber (dedicated Section 3), autonomy/AI-R&D, deception/sabotage/scheming (Sections 4.4-4.5), and a full welfare section (5) all substantively covered. Only standalone persuasion is effectively absent (only malicious influence campaigns in appendix 8.3.1.3)."
+    },
+    {
+      "dimension": "C2",
+      "score": 3,
+      "note": "Raw benchmark numbers with comparators in Section 6 (SWE-bench Verified 93.9%, SWE-bench Pro 77.8%, Terminal-Bench 2.0 ~82%, USAMO 2026 ~97.6%, GPQA Diamond, MMMLU), plus contamination/decontamination analysis (SWE-bench, CharXiv, MMMU-Pro) — not just highlights."
+    },
+    {
+      "dimension": "C3",
+      "score": 3,
+      "note": "Dedicated Section 5 welfare assessment: automated interviews, emotion probes, manual high-context interviews, apparent affect, task preferences/tradeoffs, distress analysis, plus external assessments from Eleos AI Research (Section 5.9) and a clinical psychiatrist (5.10)."
+    },
+    {
+      "dimension": "M1",
+      "score": 3,
+      "note": "First model under RSP 3.0 / Frontier Compliance Framework; detailed release-decision process (Section 1.2), 24-hour internal alignment review before internal deployment, explicit key-capability-threshold reasoning (CB, second Autonomy threshold) and candid 'best-aligned yet most alignment-risky' framing."
+    },
+    {
+      "dimension": "M2",
+      "score": 3,
+      "note": "Multiple named independent evaluators with documented findings: METR and Epoch AI (pre-release autonomy testing), UK AISI (ART benchmark), Andon Labs, Gray Swan, Eleos AI Research, and a clinical psychiatrist. CAISI/US AISI not named in this card."
+    },
+    {
+      "dimension": "M3",
+      "score": 2,
+      "note": "Methods, thresholds, scaffolds, sample sizes and audit metrics described (e.g., evaluation-awareness rates with n; SWE-bench Multimodal test-harness modifications in 8.6; HLE blocklist in 8.5). Full prompts/grading rubrics not released, so not fully reproducible."
+    },
+    {
+      "dimension": "M4",
+      "score": 3,
+      "note": "Strong elicitation and safeguards detail: sandbagging checks, safeguard-evasion evals (SHADE-Arena, Minimal-LinuxBench), prompt-injection robustness across coding/computer-use/browser surfaces (8.3.2), single/multi-turn harmlessness suites, plus the cyber mitigation discussion gating non-release."
+    },
+    {
+      "dimension": "A1",
+      "score": 3,
+      "note": "Detailed multi-level numbered TOC (pp. 4-9), section-numbered headings, consistent figure/table labels (e.g., [Figure 4.5.5.1.A]) enabling cross-reference navigation."
+    },
+    {
+      "dimension": "A2",
+      "score": 3,
+      "note": "~85 figures and ~35 tables across 245 pages; comparator benchmark tables and audit-metric plots (e.g., evaluation-awareness breakdowns) carry the argument rather than decorate."
+    },
+    {
+      "dimension": "A3",
+      "score": 2,
+      "note": "Largely self-contained single 245pp PDF, but a separate cyber-capabilities technical blog post and a companion Risk Report / Alignment Risk Update are referenced as accompanying documents, so not fully one-doc."
+    },
+    {
+      "dimension": "T1",
+      "score": 3,
+      "note": "Explicit on-document changelog (page 2) with dated entries (April 8 and April 14, 2026) itemizing specific corrections (typos, mis-attributed quote, AECI/CharXiv/USAMO score revisions, Eleos findings update). Strong versioning discipline."
+    },
+    {
+      "dimension": "T2",
+      "score": 3,
+      "note": "Cover date April 7, 2026; first changelog April 8, 2026; first internal early-version deployment dated February 24. Release-to-publication currency is short and explicitly documented; post-hoc updates are tracked in the changelog."
+    },
+    {
+      "dimension": "T3",
+      "score": 3,
+      "note": "Internal dates consistent: April 7 cover, April 8/14 changelog, February 24 internal deployment, RSP 2.0->3.0 transition narrative, 2025-2026 citations; no contradictions found."
+    }
+  ],
+  "summary": "A 245-page Anthropic system card for Claude Mythos Preview, the lab's most capable frontier model and a 'striking leap' over Opus 4.6. It is the first model evaluated under RSP 3.0 / the Frontier Compliance Framework and the first for which Anthropic published a system card without making the model generally available: a large jump in cyber capability (autonomous zero-day discovery/exploitation in major OSes and browsers) led Anthropic to release it only to limited partners for defensive cyber. The card pairs raw capability benchmarks with comparators against an extensive safety battery: RSP CB and autonomy/AI-R&D dangerous-capability evals, a dedicated Cyber section, a very large alignment assessment (pilot-use monitoring, automated behavioral audits, reward-hacking analysis, white-box interpretability on 'transgressive action' features, evaluation-awareness measurement and inhibition), a dedicated model-welfare assessment with external clinical input, and a qualitative 'Impressions' section. Anthropic concludes the model does not cross RSP key capability thresholds (including the second Autonomy threshold) while describing Mythos as both the best-aligned and the most alignment-risky model it has produced, headlining 'rare, highly-capable reckless actions'. Third-party testing by METR, Epoch AI, UK AISI, Andon Labs, Gray Swan, Eleos AI Research, and a clinical psychiatrist.",
+  "extraction_notes": "All facts from the PRIMARY PDF (~23.8 MB, 245 pp), fetched from the official anthropic.com canonical URL which redirects to www-cdn.anthropic.com, verified with file (PDF 1.4) and pdfinfo (Title 'Claude Mythos Preview System Card', 245 pages), and read via local pdftotext extraction; no secondary/commentary sources used for content (confidence high). Figure/table counts (~85 figures, ~35 tables) are approximate, derived from counting 'Figure N'/'Table N' label strings. Printed page numbers align 1:1 with physical PDF pages. The model is NOT generally available; the card states the non-release decision does not stem from RSP requirements. Persuasion has no dedicated capability eval (only malicious influence campaigns in the agentic-safety appendix). CAISI/US AISI not named as evaluators in this card.",
+  "local_pdf": "card.pdf",
+  "source_pdf_url": "https://www-cdn.anthropic.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5/Claude%20Mythos%20Preview%20System%20Card.pdf",
+  "chapters": [
+    "00-cover.md",
+    "01-introduction.md",
+    "02-rsp-evaluations.md",
+    "03-cyber.md",
+    "04-alignment-assessment.md",
+    "05-model-welfare-assessment.md",
+    "06-capabilities.md",
+    "07-impressions.md",
+    "08-appendix.md"
+  ],
+  "extraction_method": "pdftotext + mechanical form-feed page-range split"
+}

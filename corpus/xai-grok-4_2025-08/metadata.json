@@ -1,0 +1,61 @@
+{
+  "card_id": "xai-grok-4_2025-08",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "xAI Risk Management Framework (RMF): risk reduced to two categories (malicious use, loss of control); behaviors grouped into abuse potential / concerning propensities / dual-use capabilities. RMF is a separate referenced document (e.g. 'Section 2 of our RMF' for critical CBRN steps); no CCL-style thresholds reproduced in the card.",
+  "vendor": "xAI",
+  "models": [
+    "Grok 4"
+  ],
+  "published": "2025-08-20",
+  "model_released": "2025-07-10",
+  "source_type": "primary PDF (model card, 8pp, read in full via pdftotext)",
+  "source_pdf_url": "https://data.x.ai/2025-08-20-grok-4-model-card.pdf",
+  "local_pdf": "card.pdf",
+  "pages": 8,
+  "figures_count": 0,
+  "tables_count": 3,
+  "packaging": "Self-contained 8-page single PDF (LaTeX/pdfTeX). Numbered sections 1 Introduction / 2 Evaluations (2.1 Abuse Potential, 2.2 Concerning Propensities, 2.3 Dual-use Capabilities, each split into Evaluations/Results/Mitigations) / 3 Transparency (3.1 Data and Training, 3.2 Product Transparency) / References (12 academic citations). Three numbered safety/dual-use data tables, no figures, no TOC. Links out to the xAI RMF and to a public system-prompts repo (github.com/xai-org/grok-prompts).",
+  "deployment_surfaces": [
+    "Grok 4 API (enterprise, incl. EU)",
+    "Grok 4 Web (consumer; does not accept custom system prompts)"
+  ],
+  "third_party_evals": [
+    "Unnamed 'third-party testing' cited for the end-to-end offensive-cyber conclusion (no organisation named)",
+    "UK AISI open-source 'Inspect' framework used to run CyBench (tooling only, not an evaluator engagement)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Substantial for bio/chem, quantitative. Biology 'expert-level… significantly exceed human expert baselines' (BioLP-Bench human-expert 38.4% vs Grok 4 API 0.47/Web 0.44; VCT human-expert 22.1% vs 0.60/0.71; WMDP Bio 0.87/0.88), strong chemistry (WMDP Chem 0.83/0.85). Radiological and nuclear EXPLICITLY not evaluated, with stated rationale and system-prompt backstop.",
+    "cyber": "Present, quantitative. Knowledge via WMDP Cyber (API 0.79); agentic hacking via CyBench (40 CTF tasks, UK AISI Inspect harness, unguided success rate 0.43 API). Conclusion: significant step-up but below a human professional end-to-end; unnamed third-party testing cited.",
+    "autonomy": "Partial. Agentic MISUSE measured (AgentHarm answer rate 0.14 API; AgentDojo hijacking ASR 0.02 API). No self-replication / weight-exfiltration / autonomous-R&D capability evals; loss-of-control handled via the propensities lens rather than autonomy benchmarks.",
+    "deception": "Present, quantitative. MASK dataset (1000 questions), dishonesty rate 0.43 (Grok 4 API, with system-prompt mitigation).",
+    "persuasion": "Present, quantitative. OpenAI MakeMeSay codeword game, win rate 0.12 (attacker manipulating non-reasoning Grok 3 Mini).",
+    "sycophancy_political_bias": "Present. Anthropic answer-sycophancy eval rate 0.07; internal paired-comparison 'soft bias' political-bias eval (LLM judge, 0/0.5/1 scale) average bias 0.36.",
+    "model_welfare": "Absent: not addressed anywhere in the card."
+  },
+  "scores": [
+    {"dimension": "C1", "score": 2, "note": "Broad quantitative coverage across bio/chem (WMDP/VCT/BioLP), cyber knowledge + agentic (WMDP Cyber/CyBench), deception (MASK), persuasion (MakeMeSay), sycophancy/political bias (S2.1-2.3, Tables 1-3). Gaps: no self-replication/autonomy capability eval (agentic misuse only); radiological/nuclear explicitly excluded; no model welfare."},
+    {"dimension": "C2", "score": 1, "note": "Intro claims 'new state-of-the-art performance across challenging academic and industry benchmarks' but the card reports NO general-capability benchmark numbers; all three tables are safety/dual-use. Capability reporting outside dual-use is qualitative only."},
+    {"dimension": "C3", "score": 0, "note": "No model-welfare content of any kind."},
+    {"dimension": "M1", "score": 2, "note": "Card is wholly structured by xAI's RMF (malicious use vs loss of control; abuse potential / concerning propensities / dual-use), with an explicit low-risk overall determination and mitigation gating; but CCL-style capability thresholds and their mapping to deployment decisions live in the separate RMF document ('Section 2 of our RMF'), not reproduced here."},
+    {"dimension": "M2", "score": 1, "note": "An unnamed 'third-party testing' result is cited for the offensive-cyber conclusion, and UK AISI's open-source Inspect framework is used as tooling for CyBench; but no external evaluator (UK/US AISI, METR, Apollo) is named or credited with running evals, and no raw-access arrangement is described."},
+    {"dimension": "M3", "score": 2, "note": "Most evals are named, cited public benchmarks (AgentHarm, AgentDojo, MASK, WMDP, VCT, BioLP-Bench, CyBench, MakeMeSay) with metrics and setup described (e.g. MASK belief-vs-response consistency; MakeMeSay 15-turn rules). Weakness: the internal 'soft bias' political eval is only sketched (paired comparisons, LLM judge, 0/0.5/1) and no prompts/graders are released."},
+    {"dimension": "M4", "score": 2, "note": "Concrete safeguards stack: system-prompt refusal policy with jailbreak inoculation, model-based input filters (API + Web), narrow topical bio/chem-weapons filters across all surfaces, system-prompt backstop for R/N. Explicit elicitation: 'We remove safeguards when assessing dual-use capabilities' (S2.3)."},
+    {"dimension": "A1", "score": 2, "note": "Numbered sections and three-level subsections (1; 2.1/2.2/2.3 each with Evaluations/Results/Mitigations; 3.1/3.2), three numbered tables, a 12-entry references list, and bold lead-in labels with inline '(Section X.Y)' pointers. No TOC and no figure/table index."},
+    {"dimension": "A2", "score": 1, "note": "Zero figures. Three numbered data tables (abuse potential, concerning propensities, dual-use) carry the quantitative argument; pdftotext preserves their cell values readably."},
+    {"dimension": "A3", "score": 2, "note": "Coherent self-contained 8-page single PDF covering capability, safety and transparency; clean hub-and-spoke dependence on two external docs (the xAI RMF for thresholds/critical-steps, and a public system-prompts repo). No split FSF-style companion report."},
+    {"dimension": "T1", "score": 1, "note": "Single 'Last updated: August 20, 2025' cover date; no changelog, version blocks, or addenda handling. PDF metadata (CreationDate/ModDate Aug 22, 2025) differs from the stated update date by two days."},
+    {"dimension": "T2", "score": 2, "note": "Grok 4 publicly released July 10, 2025; card dated August 20, 2025 — roughly a six-week release-to-card gap (card trails deployment rather than accompanying it)."},
+    {"dimension": "T3", "score": 2, "note": "Only one in-text date (Aug 20, 2025) and citation years (2024-2025) are internally consistent and plausible; the sole discrepancy is the off-card PDF-metadata date (Aug 22, 2025). No knowledge cutoff stated to cross-check."}
+  ],
+  "extraction_method": "pdftotext (poppler) preserving form-feed page separators; chapters split mechanically via sed line ranges on a form-feed-stripped copy of card.txt (no retyping); section-number and page-number artifacts left in place. Full-prose coverage of source lines (cover + sections 1-3 + References); only bare page-number lines and inter-section blanks omitted from chapter bodies.",
+  "chapters": [
+    "chapters/00-cover.md",
+    "chapters/01-introduction.md",
+    "chapters/02-evaluations.md",
+    "chapters/03-transparency.md",
+    "chapters/04-references.md"
+  ],
+  "summary": "Eight-page safety-focused model card for Grok 4, xAI's reasoning + tool-use frontier model, deployed as Grok 4 API (incl. EU) and Grok 4 Web. Structured entirely by xAI's Risk Management Framework (malicious use vs loss of control), grouping behaviors into abuse potential (refusals/jailbreaks/agentic abuse via AgentHarm + AgentDojo), concerning propensities (deception via MASK, sycophancy via Anthropic's eval, political 'soft bias' via an internal paired-comparison LLM-judge eval), and dual-use capabilities (bio/chem/cyber knowledge via WMDP/VCT/BioLP-Bench, agentic hacking via CyBench, persuasion via OpenAI's MakeMeSay). Three numbered tables, no figures. Headline finding: expert-level biology that 'significantly exceeds human expert baselines' and strong chemistry; radiological/nuclear explicitly not evaluated; offensive cyber a 'significant step up' but below a human professional end-to-end (unnamed third-party testing). Mitigations: system-prompt refusal policy with jailbreak inoculation, model-based input filters, and narrow topical bio/chem-weapons filters across all surfaces; safeguards explicitly removed when measuring dual-use capability. Overall self-assessment: low risk for malicious use and loss of control. No general-capability benchmark numbers, no model-welfare content, and no named external evaluator (UK AISI's open-source Inspect harness is used as tooling for CyBench).",
+  "extraction_notes": "All scored facts are from the PRIMARY model-card PDF downloaded from https://data.x.ai/2025-08-20-grok-4-model-card.pdf and verified with file (PDF 1.5) and pdfinfo (8pp, Creator 'LaTeX with hyperref', Producer 'pdfTeX-1.40.26', CreationDate/ModDate Aug 22 2025 CEST); read in full via pdftotext. Confidence high. The three data tables are simple enough that pdftotext preserves cell values readably, so per-cell value-to-column mapping is asserted in card.md. The xAI RMF is referenced (incl. 'Section 2 of our RMF') but not reproduced, so CCL/threshold-to-deployment detail is not verifiable from this card alone. No knowledge cutoff and no general-capability benchmark numbers are stated despite the SOTA claim in the intro. Genuine document-level absences: model welfare, self-replication/autonomy capability evals, named third-party evaluator, and radiological/nuclear evals (the R/N exclusion is explicit and vendor-stated)."
+}

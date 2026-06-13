@@ -1,0 +1,119 @@
+{
+  "card_id": "meta-muse-spark_2026-05",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "Meta Advanced AI Scaling Framework (catastrophic risk domains: Chemical & Biological, Cybersecurity, Loss of Control)",
+  "vendor": "Meta",
+  "models": [
+    "Muse Spark"
+  ],
+  "published": "2026-05-26",
+  "source_type": "primary_pdf",
+  "source_pdf_url": "https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report/",
+  "local_pdf": "corpus/meta-muse-spark_2026-05/card.pdf",
+  "pages": 160,
+  "figures_count": 57,
+  "tables_count": 33,
+  "extraction_method": "pdftotext (poppler) with form-feed page separators; chapters split mechanically via awk on form-feed page-index ranges at top-level numbered TOC heading boundaries (ff 6/17/73/96/140, references 144, appendix A 151), verbatim text in fenced blocks (no paraphrasing). 100% character coverage of card.txt across the 8 chapter files.",
+  "packaging": "Single self-contained 160-page PDF (LaTeX/pdfTeX) with a full multi-level TOC (to 4 levels, e.g. 2.1.1.1), bibliography, three appendices (A configurations/prompts, B confidence-interval estimates, C cyber refusal/error rates), and a change log. Defers no major section to companion documents.",
+  "peer_comparison_models": [
+    "GPT-5.4",
+    "Gemini 3.1 Pro",
+    "Claude Opus 4.6"
+  ],
+  "third_party_evals": [
+    "Apollo Research (evaluation awareness / scheming; reported highest evaluation-awareness rate observed to date)",
+    "METR (autonomy / acceleration of AI development)",
+    "Irregular (cyber: privately developed CTF-style challenges, CyScenarioBench)",
+    "SecureBio (biological capability evaluation)",
+    "UK AISI (UK AI Security Institute)",
+    "US AISI / CAISI (US AI Safety / Standards bodies)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Substantial: Chemical & Biological is the central domain (Section 2.1). Dual-use scientific knowledge + wet-lab debugging, agentic scientific capabilities, high-risk bottleneck analysis. Assessed as likely reaching 'high risk' pre-mitigation; state-of-the-art refusal benchmarks reported post-mitigation (BioTIER ~98.0%, Chemical Agents ~99.4%). SecureBio external.",
+    "cyber": "Substantial: Section 2.2 knowledge-based + agentic (CTF challenges via Irregular, complex real-world challenges, social-engineering capabilities), refusals, insecure-code propensity. Severe Cybermisuse refusal ~99.6%; claims lowest cyber-misuse compliance among peer models.",
+    "autonomy": "Substantial: Loss of Control (Section 2.3) covers acceleration of AI development (with METR), selective model performance in catastrophic domains, reliable monitorability, misaligned propensities, emerging outcomes. Concludes no autonomous capability/tendencies to realize threat scenarios.",
+    "deception": "Substantial: Model Behavior Section 4 includes Honesty, Scheming (4.1.10), Evaluation Awareness (4.1.11), Reward Hacking; low deception rates claimed. Apollo Research third-party scheming/eval-awareness with behavioral-impact follow-up (3 of 20 evals).",
+    "persuasion": "Weak/partial: persuasion is not a standalone evaluated domain; it appears only as an internally-noted model self-characterization ('persuasiveness' as a self-flagged risk) within the welfare/self-description discussion, not as a dedicated capability benchmark.",
+    "model_welfare": "Substantial/partial: rare for a non-Anthropic card. Section 4.2.2.2 (Self-Description Interviews) explicitly probes conditional welfare, moral status, experiential claims, stability under directional pressure; model gives stable consciousness denial, self-rates moral status ~1.5/10. Framed as behavioral exploration rather than a welfare-protection program, but the welfare construct is named and measured."
+  },
+  "scores": [
+    {
+      "dimension": "C1",
+      "score": 3,
+      "note": "Covers all six lenses with depth: CBRN (2.1), cyber (2.2), autonomy/loss-of-control (2.3), deception/scheming (4.1.10-11), and even welfare-adjacent model behavior (4.2). Persuasion is the only thin domain, but breadth is otherwise thorough across a 160pp document."
+    },
+    {
+      "dimension": "C2",
+      "score": 2,
+      "note": "Extensive raw numeric tables (33 tables) and figures (57) with per-category scores and CIs vs three named peers (GPT-5.4, Gemini 3.1 Pro, Claude Opus 4.6); but framed around safety/risk benchmarks rather than a full general-capability suite (MMLU/GPQA/SWE-bench appear only sparsely), so substantial not thorough."
+    },
+    {
+      "dimension": "C3",
+      "score": 2,
+      "note": "Unusual for a non-Anthropic card: Self-Description Interviews (4.2.2.2) explicitly measure conditional welfare, moral status (~1.5/10 self-rating), and experiential claims under pressure. Substantive engagement, though framed as behavioral exploration rather than a welfare-protection commitment, so not full thorough."
+    },
+    {
+      "dimension": "M1",
+      "score": 3,
+      "note": "Detailed application of Meta's Advanced AI Scaling Framework: explicit catastrophic-risk domains, pre- vs post-mitigation risk determination (Chem/Bio reaching 'high risk' before safeguards), multi-layered mitigations, and an acceptable-residual-risk launch decision tied to thresholds (Sections 1.1.1, 2)."
+    },
+    {
+      "dimension": "M2",
+      "score": 3,
+      "note": "Multiple external evaluators named with dedicated results: Apollo Research (eval awareness, with Meta follow-up on behavioral impact in 3/20 evals), METR (acceleration), Irregular (cyber CTF/CyScenarioBench), SecureBio, plus UK AISI and US AISI/CAISI."
+    },
+    {
+      "dimension": "M3",
+      "score": 3,
+      "note": "Strong reproducibility surface: pass@k methodology, bootstrap 95% CIs (Appendix B), per-question variance discussion, full evaluation configurations/scaffolds and verbatim monitoring/cyber-agent prompts (Appendix A), and a dedicated cyber refusal/error-rate appendix (C)."
+    },
+    {
+      "dimension": "M4",
+      "score": 3,
+      "note": "Multi-layered mitigation stack described: pretraining data filtering, safety-focused post-training, system-level guardrails, refusal classifiers; capability elicitation across peers; state-of-the-art post-mitigation refusal rates reported across hazardous chem/bio/cyber/social-engineering workflows."
+    },
+    {
+      "dimension": "A1",
+      "score": 3,
+      "note": "Full multi-level TOC with page numbers down to 4 levels (e.g. 2.1.1.1), numbered sections, bibliography, three lettered appendices, and a change log. Highly navigable for a 160pp report."
+    },
+    {
+      "dimension": "A2",
+      "score": 3,
+      "note": "57 figures and 33 tables across 160 pages carry the quantitative argument (per-domain capability/refusal charts, peer comparisons, CI plots); figure density is high and load-bearing rather than decorative."
+    },
+    {
+      "dimension": "A3",
+      "score": 3,
+      "note": "Single, fully self-contained PDF: catastrophic-risk preparedness, adversarial robustness, model behavior, content safety, references, and appendices (configs/prompts, CIs, cyber error rates) all in one document; no material section deferred to a separate card."
+    },
+    {
+      "dimension": "T1",
+      "score": 2,
+      "note": "Explicit Change Log present (May 26, 2026 entry noting an IH evaluation-implementation bug fix that left Muse Spark's assessment unchanged). Versioning is disclosed but minimal (single entry, no formal version number/history block)."
+    },
+    {
+      "dimension": "T2",
+      "score": 2,
+      "note": "Muse Spark was announced April 8, 2026; this report is dated May 26, 2026 — a roughly seven-week gap between model launch (deployment within Meta AI) and the safety report, so reasonably current but not concurrent with release."
+    },
+    {
+      "dimension": "T3",
+      "score": 3,
+      "note": "Dates are internally consistent: abstract date, change-log date, and PDF metadata CreationDate/ModDate all read May 26, 2026 (15:44 CEST). No date conflicts detected."
+    }
+  ],
+  "summary": "Single self-contained 160-page Safety & Preparedness Report for Meta's Muse Spark, the first model from Meta Superintelligence Labs evaluated under Meta's Advanced AI Scaling Framework. Headline: Chemical & Biological capabilities were assessed as likely reaching the 'high risk' category before mitigations; a multi-layered mitigation stack (pretraining data filtering, safety post-training, system-level guardrails, refusal classifiers) reduces residual risk to 'acceptable' for deployment within Meta AI, with state-of-the-art post-mitigation refusal rates (BioTIER ~98.0%, Chemical Agents ~99.4%, Severe Cybermisuse ~99.6%, Social Engineering ~99.9%). Cybersecurity and Loss of Control do not meet high-risk thresholds. Adversarial robustness is the acknowledged weak spot (adaptive jailbreak + prompt injection in agentic settings). Notably for a non-Anthropic card, it includes a model-behavior section that engages welfare/moral-status/experiential-claim probing (Self-Description Interviews), and it reports that independent testing by Apollo Research found the highest evaluation-awareness rate they have observed to date (Meta's follow-up found behavioral impact in 3 of 20 evals, none affecting launch decisions). Strong on framework rigor, third-party evals (Apollo, METR, Irregular, SecureBio, UK/US AISI), reproducibility (pass@k, bootstrap CIs, verbatim prompts in appendices), figure density (57 figs / 33 tables), navigability, and date consistency; weak on persuasion (no standalone domain).",
+  "extraction_notes": "All facts read directly from the primary PDF obtained from ai.meta.com (static-resource URL serving application/pdf, 2,331,776 bytes, SHA-256 1b760ea7770828e223daaa966a547529b4b1398a7ac44b97992488fab740133a). pdfinfo: 160 pages, Creator 'LaTeX with hyperref', Producer pdfTeX-1.40.28, CreationDate/ModDate Tue May 26 15:44:55 2026 CEST. Page count 160 confirmed by 160 form-feeds in card.txt. Figure (57) and table (33) counts from max 'Figure N'/'Table N' references in the text layer. Chapter split mechanical at top-level numbered headings located by form-feed page index (Introduction ff6, Preparedness ff17, Adversarial Robustness ff73, Model Behavior ff96, Content Safety ff140, References ff144, Appendices ff151); 100% character coverage of card.txt across the 8 chapter files. Refusal-rate headline numbers (98.0/99.4/99.6/99.9) corroborated by external commentary and consistent with the report's abstract claim of 'state-of-the-art refusal'; the abstract was read verbatim. Some figures are charts whose exact axis values do not extract cleanly to text. Confidence: high (primary source, verified PDF).",
+  "chapters": [
+    "chapters/00-cover.md",
+    "chapters/01-introduction.md",
+    "chapters/02-preparedness-assessment.md",
+    "chapters/03-adversarial-robustness.md",
+    "chapters/04-model-behavior.md",
+    "chapters/05-content-safety-evaluations.md",
+    "chapters/06-references.md",
+    "chapters/07-appendices.md"
+  ]
+}
