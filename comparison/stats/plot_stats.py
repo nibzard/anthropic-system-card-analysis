@@ -8,7 +8,9 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
 from matplotlib.patches import Patch
+from adjustText import adjust_text
 
 ROOT = Path(__file__).resolve().parents[2]
 STATS = ROOT / "comparison" / "stats" / "cards-stats.csv"
@@ -79,13 +81,12 @@ def fig_length(rows):
             ax.scatter(r["_date"], int(r["words"]), s=90 if full else 70, color=color,
                        edgecolor="white" if full else color,
                        facecolor=color if full else "white", linewidth=1.4, zorder=3)
-    for r in rows:
-        w = int(r["words"])
-        if r["card_id"] in ("anthropic-fable-5-mythos-5_2026-06", "anthropic-opus-4-sonnet-4_2025-05",
-                            "google-gemini-3-1-pro_2026-02", "openai-gpt-5_2025-08"):
-            ax.annotate(f"{r['_short']}\n{w:,}w", (r["_date"], w), textcoords="offset points",
-                        xytext=(8, 6), fontsize=8, color="#333")
+    texts = [ax.text(mdates.date2num(r["_date"]), int(r["words"]), r["_short"],
+                     fontsize=7.5, color="#222") for r in rows]
     ax.set_yscale("log")
+    ax.set_ylim(850, 150000)
+    adjust_text(texts, ax=ax, only_move={"text": "xy", "static": "xy"},
+                arrowprops=dict(arrowstyle="-", color="#999", lw=0.5), expand=(1.25, 1.5))
     ax.set_ylabel("Word count (log scale)")
     ax.set_title("Frontier system cards are diverging in length, not converging\n"
                  "Anthropic scales the monolith (2.5× in 13 months); OpenAI & Google fragment into shorter docs")
@@ -170,12 +171,10 @@ def fig_framing(rows):
                    s=[max(30, int(r["words"]) / 120) for r in tr],
                    color=TYPE_COLOR[t], alpha=0.75, edgecolor="#333", linewidth=0.6,
                    label=TYPE_LABEL[t])
-    for r in rows:
-        if r["card_id"] in ("google-gemini-3-1-pro_2026-02", "openai-gpt-5-2-codex_2025-12",
-                            "anthropic-opus-4-5_2025-11", "anthropic-fable-5-mythos-5_2026-06",
-                            "google-gemini-3-pro_2025-11"):
-            ax.annotate(r["_short"], (float(r["hedging_per_1k"]), float(r["superlatives_per_1k"])),
-                        textcoords="offset points", xytext=(7, 4), fontsize=8, color="#333")
+    texts = [ax.text(float(r["hedging_per_1k"]), float(r["superlatives_per_1k"]), r["_short"],
+                     fontsize=7.5, color="#222") for r in rows]
+    adjust_text(texts, ax=ax, only_move={"text": "xy", "static": "xy"},
+                arrowprops=dict(arrowstyle="-", color="#999", lw=0.5), expand=(1.25, 1.5))
     ax.set_xlabel("Epistemic hedging per 1k words  (may / likely / approximately …)")
     ax.set_ylabel("Superlative / marketing language per 1k words")
     ax.set_title("Update-class documents assert where full cards qualify\n"
