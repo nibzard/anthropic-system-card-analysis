@@ -1,6 +1,6 @@
 # Statistical Analysis: 15 Frontier System Cards, May 2025 – June 2026
 
-Computed by `comparison/stats/compute_stats.py` (re-runnable; output in `comparison/stats/cards-stats.csv`) over the full extracted text of the subject card and all 14 corpus cards. Method notes and caveats at the end.
+Computed by `comparison/stats/compute_stats.py` (re-runnable; output in `comparison/stats/cards-stats.csv`) over the full extracted text of the subject card and all 14 corpus cards. Charts are rendered by `comparison/stats/plot_stats.py` into `comparison/stats/figures/` (length divergence, topic migration, rubric heatmap, framing scatter, evaluator counts). Method notes and caveats at the end.
 
 ## 1. The three production strategies, in numbers
 

@@ -1,0 +1,219 @@
+# ABOUTME: Renders comparison charts from cards-stats.csv and matrix.csv into
+# ABOUTME: comparison/stats/figures/. Run: uv run --with matplotlib python comparison/stats/plot_stats.py
+
+import csv
+from datetime import date
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+
+ROOT = Path(__file__).resolve().parents[2]
+STATS = ROOT / "comparison" / "stats" / "cards-stats.csv"
+MATRIX = ROOT / "comparison" / "matrix.csv"
+OUT = ROOT / "comparison" / "stats" / "figures"
+OUT.mkdir(exist_ok=True)
+
+VENDOR_COLOR = {"Anthropic": "#CC785C", "OpenAI": "#10A37F", "Google DeepMind": "#4285F4"}
+
+# Document type: F full, A addendum, V capability-variant, D thin delta
+DOC_TYPE = {
+    "anthropic-fable-5-mythos-5_2026-06": "F", "anthropic-opus-4-6_2026-02": "F",
+    "anthropic-opus-4-5_2025-11": "F", "anthropic-sonnet-4-5_2025-09": "F",
+    "anthropic-opus-4-sonnet-4_2025-05": "F", "anthropic-opus-4-1_2025-08": "A",
+    "openai-gpt-5-5_2026-04": "F", "openai-gpt-5-2_2025-12": "D",
+    "openai-gpt-5-2-codex_2025-12": "A", "openai-gpt-5_2025-08": "F",
+    "google-gemini-3-1-pro_2026-02": "D", "google-gemini-3-pro_2025-11": "F",
+    "google-gemini-2-5-deep-think_2025-08": "V", "google-gemini-2-5-computer-use_2025-10": "V",
+    "google-gemini-2-5-pro_2025-06": "F",
+}
+TYPE_COLOR = {"F": "#4C72B0", "A": "#DD8452", "V": "#55A868", "D": "#C44E52"}
+TYPE_LABEL = {"F": "Full card", "A": "Addendum", "V": "Variant card", "D": "Thin delta"}
+
+SHORT = {
+    "anthropic-fable-5-mythos-5_2026-06": "Fable/Mythos 5", "anthropic-opus-4-6_2026-02": "Opus 4.6",
+    "anthropic-opus-4-5_2025-11": "Opus 4.5", "anthropic-sonnet-4-5_2025-09": "Sonnet 4.5",
+    "anthropic-opus-4-sonnet-4_2025-05": "Opus 4 / Sonnet 4", "anthropic-opus-4-1_2025-08": "Opus 4.1",
+    "openai-gpt-5-5_2026-04": "GPT-5.5", "openai-gpt-5-2_2025-12": "GPT-5.2",
+    "openai-gpt-5-2-codex_2025-12": "GPT-5.2-Codex", "openai-gpt-5_2025-08": "GPT-5",
+    "google-gemini-3-1-pro_2026-02": "Gemini 3.1 Pro", "google-gemini-3-pro_2025-11": "Gemini 3 Pro",
+    "google-gemini-2-5-deep-think_2025-08": "Gemini 2.5 Deep Think",
+    "google-gemini-2-5-computer-use_2025-10": "Gemini 2.5 Computer Use",
+    "google-gemini-2-5-pro_2025-06": "Gemini 2.5 Pro",
+}
+
+
+def parse_date(s: str) -> date:
+    parts = s.split("-")
+    y = int(parts[0])
+    m = int(parts[1]) if len(parts) > 1 else 6
+    d = int(parts[2]) if len(parts) > 2 else 15
+    return date(y, m, d)
+
+
+def load_stats() -> list[dict]:
+    rows = list(csv.DictReader(STATS.open()))
+    for r in rows:
+        r["_date"] = parse_date(r["published"])
+        r["_short"] = SHORT.get(r["card_id"], r["card_id"])
+        r["_type"] = DOC_TYPE.get(r["card_id"], "F")
+    return rows
+
+
+plt.rcParams.update({"font.size": 10, "axes.titleweight": "bold", "figure.dpi": 150,
+                     "axes.spines.top": False, "axes.spines.right": False})
+
+
+def fig_length(rows):
+    fig, ax = plt.subplots(figsize=(10, 6))
+    for vendor, color in VENDOR_COLOR.items():
+        vr = sorted([r for r in rows if r["vendor"] == vendor], key=lambda r: r["_date"])
+        fulls = [r for r in vr if r["_type"] == "F"]
+        if len(fulls) > 1:
+            ax.plot([r["_date"] for r in fulls], [int(r["words"]) for r in fulls],
+                    "-", color=color, lw=2, alpha=0.85, zorder=2)
+        for r in vr:
+            full = r["_type"] == "F"
+            ax.scatter(r["_date"], int(r["words"]), s=90 if full else 70, color=color,
+                       edgecolor="white" if full else color,
+                       facecolor=color if full else "white", linewidth=1.4, zorder=3)
+    for r in rows:
+        w = int(r["words"])
+        if r["card_id"] in ("anthropic-fable-5-mythos-5_2026-06", "anthropic-opus-4-sonnet-4_2025-05",
+                            "google-gemini-3-1-pro_2026-02", "openai-gpt-5_2025-08"):
+            ax.annotate(f"{r['_short']}\n{w:,}w", (r["_date"], w), textcoords="offset points",
+                        xytext=(8, 6), fontsize=8, color="#333")
+    ax.set_yscale("log")
+    ax.set_ylabel("Word count (log scale)")
+    ax.set_title("Frontier system cards are diverging in length, not converging\n"
+                 "Anthropic scales the monolith (2.5× in 13 months); OpenAI & Google fragment into shorter docs")
+    handles = [Patch(color=c, label=v.replace(" DeepMind", "")) for v, c in VENDOR_COLOR.items()]
+    handles += [plt.Line2D([0], [0], marker="o", color="gray", markerfacecolor="gray", ls="",
+                           label="Full card (line)"),
+                plt.Line2D([0], [0], marker="o", color="gray", markerfacecolor="white", ls="",
+                           label="Addendum / variant / delta")]
+    ax.legend(handles=handles, fontsize=8, loc="lower left", framealpha=0.9)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_length_divergence.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_topic_migration(rows):
+    anth = sorted([r for r in rows if r["vendor"] == "Anthropic" and r["_type"] == "F"],
+                  key=lambda r: r["_date"])
+    topics = [("cbrn", "CBRN", "#C44E52"), ("cyber", "Cyber", "#DD8452"),
+              ("alignment", "Alignment/deception", "#8172B3"), ("agentic", "Agentic", "#4C72B0"),
+              ("welfare", "Welfare", "#55A868"), ("persuasion", "Persuasion", "#CCB974"),
+              ("redteam", "Red-team", "#937860"), ("jailbreak", "Jailbreak", "#999999")]
+    labels = [r["_short"] for r in anth]
+    bottoms = [0.0] * len(anth)
+    fig, ax = plt.subplots(figsize=(10, 6))
+    for key, lbl, color in topics:
+        vals = [float(r[f"topic_{key}_share"]) for r in anth]
+        ax.bar(labels, vals, bottom=bottoms, label=lbl, color=color, edgecolor="white", linewidth=0.6)
+        bottoms = [b + v for b, v in zip(bottoms, vals)]
+    ax.set_ylabel("Share of safety-topic mentions")
+    ax.set_title("Anthropic's safety attention migrated from CBRN to agentic\n"
+                 "Five full system cards, May 2025 to June 2026 (chronological)")
+    ax.legend(fontsize=8, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.08))
+    ax.set_ylim(0, 1)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_topic_migration.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_heatmap(rows_order):
+    mrows = list(csv.DictReader(MATRIX.open()))
+    header = list(mrows[0].keys())
+    dim_cols = [c for c in header if c[:2].rstrip("0123456789") and c[0] in "CMAT" and c[1].isdigit()]
+    dims = [c.split("_")[0] for c in dim_cols]
+    by_id = {r["card_id"]: r for r in mrows}
+    ordered = [r["card_id"] for r in rows_order if r["card_id"] in by_id]
+    grid, ylabels = [], []
+    for cid in ordered:
+        mr = by_id[cid]
+        row = []
+        for c in dim_cols:
+            v = mr[c].strip()
+            row.append(float(v) if v not in ("", "—") else float("nan"))
+        grid.append(row)
+        ylabels.append(SHORT.get(cid, cid))
+    fig, ax = plt.subplots(figsize=(9, 8))
+    cmap = plt.cm.YlGnBu
+    cmap.set_bad("#e8e8e8")
+    im = ax.imshow(grid, cmap=cmap, vmin=0, vmax=3, aspect="auto")
+    ax.set_xticks(range(len(dims)), dims, fontsize=9)
+    ax.set_yticks(range(len(ylabels)), ylabels, fontsize=9)
+    for i in range(len(ylabels)):
+        for j in range(len(dims)):
+            v = grid[i][j]
+            if v == v:  # not NaN
+                ax.text(j, i, int(v), ha="center", va="center", fontsize=8,
+                        color="white" if v >= 2 else "#333")
+    ax.set_title("Rubric scores across 15 frontier disclosure documents (0–3)\n"
+                 "Welfare (C3) is Anthropic-only; the subject card dips on navigability (A1)")
+    cbar = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
+    cbar.set_label("score", fontsize=8)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_rubric_heatmap.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_framing(rows):
+    fig, ax = plt.subplots(figsize=(10, 6))
+    for t in ("F", "A", "V", "D"):
+        tr = [r for r in rows if r["_type"] == t]
+        ax.scatter([float(r["hedging_per_1k"]) for r in tr],
+                   [float(r["superlatives_per_1k"]) for r in tr],
+                   s=[max(30, int(r["words"]) / 120) for r in tr],
+                   color=TYPE_COLOR[t], alpha=0.75, edgecolor="#333", linewidth=0.6,
+                   label=TYPE_LABEL[t])
+    for r in rows:
+        if r["card_id"] in ("google-gemini-3-1-pro_2026-02", "openai-gpt-5-2-codex_2025-12",
+                            "anthropic-opus-4-5_2025-11", "anthropic-fable-5-mythos-5_2026-06",
+                            "google-gemini-3-pro_2025-11"):
+            ax.annotate(r["_short"], (float(r["hedging_per_1k"]), float(r["superlatives_per_1k"])),
+                        textcoords="offset points", xytext=(7, 4), fontsize=8, color="#333")
+    ax.set_xlabel("Epistemic hedging per 1k words  (may / likely / approximately …)")
+    ax.set_ylabel("Superlative / marketing language per 1k words")
+    ax.set_title("Update-class documents assert where full cards qualify\n"
+                 "Marker size ∝ word count; thin deltas & addenda cluster low-hedge, high-superlative")
+    ax.legend(fontsize=8, title="Document type", title_fontsize=8)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_framing_scatter.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_evaluators(rows):
+    ordered = sorted(rows, key=lambda r: (list(VENDOR_COLOR).index(r["vendor"]), r["_date"]))
+    labels = [r["_short"] for r in ordered]
+    vals = [int(r["evaluators_named"]) for r in ordered]
+    colors = [VENDOR_COLOR[r["vendor"]] for r in ordered]
+    fig, ax = plt.subplots(figsize=(10, 6))
+    ax.bar(labels, vals, color=colors, edgecolor="white")
+    ax.set_ylabel("Distinct external evaluators named")
+    ax.set_title("Named external validation declines along every vendor's dependency chain\n"
+                 "GPT-5 (9) is the high-water mark; Gemini 3.1 Pro names zero")
+    ax.set_xticks(range(len(labels)), labels, rotation=45, ha="right", fontsize=8)
+    handles = [Patch(color=c, label=v.replace(" DeepMind", "")) for v, c in VENDOR_COLOR.items()]
+    ax.legend(handles=handles, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_evaluators.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def main():
+    rows = load_stats()
+    order = sorted(rows, key=lambda r: (list(VENDOR_COLOR).index(r["vendor"]), r["_date"]))
+    fig_length(rows)
+    fig_topic_migration(rows)
+    fig_heatmap(order)
+    fig_framing(rows)
+    fig_evaluators(rows)
+    print(f"Wrote 5 figures to {OUT}")
+
+
+if __name__ == "__main__":
+    main()

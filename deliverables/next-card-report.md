@@ -13,14 +13,14 @@ colorlinks: true
 linkcolor: NavyBlue
 urlcolor: NavyBlue
 abstract: |
-  Anthropic's Claude Fable 5 & Claude Mythos 5 system card (June 9, 2026; 319 pages, 152 figures) is the most comprehensive safety disclosure published by any AI lab. This report reviews the document as a communication and accountability artifact rather than as a body of science: its information architecture, the provenance clarity of its results, and the consistency of its claims across chapters. Its central diagnosis is that the card's defects form one recognizable family — locally coherent sections, globally inconsistent document — which is the signature of context-fragmented authoring, whether the fragments are many human contributors or many AI-assisted drafting sessions. The remedy proposed is the same for both: move document state out of prose and into structured, buildable artifacts. The report benchmarks the card against fourteen other frontier system cards, addenda, and variant cards on a 14-dimension rubric and a corpus-wide text-statistics pipeline, and closes with a concrete proposal — document structure, a single-source-of-truth production model, timeline, roles, and quality gates — for the next system card cycle. Prepared as an independent analysis for the the editorial role role.
+  Anthropic's Claude Fable 5 & Claude Mythos 5 system card (June 9, 2026; 319 pages, 152 figures) is the most comprehensive safety disclosure published by any AI lab. This report reviews the document as a communication and accountability artifact rather than as a body of science: its information architecture, the provenance clarity of its results, and the consistency of its claims across chapters. Its central diagnosis is that the card's defects form one recognizable family — locally coherent sections, globally inconsistent document — which is the signature of context-fragmented authoring, whether the fragments are many human contributors or many AI-assisted drafting sessions. The remedy proposed is the same for both: move document state out of prose and into structured, buildable artifacts. The report benchmarks the card against fourteen other frontier system cards, addenda, and variant cards on a 13-dimension rubric and a corpus-wide text-statistics pipeline, and closes with a concrete proposal — document structure, a single-source-of-truth production model, timeline, roles, and quality gates — for the next system card cycle. Prepared as an independent analysis for the the editorial role role.
 ---
 
 # Executive Summary
 
 This report applies the standard it proposes: the summary below contains the findings, the numbers, and the recommendations, in one page.
 
-**The subject.** The Fable 5 / Mythos 5 system card leads all fifteen frontier disclosure documents reviewed here on content: only Anthropic's cards carry a model welfare assessment, it has the deepest alignment assessment in the corpus, and it is among the few reporting raw benchmark scores at scale. On a 14-dimension rubric it scores highest on coverage breadth, capabilities reporting, welfare, and elicitation/safeguards documentation.
+**The subject.** The Fable 5 / Mythos 5 system card leads all fifteen frontier disclosure documents reviewed here on content: only Anthropic's cards carry a model welfare assessment, it has the deepest alignment assessment in the corpus, and it is among the few reporting raw benchmark scores at scale. On a 13-dimension rubric it scores highest on coverage breadth, capabilities reporting, welfare, and elicitation/safeguards documentation.
 
 **The findings.** The document's weaknesses are concentrated in architecture, provenance, and cross-chapter consistency — not in the science:
 
@@ -140,7 +140,7 @@ The remedy is also the same for both, and it is well understood in software engi
 
 # Comparative Benchmark: Fifteen Frontier Disclosure Documents
 
-Fourteen reference documents — full system cards, addenda, and capability-variant cards from all three frontier labs — were fetched from primary sources (vendor PDFs, text-extracted locally) and scored with the subject on a 14-dimension, 0–3 rubric spanning content (C1–C3), methodology (M1–M4), information architecture (A1–A3), and temporal integrity (T1–T3). The full matrix is Appendix B; the rubric is Appendix A; the text-statistics layer behind §6.3 is Appendix C.
+Fourteen reference documents — full system cards, addenda, and capability-variant cards from all three frontier labs — were fetched from primary sources (vendor PDFs, text-extracted locally) and scored with the subject on a 13-dimension, 0–3 rubric spanning content (C1–C3), methodology (M1–M4), information architecture (A1–A3), and temporal integrity (T1–T3). The full matrix is Appendix B; the rubric is Appendix A; the text-statistics layer behind §6.3 is Appendix C.
 
 ## Headline scores
 
@@ -161,6 +161,8 @@ Fourteen reference documents — full system cards, addenda, and capability-vari
 | Gemini 2.5 Deep Think         | 2 | 2 | 0 | 3 | 1 | 2 | 3 | 1 | 2 | 2 | 2 | 3 | 3 |
 | Gemini 2.5 Computer Use       | 1 | 2 | 0 | 1 | 1 | 1 | 2 | 1 | 1 | 2 | 1 | 3 | 3 |
 | Gemini 2.5 Pro                | 2 | 3 | 0 | 3 | 1 | 2 | 2 | 1 | 2 | 2 | 3 | 3 | 3 |
+
+![Rubric scores across all fifteen documents. The pale vertical band at C3 (welfare) is the Anthropic-only signature; the subject card's A1 (navigability) dip and the thin Gemini/GPT delta cards' low rows are visible at a glance.](../comparison/stats/figures/fig_rubric_heatmap.png){width=92%}
 
 ## What the matrix shows
 
@@ -184,9 +186,13 @@ A re-runnable text-statistics pipeline (Appendix C) over all fifteen documents c
 
 **The industry is diverging, not converging.** Anthropic's full cards grew 2.5× in thirteen months (34.0K words, Opus 4 to 85.0K words, Fable/Mythos), reaching ~113K estimated tokens — past a 100K-token context window. Over the same period OpenAI and Google moved the opposite way: GPT-5.2 is one-third the length of GPT-5, and Gemini 3.1 Pro (1,749 words) is 2% the length of the subject card. One lab is scaling a monolith toward the limit of what a reader absorbs; two are fragmenting into chains whose full safety story takes three to six documents to reconstruct.
 
+![System-card length over time (log scale). Filled markers joined by lines are full cards; hollow markers are addenda, variant, and delta cards.](../comparison/stats/figures/fig_length_divergence.png){width=95%}
+
 **Risk attention is migrating from CBRN to agentic.** Across Anthropic's five full cards, agentic safety's share of safety-topic mentions doubled (.14 to .29) while CBRN's share nearly halved (.30 to .17) — the page budget tracking the shift from "what the model knows" to "what the model does."
 
 **The update class asserts where full cards qualify.** Delta/variant/addendum documents show the lowest epistemic-hedging density in the corpus (Gemini 3.1 Pro: 0.6 per 1k words vs. Anthropic full cards' 4.3–6.4) and the highest superlative density (the Codex addendum and Gemini 3.1 Pro run 5–10× the flagship rate). A reader of only the updates receives a more confident-sounding safety story than a reader of the full cards. One healthy invariant holds across all fifteen, however: every document is risk-dominant in framing language — none reads as marketing at the lexical level.
+
+![Framing by document type: epistemic hedging vs. superlative/marketing language (marker size proportional to word count). Thin deltas and addenda cluster in the low-hedge, high-superlative corner.](../comparison/stats/figures/fig_framing_scatter.png){width=95%}
 
 \newpage
 
