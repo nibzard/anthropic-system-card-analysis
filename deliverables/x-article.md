@@ -1,8 +1,8 @@
-# I read all 319 pages of Anthropic's new system card — plus the nine other frontier system cards published since 2025. The best safety disclosure ever shipped has a document problem, and it's one every team is about to have.
+# I read all 319 pages of Anthropic's new system card — plus the fourteen other frontier system cards published since 2025. The best safety disclosure ever shipped has a document problem, and it's one every team is about to have.
 
 Anthropic published the Claude Fable 5 & Claude Mythos 5 system card on June 9. It is 319 pages long, contains 152 figures, and covers everything from CBRN uplift thresholds to a full chapter on whether the model itself might have welfare-relevant experiences.
 
-I read the whole thing. Then I read the system cards for Claude Opus 4.6, Opus 4.5, Sonnet 4.5, and Opus 4, GPT-5.5, GPT-5, and GPT-5.2-Codex, and Gemini 3 Pro and Gemini 2.5 Pro, and scored all ten on a 14-dimension rubric covering coverage, methodology, information architecture, and temporal integrity.
+I read the whole thing. Then I read every system card, addendum, and variant card the three frontier labs have published since May 2025 — Anthropic's Opus 4.6, Opus 4.5, Sonnet 4.5, Opus 4/Sonnet 4, and the Opus 4.1 addendum; OpenAI's GPT-5.5, GPT-5.2, GPT-5.2-Codex, and GPT-5; Google's Gemini 3.1 Pro, Gemini 3 Pro, and the Gemini 2.5 Pro, Deep Think, and Computer Use cards — fifteen documents, scored on a 14-dimension rubric and run through a text-statistics pipeline.
 
 Two conclusions. First: this is the most comprehensive safety disclosure any AI lab has ever published, and it leads the genre on content by a wide margin. Second: the document wrapped around that content has a specific, recognizable class of defects — and it's not a science problem or a candor problem. It's a *state management* problem. Every section is locally fine; the document is globally inconsistent. And that defect signature is about to show up in every organization that produces long technical documents, because it's exactly what you get from context-fragmented authoring — whether the fragments are forty humans on different teams or forty working sessions with an AI assistant.
 
@@ -64,9 +64,17 @@ Concretely, for the next card — none of this requires new science:
 
 The deeper shift: treat the system card as a **reproducible build from a single source of truth**, with prose as the human layer on top — rather than a manuscript that forty contexts append to and no single context can verify. Documents that hold labs publicly accountable should be built at least as carefully as the software they describe.
 
-## What the ten-card comparison adds
+## What fifteen cards and a stats pipeline add
 
-Scoring all ten cards, a few things stand out. Anthropic owns the content dimensions — welfare and alignment-assessment depth aren't matched by anyone. OpenAI owns external validation — GPT-5 names nine external evaluators; Gemini 3 Pro names one. Persuasion is a near-universal blind spot: one card in ten tests it as a capability. And the production-discipline trend line inside Anthropic's own lineage is worth watching: the Opus 4.5 card shipped with a dated changelog; Opus 4.6 dropped it; Fable/Mythos doesn't have one either. Versioning discipline is precisely the kind of thing that erodes when document state lives in prose and every cycle rebuilds from scratch.
+Scoring all fifteen documents and running text statistics over them sharpened the picture considerably.
+
+**The industry is diverging, not converging.** Anthropic's full cards grew 2.5× in thirteen months — 34K words (Opus 4, May 2025) to 85K words (Fable/Mythos, June 2026). At ~113K estimated tokens, the disclosure document now exceeds a 100K-token context window: it has outgrown the working memory of some of the systems it describes. The other two labs went the opposite way: OpenAI's GPT-5.2 card is a third the length of GPT-5's and openly titled an *update*; Google's newest card, Gemini 3.1 Pro, is nine pages — 2% the length of Fable/Mythos — and mostly says "see the Gemini 3 Pro card." One vendor is scaling the monolith; two are fragmenting into dependency chains (GPT-5 ← 5.1 ← 5.2 ← 5.2-Codex) whose full safety story takes three to six documents to reconstruct.
+
+**The update class is the genre's weak point, at every vendor.** Across the corpus, delta/variant/addendum cards systematically show the lowest hedging density (assertive where full cards qualify), the highest superlative density (5–10× the flagship rate), the fewest named external evaluators (Gemini 3.1 Pro: zero), and the sloppiest production hygiene — two different Gemini cards carry a copy-pasted footnote referencing "the 2.5 Flash-Lite model card." A reader of only the updates gets a more confident-sounding safety story than a reader of the full cards. And the rigor spread is enormous: Gemini 2.5 Deep Think re-evaluated *every* frontier-safety domain (and found a CBRN alert threshold); Gemini 2.5 Computer Use declared itself out of frontier-safety scope in one sentence.
+
+**Risk attention is migrating to agentic.** In Anthropic's own lineage, agentic safety's share of topic attention doubled across five cards while CBRN's share nearly halved. Persuasion stays structurally under-covered industry-wide: one card in fifteen runs a human persuasion study.
+
+**Two healthy invariants worth protecting.** Every one of the fifteen documents is risk-dominant in its framing language — no card reads as marketing at the lexical level. And the corpus contains exactly one example of a vendor correcting a prior card's numbers: Anthropic's Opus 4.1 addendum, which footnotes two errors in the Claude 4 card (an anti-hack rate revised from 5% to 19%). That's the changelog discipline the genre needs — it appeared once, at Anthropic, and then disappeared: Opus 4.5 shipped a dated changelog; Opus 4.6 dropped it; Fable/Mythos doesn't have one either. Versioning is precisely the kind of thing that erodes when document state lives in prose and every cycle rebuilds from scratch.
 
 ## Why I'm being this picky
 
@@ -76,4 +84,4 @@ Because the picky version is the compliment. Anthropic has spent five model gene
 
 ---
 
-*All numbers cited are from the Claude Fable 5 & Claude Mythos 5 system card (Anthropic, June 9, 2026) and the published system cards of Claude Opus 4.6, Opus 4.5, Sonnet 4.5, Opus 4/Sonnet 4, GPT-5.5, GPT-5, GPT-5.2-Codex, Gemini 3 Pro, and Gemini 2.5 Pro.*
+*All numbers cited are from the Claude Fable 5 & Claude Mythos 5 system card (Anthropic, June 9, 2026) and the published system cards and addenda of Claude Opus 4.6, Opus 4.5, Sonnet 4.5, Opus 4/Sonnet 4, and Opus 4.1; GPT-5.5, GPT-5.2, GPT-5.2-Codex, and GPT-5; and Gemini 3.1 Pro, Gemini 3 Pro, Gemini 2.5 Pro, Gemini 2.5 Deep Think, and Gemini 2.5 Computer Use. Text statistics computed over the full extracted text of all fifteen documents.*

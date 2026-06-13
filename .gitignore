@@ -19,3 +19,7 @@ corpus/**/*.txt
 
 # Large intermediate files
 *.tmp
+
+# Python
+__pycache__/
+*.pyc

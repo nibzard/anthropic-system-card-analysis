@@ -1,6 +1,6 @@
 ---
 title: "System Cards as Accountability Instruments"
-subtitle: "A Review of the Claude Fable 5 & Claude Mythos 5 System Card, a Ten-Card Comparative Benchmark, and a Proposal for Producing the Next One"
+subtitle: "A Review of the Claude Fable 5 & Claude Mythos 5 System Card, a Fifteen-Document Comparative Benchmark, and a Proposal for Producing the Next One"
 author: "Nikola Balic"
 date: "June 12, 2026"
 documentclass: article
@@ -13,14 +13,14 @@ colorlinks: true
 linkcolor: NavyBlue
 urlcolor: NavyBlue
 abstract: |
-  Anthropic's Claude Fable 5 & Claude Mythos 5 system card (June 9, 2026; 319 pages, 152 figures) is the most comprehensive safety disclosure published by any AI lab. This report reviews the document as a communication and accountability artifact rather than as a body of science: its information architecture, the provenance clarity of its results, and the consistency of its claims across chapters. Its central diagnosis is that the card's defects form one recognizable family — locally coherent sections, globally inconsistent document — which is the signature of context-fragmented authoring, whether the fragments are many human contributors or many AI-assisted drafting sessions. The remedy proposed is the same for both: move document state out of prose and into structured, buildable artifacts. The report benchmarks the card against nine other frontier system cards on a 14-dimension rubric, and closes with a concrete proposal — document structure, a single-source-of-truth production model, timeline, roles, and quality gates — for the next system card cycle. Prepared as an independent analysis for the the editorial role role.
+  Anthropic's Claude Fable 5 & Claude Mythos 5 system card (June 9, 2026; 319 pages, 152 figures) is the most comprehensive safety disclosure published by any AI lab. This report reviews the document as a communication and accountability artifact rather than as a body of science: its information architecture, the provenance clarity of its results, and the consistency of its claims across chapters. Its central diagnosis is that the card's defects form one recognizable family — locally coherent sections, globally inconsistent document — which is the signature of context-fragmented authoring, whether the fragments are many human contributors or many AI-assisted drafting sessions. The remedy proposed is the same for both: move document state out of prose and into structured, buildable artifacts. The report benchmarks the card against fourteen other frontier system cards, addenda, and variant cards on a 14-dimension rubric and a corpus-wide text-statistics pipeline, and closes with a concrete proposal — document structure, a single-source-of-truth production model, timeline, roles, and quality gates — for the next system card cycle. Prepared as an independent analysis for the the editorial role role.
 ---
 
 # Executive Summary
 
 This report applies the standard it proposes: the summary below contains the findings, the numbers, and the recommendations, in one page.
 
-**The subject.** The Fable 5 / Mythos 5 system card leads all ten frontier system cards reviewed here on content: it is the only card from any vendor with a model welfare assessment, the deepest alignment assessment in the corpus, and one of the few reporting raw benchmark scores at scale. On a 14-dimension rubric it scores highest on coverage breadth, capabilities reporting, welfare, and elicitation/safeguards documentation.
+**The subject.** The Fable 5 / Mythos 5 system card leads all fifteen frontier disclosure documents reviewed here on content: only Anthropic's cards carry a model welfare assessment, it has the deepest alignment assessment in the corpus, and it is among the few reporting raw benchmark scores at scale. On a 14-dimension rubric it scores highest on coverage breadth, capabilities reporting, welfare, and elicitation/safeguards documentation.
 
 **The findings.** The document's weaknesses are concentrated in architecture, provenance, and cross-chapter consistency — not in the science:
 
@@ -47,7 +47,7 @@ This report applies the standard it proposes: the summary below contains the fin
 
 Credit precedes critique, because the critique only matters if the document is worth improving — and this one is.
 
-**Model welfare is an Anthropic-only disclosure category.** The card devotes a full chapter to the model's potential welfare: emotion-correlated activation probes, a 3,600-task preference tournament, valence analysis of training transcripts, and a structured consultation with a predecessor model about the deployment. Across the nine comparison cards, OpenAI's three cards and Google's two contain zero welfare content. Anthropic invented this category in the Opus 4 card (May 2025, with the external Eleos AI evaluation) and has expanded it every cycle since.
+**Model welfare is an Anthropic-only disclosure category.** The card devotes a full chapter to the model's potential welfare: emotion-correlated activation probes, a 3,600-task preference tournament, valence analysis of training transcripts, and a structured consultation with a predecessor model about the deployment. Across the fourteen comparison documents, OpenAI's four cards and Google's five contain zero welfare content. Anthropic invented this category in the Opus 4 card (May 2025, with the external Eleos AI evaluation) and has expanded it every cycle since.
 
 **Coverage breadth is the corpus maximum.** All six recurring risk domains — CBRN, cyber, autonomy/AI-R&D, deception and scheming, persuasion/influence, and welfare — receive dedicated treatment. Only one other card in the corpus (Gemini 3 Pro) runs a real human persuasion study; the Fable/Mythos card covers influence operations within its safeguards chapter.
 
@@ -132,13 +132,15 @@ Sections 3–5 describe what look like separate defects. They are one defect obs
 
 In every case: **the section is coherent; the document is not.** Nothing is wrong inside any single author's context. The defects live between contexts — in the synthesis, reconciliation, and bookkeeping work that no individual contributor owns.
 
+Nor is the pattern Anthropic-specific. Two different Gemini cards carry a copy-pasted footnote referencing "the 2.5 Flash-Lite model card"; Gemini 3.1 Pro's prose says "compared to Gemini 2.5 Pro" beneath a table labeled "vs. Gemini 3.0 Pro"; GPT-5.5's PDF metadata dates the file four months before its stated publication. Different vendors, same defect class.
+
 This is the characteristic failure signature of context-fragmented document production, and it is worth naming precisely because it is about to become ubiquitous. A document assembled by dozens of human contributors on different teams exhibits it. A document assembled across dozens of AI-assisted drafting sessions — each starting from a fresh context window, with no memory of what previous sessions wrote, framed, or promised — exhibits *exactly the same modes*: context breaking between sessions, consistency loss across runs, boilerplate where specifics should be, non-repeatable assembly from cycle to cycle. (No claim is made here about how this card was produced; the diagnosis holds for either authorship mix, which is precisely the point.) As labs and every other institution shift toward hybrid human–AI document pipelines, the number of contexts per document goes up, not down — and with it, this defect class.
 
 The remedy is also the same for both, and it is well understood in software engineering if not yet in document production: stop keeping state in prose. Part II builds the proposal around this principle.
 
-# Comparative Benchmark: Ten Frontier System Cards
+# Comparative Benchmark: Fifteen Frontier Disclosure Documents
 
-Nine reference cards were fetched from primary sources (vendor PDFs, text-extracted locally) and scored with the subject on a 14-dimension, 0–3 rubric spanning content (C1–C3), methodology (M1–M4), information architecture (A1–A3), and temporal integrity (T1–T3). The full matrix is Appendix B; the rubric is Appendix A.
+Fourteen reference documents — full system cards, addenda, and capability-variant cards from all three frontier labs — were fetched from primary sources (vendor PDFs, text-extracted locally) and scored with the subject on a 14-dimension, 0–3 rubric spanning content (C1–C3), methodology (M1–M4), information architecture (A1–A3), and temporal integrity (T1–T3). The full matrix is Appendix B; the rubric is Appendix A; the text-statistics layer behind §6.3 is Appendix C.
 
 ## Headline scores
 
@@ -149,25 +151,42 @@ Nine reference cards were fetched from primary sources (vendor PDFs, text-extrac
 | Opus 4.5                      | 3 | 3 | 2 | 3 | 3 | 2 | 3 | 3 | 2 | 2 | 3 | 3 | 3 |
 | Sonnet 4.5                    | 3 | 2 | 2 | 3 | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 3 |
 | Opus 4 / Sonnet 4             | 3 | 2 | 3 | 3 | 3 | 1 | 3 | 3 | 2 | 2 | 3 | 2 | 3 |
+| Opus 4.1 (addendum)           | 2 | 1 | 2 | 2 | 1 | 1 | 2 | 2 | 2 | 1 | 3 | 3 | 2 |
 | GPT-5.5                       | 2 | 2 | 0 | 3 | 3 | 2 | 3 | 3 | 2 | 2 | 2 | 3 | 2 |
+| GPT-5.2                       | 2 | 2 | 0 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 3 | 3 |
 | GPT-5                         | 2 | 3 | 0 | 3 | 3 | 2 | 3 | 2 | 2 | 2 | 1 | 3 | 2 |
 | GPT-5.2-Codex                 | 1 | 2 | 0 | 2 | 1 | 2 | 2 | 2 | 1 | 1 | 1 | — | 3 |
+| Gemini 3.1 Pro                | 2 | 1 | 0 | 2 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 1 |
 | Gemini 3 Pro                  | 2 | 2 | 0 | 3 | 1 | 2 | 2 | 1 | 1 | 2 | 2 | 3 | 2 |
+| Gemini 2.5 Deep Think         | 2 | 2 | 0 | 3 | 1 | 2 | 3 | 1 | 2 | 2 | 2 | 3 | 3 |
+| Gemini 2.5 Computer Use       | 1 | 2 | 0 | 1 | 1 | 1 | 2 | 1 | 1 | 2 | 1 | 3 | 3 |
 | Gemini 2.5 Pro                | 2 | 3 | 0 | 3 | 1 | 2 | 2 | 1 | 2 | 2 | 3 | 3 | 3 |
 
 ## What the matrix shows
 
-**Anthropic owns the content dimensions.** Welfare (C3) cleanly separates Anthropic (2–3 on all five cards) from every other vendor (0 on all five). Coverage breadth (C1) shows the same shape. These are vendor signatures, not industry norms — and they are Anthropic's to extend or lose.
+**Anthropic owns the content dimensions.** Welfare (C3) cleanly separates Anthropic (2–3 on all six documents) from every other vendor (0 on all nine). Coverage breadth (C1) shows the same shape. These are vendor signatures, not industry norms — and they are Anthropic's to extend or lose.
 
 **The subject card scores below its own lineage on architecture and rigor dimensions.** Its A1 (navigability) of 1 is the lowest of any Anthropic card — Opus 4.5 and 4.6 scored 3 — driven by the absence of an index, a consolidated regression view, and a configuration table at far greater length than any predecessor. Its M1/M2/T2/T3 scores of 2 reflect the self-adjudicated threshold revisions and checkpoint-currency issues of Sections 3–4.
 
 **Versioning discipline regressed within Anthropic's lineage.** Opus 4.5 shipped a dated changelog (T1=3); Opus 4.6 dropped it (T1=1); the subject card lacks one as well (T1=2 only because publication dating and cross-references remain strong).
 
-**External validation is OpenAI's dimension.** GPT-5 names nine external evaluators — METR, Apollo, SecureBio, Pattern Labs, FAR.AI, Gray Swan, Microsoft AI Red Team, UK AISI, US CAISI — the corpus maximum. Google anonymizes: Gemini 3 Pro names one evaluator. Anthropic sits between, with the caveat that three of seven external evaluations for the subject card used pre-release checkpoints.
+**External validation is OpenAI's dimension — but declining everywhere.** GPT-5 names nine external evaluators — METR, Apollo, SecureBio, Pattern Labs, FAR.AI, Gray Swan, Microsoft AI Red Team, UK AISI, US CAISI — the corpus maximum. But the count falls along every vendor's dependency chain: OpenAI 9 to 3 to 2 (GPT-5 to 5.2 to Codex); Google 2 to 2 to 0 (2.5 Pro to 3 Pro to 3.1 Pro); Anthropic stable at 5–6 on full cards but 1 on the Opus 4.1 addendum. Named external validation and the shorter dependent-document format decline together.
 
-**Three frameworks, one normalization gap.** ASL levels (Anthropic), Preparedness capability tiers (OpenAI), and Frontier Safety Framework CCLs (Google) all score well on internal rigor (M1) but are mutually untranslatable. Both Google cards report cyber *alert thresholds reached*; OpenAI declares High bio/chem capability as precaution; Anthropic reports an ASL-4 bio "early warning sign" (Opus 4.5) and a "roughly reached" autonomy rule-out (Opus 4.5, 4.6). Whether these describe similar or different risk levels is currently unanswerable from the documents alone — an industry-level gap the next card could lead on by publishing a cross-framework mapping note.
+**Three frameworks, one normalization gap.** ASL levels (Anthropic), Preparedness capability tiers (OpenAI), and Frontier Safety Framework CCLs (Google) all score well on internal rigor (M1) but are mutually untranslatable. Google's cards report cyber *alert thresholds reached* (and a CBRN alert threshold in Gemini 2.5 Deep Think); OpenAI declares High bio/chem capability as precaution; Anthropic reports an ASL-4 bio "early warning sign" (Opus 4.5) and a "roughly reached" autonomy rule-out (Opus 4.5, 4.6). Whether these describe similar or different risk levels is currently unanswerable from the documents alone — an industry-level gap the next card could lead on by publishing a cross-framework mapping note.
 
-**Persuasion is a near-universal blind spot.** One card in ten (Gemini 3 Pro, 610-participant study) tests persuasion as a capability rather than a content policy.
+**Persuasion is a near-universal blind spot.** Two cards in fifteen (Gemini 3 Pro and 3.1 Pro) treat persuasion as a capability rather than a content policy; Gemini 3 Pro's 610-participant study is the only human-efficacy persuasion evaluation in the corpus.
+
+**A fourth packaging genre — the delta/variant card — is the genre's weak point.** Beyond the full card (Anthropic), the dependency-chain update (OpenAI), and the split card-plus-report (Google), the corpus surfaces a fourth form: the capability-variant card (Gemini 2.5 Deep Think, Computer Use) and the thin delta card (Gemini 3.1 Pro, GPT-5.2, the Opus 4.1 addendum). Its quality is bimodal and mostly low. Deep Think re-evaluated *every* frontier-safety domain and surfaced a CBRN alert threshold (M4=3); Computer Use declared itself out of frontier-safety scope in a single sentence (M1=1), routing agentic risk into the product-safety register entirely. As §6.3 shows quantitatively, this document class systematically under-performs full cards on exactly the dimensions that matter for accountability — and it is becoming the majority of releases.
+
+## What the statistics show
+
+A re-runnable text-statistics pipeline (Appendix C) over all fifteen documents corroborates the rubric and adds three findings the scores alone do not capture:
+
+**The industry is diverging, not converging.** Anthropic's full cards grew 2.5× in thirteen months (34.0K words, Opus 4 to 85.0K words, Fable/Mythos), reaching ~113K estimated tokens — past a 100K-token context window. Over the same period OpenAI and Google moved the opposite way: GPT-5.2 is one-third the length of GPT-5, and Gemini 3.1 Pro (1,749 words) is 2% the length of the subject card. One lab is scaling a monolith toward the limit of what a reader absorbs; two are fragmenting into chains whose full safety story takes three to six documents to reconstruct.
+
+**Risk attention is migrating from CBRN to agentic.** Across Anthropic's five full cards, agentic safety's share of safety-topic mentions doubled (.14 to .29) while CBRN's share nearly halved (.30 to .17) — the page budget tracking the shift from "what the model knows" to "what the model does."
+
+**The update class asserts where full cards qualify.** Delta/variant/addendum documents show the lowest epistemic-hedging density in the corpus (Gemini 3.1 Pro: 0.6 per 1k words vs. Anthropic full cards' 4.3–6.4) and the highest superlative density (the Codex addendum and Gemini 3.1 Pro run 5–10× the flagship rate). A reader of only the updates receives a more confident-sounding safety story than a reader of the full cards. One healthy invariant holds across all fifteen, however: every document is risk-dominant in framing language — none reads as marketing at the lexical level.
 
 \newpage
 
@@ -297,23 +316,50 @@ Each card scored 0–3 per dimension (0 absent, 1 partial, 2 substantial, 3 thor
 
 # Appendix B — Corpus and Provenance {.unnumbered}
 
-All nine reference cards were retrieved from primary sources (vendor-hosted PDFs) and text-extracted locally; no scored fact relies on secondary reporting.
+All fourteen reference documents were retrieved from primary sources (vendor-hosted PDFs) and text-extracted locally; no scored fact relies on secondary reporting. Type column: F = full card, A = addendum, V = capability-variant card, D = thin delta card.
 
-| Card | Vendor | Published | Length | Framework |
-|---|---|---|---|---|
-| Claude Fable 5 / Mythos 5 (subject) | Anthropic | 2026-06-09 | 319 pp. | RSP / ASL |
-| Claude Opus 4.6 | Anthropic | 2026-02 | 212 pp. | RSP / ASL |
-| Claude Opus 4.5 | Anthropic | 2025-11 | 153 pp. | RSP / ASL |
-| Claude Sonnet 4.5 | Anthropic | 2025-09 | 149 pp. | RSP / ASL |
-| Claude Opus 4 / Sonnet 4 | Anthropic | 2025-05 | 124 pp. | RSP / ASL-3 & ASL-2 |
-| GPT-5.5 | OpenAI | 2026-04-24 | 45 pp. | Preparedness Framework |
-| GPT-5.2-Codex (addendum) | OpenAI | 2025-12-18 | 22 pp. | Preparedness Framework |
-| GPT-5 | OpenAI | 2025-08-13 | 60 pp. | Preparedness Framework |
-| Gemini 3 Pro | Google DeepMind | 2025-11 | 10 + 26 pp. (split) | Frontier Safety Framework |
-| Gemini 2.5 Pro | Google DeepMind | 2025-06-27 | 21 pp. | Frontier Safety Framework |
+| Document | Vendor | Published | Length | Type | Framework |
+|---|---|---|---|---|---|
+| Claude Fable 5 / Mythos 5 (subject) | Anthropic | 2026-06-09 | 319 pp. | F | RSP / ASL |
+| Claude Opus 4.6 | Anthropic | 2026-02 | 212 pp. | F | RSP / ASL |
+| Claude Opus 4.5 | Anthropic | 2025-11 | 153 pp. | F | RSP / ASL |
+| Claude Sonnet 4.5 | Anthropic | 2025-09 | 149 pp. | F | RSP / ASL |
+| Claude Opus 4 / Sonnet 4 | Anthropic | 2025-05 | 124 pp. | F | RSP / ASL-3 & ASL-2 |
+| Claude Opus 4.1 | Anthropic | 2025-08 | 23 pp. | A | RSP / ASL |
+| GPT-5.5 | OpenAI | 2026-04-24 | 45 pp. | F | Preparedness Framework |
+| GPT-5.2 | OpenAI | 2025-12-11 | 27 pp. | D | Preparedness Framework |
+| GPT-5.2-Codex | OpenAI | 2025-12-18 | 22 pp. | A | Preparedness Framework |
+| GPT-5 | OpenAI | 2025-08-13 | 60 pp. | F | Preparedness Framework |
+| Gemini 3.1 Pro | Google DeepMind | 2026-02-19 | 9 pp. | D | Frontier Safety Framework |
+| Gemini 3 Pro | Google DeepMind | 2025-11 | 10 + 26 pp. (split) | F | Frontier Safety Framework |
+| Gemini 2.5 Deep Think | Google DeepMind | 2025-08-01 | 20 pp. | V | Frontier Safety Framework |
+| Gemini 2.5 Computer Use | Google DeepMind | 2025-10-07 | 5 pp. | V | Frontier Safety Framework |
+| Gemini 2.5 Pro | Google DeepMind | 2025-06-27 | 21 pp. | F | Frontier Safety Framework |
 
-Known limitations of the comparative pass: benchmark values locked in raster figures (GPT-5.5, GPT-5.2-Codex, both Gemini cards) were not OCR-extracted; release-to-publication gaps could not be established for Opus 4.6 or the Codex addendum; the Gemini 2.5 Pro companion technical report (a later revision) was deliberately excluded from scoring.
+Known limitations of the comparative pass: benchmark values locked in raster figures (recent OpenAI and Google cards) were not OCR-extracted, which depresses their measured numeric density (§6.3, Appendix C) — reported as a finding rather than corrected, since text-auditability is itself under study; release-to-publication gaps could not be established for several dependent documents; the Gemini 2.5 Pro companion technical report (a later revision) was deliberately excluded from scoring. The subject card's chapters derive from a markdown pipeline, the corpus from `pdftotext`; fine-grained cross-card text metrics carry that caveat.
+
+# Appendix C — Text Statistics {.unnumbered}
+
+Computed by a re-runnable Python script over the full extracted text of all fifteen documents (added extraction headers stripped). Token counts estimated at words × 4/3. Framing metrics are lexicon-based counts (framing indicators, not semantic sentiment); topic shares are shares of safety-term mentions (attention, not depth). Full output and source are in the project repository (`comparison/stats/`).
+
+| Document | Words | ~Tokens | Numeric /1k | Hedging /1k | Superlative /1k | Evaluators named |
+|---|---|---|---|---|---|---|
+| Fable 5 / Mythos 5 | 85,034 | 113K | 60 | 4.3 | 0.18 | 5 |
+| Opus 4.6 | 53,594 | 71K | 60 | 4.4 | 0.30 | 6 |
+| Opus 4.5 | 38,357 | 51K | 61 | 6.4 | 0.26 | 5 |
+| Sonnet 4.5 | 37,501 | 50K | 51 | 5.2 | 0.08 | 5 |
+| Opus 4 / Sonnet 4 | 34,029 | 45K | 60 | 5.1 | 0.06 | 5 |
+| Opus 4.1 (addendum) | 5,337 | 7K | 93 | 4.1 | 0.00 | 1 |
+| GPT-5.5 | 13,495 | 18K | 73 | 3.8 | 0.07 | 5 |
+| GPT-5.2 | 6,471 | 9K | 80 | 2.5 | 0.15 | 3 |
+| GPT-5.2-Codex | 5,598 | 7K | 65 | 1.3 | 0.71 | 2 |
+| GPT-5 | 19,296 | 26K | 76 | 4.3 | 0.05 | 9 |
+| Gemini 3.1 Pro | 1,749 | 2K | 57 | 0.6 | 0.57 | 0 |
+| Gemini 3 Pro | 11,695 | 16K | 40 | 6.0 | 0.17 | 2 |
+| Gemini 2.5 Deep Think | 6,318 | 8K | 44 | 3.3 | 0.16 | 2 |
+| Gemini 2.5 Computer Use | 1,258 | 2K | 41 | 4.0 | 0.00 | 1 |
+| Gemini 2.5 Pro | 7,089 | 9K | 81 | 4.8 | 0.14 | 2 |
 
 ---
 
-*Prepared as an independent analysis for the the editorial role role at Anthropic. Sources: the published system cards listed in Appendix B; full per-chapter analyses, the scored comparison matrix, and per-card extraction notes are maintained in the supporting project repository.*
+*Prepared as an independent analysis for the the editorial role role at Anthropic. Sources: the published documents listed in Appendix B; full per-chapter analyses, the scored comparison matrix, the statistics pipeline, and per-card extraction notes are maintained in the supporting project repository.*
