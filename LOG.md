@@ -245,3 +245,9 @@ New cross-corpus patterns for the analysis: (1) a fourth packaging genre — the
 
 - **5 charts** (`comparison/stats/plot_stats.py` → `comparison/stats/figures/`, matplotlib via uv): length divergence over time (the 2.5×-vs-fragmentation story), Anthropic topic migration (CBRN→agentic stacked bars), 15×13 rubric heatmap (welfare-column signature visible), framing scatter (update-class clusters low-hedge/high-superlative), named-evaluator counts. Three embedded into the report PDF (heatmap, length, framing).
 - **Self-caught bug:** the rubric is **13 dimensions** (C1–C3, M1–M4, A1–A3, T1–T3), not 14. The deliverables + LOG had called it a "14-dimension rubric" in 5 places — exactly the terminology-drift defect the report diagnoses, found in our own report. Fixed to "13-dimension" everywhere. (Noted because it is the cleanest possible demonstration of the thesis.)
+
+---
+
+## UPDATE — June 13, 2026: comprehensive master report
+
+Composed `deliverables/full-report.md` → `full-report.pdf` (36 pp.): a single unified document combining the whole body of work — not a concatenation, an authored arc. Three parts: I (subject review: IA, provenance, eval-health, the state-in-prose diagnosis), II (the comparative study — corpus + method, rubric benchmark with heatmap, the genre-evolution statistical analysis with all relevant charts, framework divergence + the fourth packaging genre), III (the production proposal: structure, single-source-of-truth build model, process, gates, eval gaps). Appendices A/B/C carry the rubric, full provenance + scores, and the stats table. All 5 charts embedded with numbered captions; arrows replaced for xelatex; 13-dimension and 15-document counts consistent throughout. `next-card-report.{md,pdf}` (17pp, focused review+proposal) retained as the tighter alternative; full-report is the comprehensive version.
