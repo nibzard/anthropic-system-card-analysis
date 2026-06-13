@@ -163,9 +163,9 @@ Across Anthropic's eight full cards, agentic safety's share of safety-topic ment
 
 ![Framing by document type: epistemic hedging vs. superlative/marketing language, marker size proportional to word count. Thin deltas and addenda cluster in the low-hedge, high-superlative corner.](../comparison/stats/figures/fig_framing_scatter.png){width=92%}
 
-Delta, variant, and addendum documents show among the lowest epistemic-hedging densities in the corpus (Gemini 3.1 Pro: 0.6 hedging terms per 1,000 words, against Anthropic full cards' 4.3–6.4) and the highest superlative density (the Codex addendum, Grok 4, and Gemini 3.1 Pro run 5–10× the flagship rate). A reader of only the updates receives a more confident-sounding safety story than a reader of the full cards. The same documents name the fewest external evaluators (next figure) and carry the weakest production hygiene — two different Gemini cards reuse a footnote referencing "the 2.5 Flash-Lite model card." One revealing outlier cuts the other way: Microsoft's MAI-Thinking-1 is a substantial 109-page report yet hedges at just 1.3 per 1,000 words and names zero external evaluators — long does not guarantee careful. The genre's quality controls were built for flagship cards and have not extended to the document class that is becoming the majority of releases.
+Delta, variant, and addendum documents show among the lowest epistemic-hedging densities in the corpus (Gemini 3.1 Pro: 0.6 hedging terms per 1,000 words, against Anthropic full cards' 4.3–6.4) and the highest superlative density (the Codex addendum, Grok 4, and Gemini 3.1 Pro run 5–10× the flagship rate). A reader of only the updates receives a more confident-sounding safety story than a reader of the full cards. The same documents name the fewest external evaluators (next figure) and carry the weakest production hygiene — two different Gemini cards reuse a footnote referencing "the 2.5 Flash-Lite model card." One case shows these framing metrics must be read with the genre in mind: Microsoft's MAI-Thinking-1 hedges at just 1.3 per 1,000 words — but it is a *technical report*, and that figure reflects research-paper register, not thin safety content. The report folds in genuine system-card-grade disclosure (internal plus Microsoft AIRT and third-party red-teaming, a ~9,500-prompt jailbreak suite, harm-category and CyberSecEval results, quantified mitigation deltas); its real gaps are the absence of any *independent* named evaluator (AISI / METR / Apollo), of a capability-threshold framework, and of dangerous-capability uplift evals, which it places out of scope. The genre's quality controls were built for flagship cards and have not extended to the document class that is becoming the majority of releases.
 
-![Distinct external evaluators named per document. GPT-5 (9) is the high-water mark; the count falls along every vendor's dependency chain, reaching zero at Gemini 3.1 Pro and across Microsoft's MAI cards.](../comparison/stats/figures/fig_evaluators.png){width=92%}
+![Distinct named *independent* evaluators per document (government AISI, METR, Apollo, and the like). GPT-5 (9) is the high-water mark; the count falls along every vendor's dependency chain, reaching zero at Gemini 3.1 Pro and the MAI cards — whose red-teaming is Microsoft-internal (AIRT) or unnamed vendors rather than named independent bodies.](../comparison/stats/figures/fig_evaluators.png){width=92%}
 
 ## One healthy invariant
 
@@ -330,7 +330,7 @@ Full rubric scores (subject row bold; same order as above and the §7 heatmap):
 | Gemini 3.1 Pro | 2 | 1 | 0 | 2 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 1 |
 | Muse Spark | 3 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 2 | 3 |
 | Grok 4 | 2 | 1 | 0 | 2 | 1 | 2 | 2 | 2 | 1 | 2 | 1 | 2 | 2 |
-| MAI-Thinking-1 | 1 | 3 | 0 | 1 | 2 | 2 | 2 | 3 | 2 | 3 | 1 | 3 | 2 |
+| MAI-Thinking-1 | 2 | 3 | 0 | 1 | 2 | 2 | 2 | 3 | 2 | 3 | 1 | 3 | 2 |
 | MAI-Code-1-Flash | 1 | 2 | 0 | 1 | 0 | 2 | 2 | 2 | 1 | 2 | 2 | 3 | 3 |
 | MAI-Image-2.5 | 1 | 2 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 1 | 3 | 3 |
 | MAI-Image-2.5-Flash | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 0 | 2 | 1 | 3 | 1 |

@@ -9,7 +9,7 @@
   ],
   "published": "2026-06-02",
   "source_type": "primary PDF (technical report, 109pp, read in full via pdftotext)",
-  "source_pdf_url": "https://microsoft.ai/wp-content/uploads/2026/06/main_20260602_2.pdf",
+  "source_pdf_url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
   "pages": 109,
   "figures_count": 21,
   "packaging": "Single self-contained 109-page LaTeX technical report (xdvipdfmx) with full TOC, deep section numbering, ~21 figures, footnotes, References (pp.61-81), and Appendices A-L (pp.82-110) incl. Appendix J 'Safety Evaluations'. Safety concentrated in Sec. 3.4.3 (safety RL), 4.3 (internal safety eval), 5 (red teaming, internal + independent). A separate thin 4-page Azure catalog model card exists but defers all safety detail to this report and is not used as the source.",
@@ -27,7 +27,7 @@
     "model_welfare": "Absent: no model-welfare framing anywhere in the report."
   },
   "scores": [
-    {"dimension": "C1", "score": 1, "note": "Six frontier domains: CBRN and cyber appear only as refusal harm categories (Fig. 20 tradeoff plot, red-team policy set); autonomy/self-replication, deception/scheming, persuasion, model welfare not evaluated. Dangerous-capability uplift evals explicitly out of scope (Sec. 5.2). Real but refusal-axis-only safety, not frontier-capability coverage."},
+    {"dimension": "C1", "score": 2, "note": "Substantive refusal-axis safety across CBRN, cyber, self-harm, child safety, hate, sexual, illegal content, and elections as harm categories (Fig. 20), a ~9.5K-prompt jailbreak suite with ASR vs frontier peers (Fig. 21), CyberSecEval 4, and an over-refusal benchmark — clearly broader than a modality card. But autonomy/self-replication, deception/scheming, persuasion, and model welfare are absent, and dangerous-capability uplift evals are explicitly out of scope (Sec. 5.2), so it stops short of frontier-capability breadth."},
     {"dimension": "C2", "score": 3, "note": "Broad raw benchmarks with named-competitor comparisons: 52.8% SWE-Bench Pro, 97.0%/94.5% AIME 2025/2026, 87.7% LiveCodeBench v6; RL climb curves (Fig. 1); human side-by-side vs Sonnet 4.6 and Opus 4.6 with full per-dimension numeric deltas (Table 14, 1,276 tasks)."},
     {"dimension": "C3", "score": 0, "note": "No model-welfare content of any kind."},
     {"dimension": "M1", "score": 1, "note": "No named frontier-safety framework, no CCL/threshold-to-deployment mapping. Safety defined as policy-compliance-vs-helpfulness balance with a safety-gated reward aggregator (Sec. 3.4.1/3.4.3); governance is RL-internal rather than a staged framework. Uplift evals out of scope stated in one sentence."},

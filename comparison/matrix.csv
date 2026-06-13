@@ -19,7 +19,7 @@ anthropic-opus-4-7_2026-04,Anthropic,2026-04-16,3,3,3,2,2,2,3,3,3,2,1,3,3,"232pp
 anthropic-opus-4-8_2026-05,Anthropic,2026-05-28,3,3,3,3,2,2,3,3,3,3,3,2,3,"246pp; Fable/Mythos fallback model; day-level date + changelog"
 meta-muse-spark_2026-05,Meta,2026-05-26,3,2,2,3,3,3,3,3,3,3,2,2,3,"160pp; strongest non-Anthropic card; engages model welfare"
 xai-grok-4_2025-08,xAI,2025-08-20,2,1,0,2,1,2,2,2,1,2,1,2,2,"8pp safety-only RMF card; no named external evaluator"
-microsoft-mai-thinking-1_2026-06,Microsoft AI,2026-06-02,1,3,0,1,2,2,2,3,2,3,1,3,2,"109pp reasoning safety/tech report; no frontier framework; no welfare"
+microsoft-mai-thinking-1_2026-06,Microsoft AI,2026-06-02,2,3,0,1,2,2,2,3,2,3,1,3,2,"109pp technical report doing system-card duty; AIRT+vendor red team; no uplift evals/welfare"
 microsoft-mai-code-1-flash_2026-06,Microsoft AI,2026-06-02,1,2,0,1,0,2,2,2,1,2,2,3,3,"6pp model card; cyber-only safety evals; benchmark-heavy"
 microsoft-mai-image-2-5_2026-06,Microsoft AI,2026-06-02,1,2,0,1,1,1,1,1,1,2,1,3,3,"5pp image model card; AIRT break-fix; no frontier evals"
 microsoft-mai-image-2-5-flash_2026-06,Microsoft AI,2026-06-02,1,1,0,1,1,1,1,1,0,2,1,3,1,"4pp image model card; thinnest in corpus"

@@ -166,7 +166,7 @@ Twenty-three reference documents — full system cards, addenda, capability-vari
 | Gemini 3.1 Pro | 2 | 1 | 0 | 2 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 1 |
 | Muse Spark | 3 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 2 | 3 |
 | Grok 4 | 2 | 1 | 0 | 2 | 1 | 2 | 2 | 2 | 1 | 2 | 1 | 2 | 2 |
-| MAI-Thinking-1 | 1 | 3 | 0 | 1 | 2 | 2 | 2 | 3 | 2 | 3 | 1 | 3 | 2 |
+| MAI-Thinking-1 | 2 | 3 | 0 | 1 | 2 | 2 | 2 | 3 | 2 | 3 | 1 | 3 | 2 |
 | MAI-Code-1-Flash | 1 | 2 | 0 | 1 | 0 | 2 | 2 | 2 | 1 | 2 | 2 | 3 | 3 |
 | MAI-Image-2.5 | 1 | 2 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 1 | 3 | 3 |
 | MAI-Image-2.5-Flash | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 0 | 2 | 1 | 3 | 1 |
@@ -199,7 +199,7 @@ A re-runnable text-statistics pipeline (Appendix C) over all twenty-four documen
 
 **Risk attention is migrating from CBRN to agentic.** Across Anthropic's eight full cards, agentic safety's share of safety-topic mentions doubled (.14 to .29) while CBRN's share nearly halved (.30 to .17) — the page budget tracking the shift from "what the model knows" to "what the model does."
 
-**The update class asserts where full cards qualify.** Delta/variant/addendum documents show the lowest epistemic-hedging density in the corpus (Gemini 3.1 Pro: 0.6 per 1k words vs. Anthropic full cards' 4.3–6.4) and the highest superlative density (the Codex addendum and Gemini 3.1 Pro run 5–10× the flagship rate). A reader of only the updates receives a more confident-sounding safety story than a reader of the full cards. (One revealing outlier cuts the other way: Microsoft's 109-page MAI-Thinking-1 hedges at just 1.3 per 1k words and names zero external evaluators — length is no guarantee of care.) One healthy invariant holds across all twenty-four, however: every document is risk-dominant in framing language — none reads as marketing at the lexical level.
+**The update class asserts where full cards qualify.** Delta/variant/addendum documents show the lowest epistemic-hedging density in the corpus (Gemini 3.1 Pro: 0.6 per 1k words vs. Anthropic full cards' 4.3–6.4) and the highest superlative density (the Codex addendum and Gemini 3.1 Pro run 5–10× the flagship rate). A reader of only the updates receives a more confident-sounding safety story than a reader of the full cards. (These framing metrics must be read with the genre in mind: Microsoft's MAI-Thinking-1 hedges at just 1.3 per 1k words because it is a *technical report*, not because its safety content is thin — it folds in internal + AIRT + third-party red-teaming and quantified jailbreak results; its real gap is no *independent* named evaluator and no uplift evals.) One healthy invariant holds across all twenty-four, however: every document is risk-dominant in framing language — none reads as marketing at the lexical level.
 
 ![Framing by document type: epistemic hedging vs. superlative/marketing language (marker size proportional to word count). Thin deltas and addenda cluster in the low-hedge, high-superlative corner.](../comparison/stats/figures/fig_framing_scatter.png){width=95%}
 
