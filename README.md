@@ -1,32 +1,73 @@
-# Claude Fable 5 & Claude Mythos 5 — System Card Critical Analysis
+# Claude Fable 5 & Claude Mythos 5 - System Card Critical Analysis
 
-Independent review and analysis of Anthropic's system card for Claude Fable 5 and Claude Mythos 5 (published June 9, 2026, 319 pp., 152 figures).
+Independent review of Anthropic's Claude Fable 5 and Claude Mythos 5 system
+card, benchmarked against a 26-document corpus of frontier-model safety
+disclosures. Prepared as a writing sample for Anthropic's the report team,
+External Artifacts role.
 
-## Purpose
+## Start Here
 
-Critical analysis of the system card's content, methodology, information architecture, and temporal integrity — prepared as part of an application for Anthropic's the editorial role role.
+- `deliverables/full-report.md` - comprehensive report: close review,
+  comparative study, and production proposal.
+- `deliverables/research-ops-writing sample-note.md` - one-page guide to what this
+  repo demonstrates for the role.
+- `comparison/operations/README.md` - launch-control artifacts: provenance audit,
+  open-threads tracker, configuration matrix, and QA gates.
+- `subject/analysis/system-card-review-memo.md` - core structural review of the
+  subject card.
+- `LOG.md` - project history and synthesis notes.
 
 ## Structure
 
+```text
+.
+├── subject/                 Subject card under review
+│   ├── chapters/            Extracted source text, split by chapter
+│   ├── analysis/            Per-chapter analysis and synthesis memo
+│   ├── figures/             Extracted visual assets
+│   ├── metadata.json        Figure and chapter metadata
+│   └── structure.json       Raw structural index
+├── corpus/                  Reference system/safety cards, one directory per card
+├── comparison/
+│   ├── dimensions.md        13-dimension comparison rubric
+│   ├── matrix.csv           Card x rubric scoring matrix
+│   ├── findings/            Comparative findings writeups
+│   ├── operations/          the report team launch-control artifacts
+│   └── stats/               Re-runnable text-statistics pipeline and charts
+├── deliverables/            Final report, article, and reader-facing note
+├── context/                 External context documents
+├── registry.json            Source of truth for corpus metadata
+├── job-description.md       Role description used to shape the writing sample
+└── LOG.md                   Master project log
 ```
-├── chapters/          Source material — system card split into markdown chapters
-├── figures/           Extracted figures (152 images from the original PDF)
-├── analysis/          Critical analysis documents
-│   ├── system-card-review-memo.md   ← START HERE — structural & process review
-│   ├── 01-executive-summary-analysis.md
-│   ├── 03-rsp-evaluations-analysis.md
-│   ├── 04-cyber-05-safeguards-analysis.md
-│   ├── 06-agentic-safety-09-capabilities-analysis.md
-│   ├── 07-alignment-assessment-analysis.md
-│   └── 08-model-welfare-10-appendix-analysis.md
-├── LOG.md             Project log and synthesis of findings
-└── .gitignore
+
+## What This Demonstrates
+
+- Close reading of a high-stakes technical safety document.
+- Cross-card comparison across Anthropic, OpenAI, Google DeepMind, Meta, xAI, and
+  Microsoft AI.
+- A re-runnable stats pipeline for length, topic, framing, evaluator, and rubric
+  analysis.
+- Research-operations controls for launch documents: result provenance, open
+  threads, configuration-specific claims, and final QA gates.
+- Editorial judgment aimed at making frontier safety research legible without
+  flattening uncertainty.
+
+## Key Commands
+
+```bash
+uv run python comparison/stats/test_compute_stats.py
+uv run python comparison/stats/compute_stats.py
+uv run --with matplotlib --with adjustText python comparison/stats/plot_stats.py
+python comparison/network/plot_dependency_graph.py
 ```
 
 ## Source
 
-[Claude Fable 5 & Claude Mythos 5 System Card](https://www.anthropic.com/research/claude-fable-5-mythos-5-system-card) — Anthropic, June 9, 2026
+Subject card: Claude Fable 5 & Claude Mythos 5 System Card, Anthropic, June 9,
+2026.
 
 ## Disclaimer
 
-This is an independent analysis. All source material is published by Anthropic and used here for commentary and review purposes.
+This is an independent analysis. Source material is used for commentary,
+critique, and comparison.

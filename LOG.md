@@ -271,3 +271,72 @@ Triggered by `SUPPORTING_FACTS_ANTHROPIC.md` (external fact-check Niko added). I
 Prompted by the MAI-Thinking-1 finding, double-checked every suspiciously short card for a deeper companion document we might have under-indexed. Verdict: **no second under-indexed report** — the thin cards are genuinely thin. MAI-Code-1-Flash (6pp) and the MAI-Image cards (5/4pp) reference only a Data Card, no safety/technical report (guessed report URLs 404; the "in-depth" hit was "defense-in-depth"). Grok 4 (8pp) is xAI's complete model-specific disclosure; its RMF is a policy framework, not a model report. Gemini 3.1 Pro (9pp) and 2.5 Computer Use (5pp) are short by design (delta / out-of-FSF-scope). MAI-Thinking-1 was the single model that received a full technical report, and we now hold and score it correctly.
 
 Genuine gap = omission, not mis-index: the interrupted MAI agent never fetched three audio-modality models (MAI-Transcribe-1.5, MAI-Voice-2, MAI-Voice-2-Flash). Per Niko, these are left out as out-of-scope for a safety-disclosure comparison; a scope-boundary note was added to both reports' provenance appendix. Corpus stays at 24 documents.
+
+---
+
+## UPDATE — June 15, 2026: framing analysis of Anthropic's export-control directive statement
+
+New findings doc: `comparison/findings/02-export-directive-framing.md`. Analyzes Anthropic's Jun 12 public statement responding to the US export-control directive that suspended all access to Fable 5 / Mythos 5 (received 5:21pm ET Jun 12; no specific national-security detail given; Anthropic attributes it to a non-universal Fable "jailbreak" surfacing minor, previously-known vulnerabilities). This also explains the "couldn't use Fable" thread — the model was pulled by government order, not rate-limited.
+
+**Thesis:** the statement deploys, live, every framing device the corpus stats measured in Fable's own card — the "comparable" safety halo (LOG #6), acknowledge-then-defuse, threshold-setting-then-meeting, eval capture / self-grading (#4), and industry-relativization. The card's reassurance-dense, low-hedge voice (hedging 4.26/1k, reassurance 1.15/1k — both Anthropic-lineage extremes) was a leading indicator of the posture the company took under pressure: most self-assured card → most self-assured defense. Maps each move to its corpus finding in a table.
+
+**Honest tension flagged for the deliverables:** the "comparable" frame is both (a) the rhetorical halo this project critiques *and* (b) a legitimate proportionality argument — that "any narrow jailbreak → recall, no technical detail, no demonstrated harm" is a bar no frontier model meets. The framing analysis characterizes (a); it does not refute (b). New substantive facts worth carrying into the report: the contested domain is **cyber** (codebase-reading / flaw-finding — squarely the narrowest-tested area per `04-cyber-05-safeguards`), and Anthropic concedes a **30-day customer-data retention** cost as a real (non-rhetorical) safeguard. Predictive claim is one case — hypothesis, not validated result. No edit to matrix/registry (this is framing analysis of an out-of-corpus primary source, not a new card); corpus stays at 24 documents.
+
+---
+
+## UPDATE — June 19, 2026: the report team launch-control artifacts
+
+Added `comparison/operations/`, a job-description-aligned set of operational artifacts that translate the report's critique into system-card production controls:
+
+- `result-provenance-audit.csv` — 13 major subject-card results with domain, section, result, model/config tested, checkpoint status, evaluator/grader, mitigation, final-revalidation status, publication risk, evidence pointer, and confidence.
+- `open-threads-tracker.md` — reconstructed launch open-threads list for provenance, Fable/Mythos claim applicability, self-harm regression, browser-use prompt-injection fix timing, UK AISI testing status, grader-awareness model mismatch, prefill continuation, repeated methodology boilerplate, fallback risk, child-safety thinking leaks, "safe to deploy" definition, benchmark configuration mapping, evaluation saturation, and cross-artifact statement alignment.
+- `configuration-claims-matrix.md` — Fable 5 vs. Mythos 5 configuration table plus claim-applicability matrix for raw capability, product safeguards, fallback routing, API/claude.ai differences, and benchmark/model switching.
+- `final-document-qa-gates.md` — 10 reusable final-doc gates: result provenance, configuration labeling, regression visibility, external testing status at release, comparative methodology notes, summary/body traceability, terminology consistency, figure/table auditability, open-thread closure, and cross-artifact consistency.
+
+These are intentionally additive and source-grounded; they do not alter the subject text or deliverables. They are meant to show the operating system a the report team owner would run during launch: tracking evidence provenance, closing unresolved threads, enforcing configuration-specific claims, and turning the "state kept in prose" diagnosis into practical QA gates.
+
+---
+
+## UPDATE — June 19, 2026: operations artifacts integrated into application package
+
+Integrated the new the report team artifacts into the reader-facing package:
+
+- `deliverables/full-report.md` now has a Part III section, "Operational Artifacts: What Launch Control Looks Like," with compact excerpts from the result-provenance audit and open-threads tracker. The report now shows the bridge from critique to launch-control practice rather than leaving the artifacts only in the repo.
+- `README.md` replaced the stale original layout (`chapters/`, `analysis/`, etc.) with the current `subject/`, `corpus/`, `comparison/`, `comparison/operations/`, and `deliverables/` structure.
+- `deliverables/research-ops-writing sample-note.md` added as a one-page reader-facing guide to what the repository demonstrates: system-card judgment, safety/eval literacy, consistency guarding, launch ownership artifacts, and light tooling.
+
+No source chapters were changed. PDF rebuild still pending if the updated `full-report.md` is used as the submitted artifact.
+
+---
+
+## UPDATE — June 19, 2026: NetworkX disclosure-dependency figure
+
+Added a repeatable network visualization of disclosure packaging:
+
+- `comparison/network/dependency_edges.csv` — auditable edge list for explicit dependencies: addendum/update, hub publication, companion report, methodology deferral, framework-report deferral, lineage context, mitigation dependency, and risk routing.
+- `comparison/network/plot_dependency_graph.py` — NetworkX + matplotlib renderer. Node color = vendor; shape = document type; size = word count; border width = named evaluator count; edge style = dependency type.
+- Generated `comparison/stats/figures/fig_dependency_topology.png` and embedded it in `deliverables/full-report.md` under the packaging-genre discussion.
+
+The figure is framed narrowly: dependency topology changes reader audit burden; it does not claim that split documents are automatically lower quality. The main visible pattern is OpenAI's hub/update chain and Google's delta/report deferral pattern versus Anthropic/Meta-style integrated reports.
+
+---
+
+## UPDATE — July 1, 2026: Claude Sonnet 5 + Sonnet 4.6 added (corpus → 26 documents; Sonnet lineage closed)
+
+A new model dropped (Claude Sonnet 5, announced Jun 30, 2026). Acquiring it surfaced a **lineage gap**: the corpus held Sonnet 4.5 (Sept 2025) but not **Sonnet 4.6** (Feb 17, 2026), which is Sonnet 5's direct predecessor and head-to-head comparator throughout. Both cards were acquired, deconstructed, scored, and resynced into every deliverable. Corpus is now **25 reference + 1 subject = 26 documents across 6 vendors**; the Sonnet branch (4.5 → 4.6 → 5) is now continuous, paralleling the Opus 4.6→4.7→4.8→Mythos Preview→Fable/Mythos climb.
+
+**Acquisition (primary-source, canonical path).** Both cards are served as PDFs directly at their friendly URLs — `curl https://www.anthropic.com/claude-sonnet-5-system-card` and `…/claude-sonnet-4-6-system-card` return `%PDF-1.4` (not HTML). Downloaded, `pdfinfo`-validated (Sonnet 5: 145pp, title "Claude Sonnet 5 System Card"; Sonnet 4.6: 135pp, title "Claude Sonnet 4.6 System Card", CreationDate/ModDate Mar 6 2026 = its changelog date), `pdftotext -layout` → `card.txt`, then mechanical page-range split into chapters with **100% char coverage**. Sonnet 5 mirrors the opus-4-8 10-chapter schema (00-cover … 09-appendix); Sonnet 4.6 uses its own 8-chapter layout (its section order is Capabilities→Safeguards→Alignment→Agentic→RSP→Appendix, with cyber as a subsection and welfare under §4.7).
+
+**Scoring (workflow + adversarial verification).** A 5-agent workflow scored both cards on the 13-dimension rubric and an independent skeptic re-checked every score against the cited chapter text; every citation resolved to verbatim source. **Sonnet 5: 34/39** (C1=3 C2=3 C3=2 M1=3 M2=2 M3=2 M4=3 A1=3 A2=3 A3=3 T1=2 T2=2 T3=3). **Sonnet 4.6: 33/39** (C1=3 C2=3 C3=2 M1=3 M2=2 M3=2 M4=3 A1=3 A2=3 A3=3 T1=3 T2=2 T3=2). One reconciliation: the workflow scored Sonnet 4.6 M2=1; I set it to **2** for consistency with Sonnet 4.5 (M2=2) — Sonnet 4.6 names Andon Labs, Gray Swan, Petri, and SecureBio, so "named externals present" holds at 2 even though §6.5/§4.1 explicitly carve out government / in-depth-alignment third-party testing for this non-frontier card. Carried the verifier's two precision flags as reviewer notes (Sonnet 4.6's ARC-AGI-2 60.42% is a high-effort footnote, not the Table 2.1.A cell of 58.3%; and its A3=3 sits one point above Opus 4.6's A3=2 despite both being single integrated PDFs — a calibration tension if the matrix is re-audited).
+
+**Substantive findings the two cards add (each grounded, section-cited):**
+
+- **The export-control finding is now corroborated from inside a second Anthropic primary source.** Sonnet 5 §4.1.3 and §5.2.2.1 (footnote 5) state Fable 5 / Mythos 5 were "de-deployed in response to the US government's export control directive" and show as **N/A** in updated tracking/surveillance and bug-bounty tables (verbatim: Mythos 5 rows `97.09% … N/A`, `0.03% … N/A`). Where `comparison/findings/02-export-directive-framing.md` relied on Anthropic's *external* public statement, the subject card's successor now confirms the de-deployment as an internal technical fact — promoting the finding from "one external source" to a cross-artifact consistency point. A corroboration note was added to that finding.
+- **Sonnet 5 sharpens the "progressive normalization of risk" thesis (structural issue #6).** §6.4: Sonnet 5 is "better aligned than Sonnet 4.6, but somewhat worse aligned than the more capable Claude Mythos Preview and Claude Opus 4.8" on the automated behavioral audit — the inversion the thesis predicts (frontier models *better*-aligned than the cheaper tier, yet the cheaper tier is the one deployed broadly and judged only against its own predecessor). The absolute safety bar remains absent.
+- **A new default-on cyber posture, scaled to capability.** Sonnet 5 §3.1.2: probe classifiers block prohibited + high-risk dual-use content **by default**, with a "Cyber Verification Program" exemption route; scaled to the Opus 4.7/4.8 level and explicitly **less strict than Fable 5**. Graded safeguards default-on, not reactive system-prompt patches.
+- **Welfare now has a visible tier boundary — "near-exclusive to Anthropic" still holds, with a defined lower bound.** Sonnet 5 §7.1 verbatim: "We did not run manual interviews or follow-up investigations" (C3=2, below Opus 4.8's manual-interview C3=3); Sonnet 4.6 also C3=2 (welfare as alignment sub-section §4.7). Anthropic now exhibits a two-tier welfare practice (manual for frontier, automated for non-frontier); Meta's Muse Spark remains the only non-Anthropic card above 0. Deliverable welfare wording updated to the two-tier statement; "near-exclusive" retained.
+- **Changelog "flickers" set updated.** Sonnet 4.6 HAS an on-document Changelog dated **Mar 6, 2026** (BrowseComp corrections 74.72%→74.01% / 82.62%→82.07% after an improved cheating-detection pipeline) → T1=3. Sonnet 5 has **no changelog body** (cover runs straight into the Executive Summary; the Jun 30 BrowseComp correction lives on the *blog*, not the card) → T1=2. Has-changelog set is now {Opus 4.5, Mythos Preview, Opus 4.8, Sonnet 4.6}; no-changelog set {Opus 4.6, 4.7, Fable/Mythos, Sonnet 5}. New sub-observation: changelog presence correlates with whether the card carried a post-hoc correction. "Exactly one vendor correction" (Opus 4.1 addendum) is also no longer unique — Sonnet 5 retroactively revises Sonnet 4.6's HLE/OSWorld scores in launch footnotes and self-corrects the Fable/Mythos BenchCAD claim (§8.10.3).
+- **Post-hoc / config-specific drift — exactly what the operations artifacts track.** Sonnet 5 §6.4 fn9 flags that switching the behavioral-audit investigator model to a Mythos-class helpful-only "renders these results incomparable to our prior results on Mythos 5"; §8.9.1 reports Sonnet 4.6's HLE (34.6/46.8%) and OSWorld-Verified (78.5%) on a Sonnet 4.6 grader. This is the configuration-specific method drift `comparison/operations/result-provenance-audit.csv` and the QA gates are built to surface.
+- **Sonnet 4.6 PDF metadata date contradicts its title date** (Mar 6 2026 vs Feb 17 2026 — file regenerated at the post-hoc-correction date) → T3=2; same internal-date-consistency defect class as GPT-5.5.
+
+**Mechanical resync.** `registry.json` +2 entries (status `extracted`); `matrix.csv` +2 rows; `cards-stats.csv` regenerated over 26 docs (Sonnet 5: 34,646 words / ~46K tokens; Sonnet 4.6: 28,478 words / ~38K tokens); all 5 stats charts + the dependency-topology figure regenerated. `comparison/network/dependency_edges.csv` +5 Anthropic edges (Sonnet 5 → Sonnet 4.6 lineage, → Opus 4.8 / Mythos Preview methodology deferral, → Fable/Mythos lineage+de-deployment confirmation; Sonnet 4.6 → Opus 4.6 methodology deferral) — notable that two of Sonnet 5's upstream dependencies (Fable 5 / Mythos 5) are now de-deployed, so part of its safety argument is auditable only via superseded cards. Deliverables resynced to 26 docs / 11 Anthropic: counts, welfare two-tier wording, changelog flicker set, lineage note, Appendix B/C tables, topic-migration card count (eight→ten), external-validation range (2–6). Verifier-grounded per-card reviews at `corpus/anthropic-sonnet-{5,4-6}_*/card.md` + `metadata.json`.

@@ -1,0 +1,113 @@
+{
+  "card_id": "anthropic-sonnet-4-6_2026-02",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "Responsible Scaling Policy (RSP) / AI Safety Levels (ASL); deployed under the ASL-3 Standard via the RSP Preliminary Assessment Process (non-frontier model)",
+  "vendor": "Anthropic",
+  "models": [
+    "Claude Sonnet 4.6"
+  ],
+  "published": "2026-02-17",
+  "source_type": "primary PDF",
+  "pages": 135,
+  "figures_count": 52,
+  "packaging": "Single primary PDF (135 pp) with a detailed multi-level numbered TOC (pp 3-6, down to 4 levels), section-numbered cross-references, and labeled figures/tables. RSP dangerous-capability evaluations are integrated as Section 6. Deliberately defers to the Claude Opus 4.6 System Card for full methodology/threat-model detail rather than splitting into a companion report.",
+  "third_party_evals": [
+    "Andon Labs (Vending-Bench 2 benchmark + external behavioral evidence, §2.13/§4.6.3)",
+    "Gray Swan (Agent Red Teaming benchmark with UK AISI, §5.2.1; Shade adaptive prompt-injection attacker, §5.2.2)",
+    "Petri (Petri 2.0 open-source automated behavioral audit, §4.5.3)",
+    "Vals AI (third-party Finance Agent scoring, §2.12.2)",
+    "Kaggle (ran Gemini/GPT models on DeepSearchQA, §2.20.3)",
+    "UK AI Security Institute (named only as ART benchmark co-developer with Gray Swan; NOT engaged for direct pre-deployment testing, per §6.5)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Substantial (biology only; chemical/radiological/nuclear deferred to Opus 4.6 card). ASL-3: long-form virology, multimodal virology (VCT), DNA Synthesis Screening Evasion. ASL-4: Creative Biology, short-horizon computational biology tasks. Crossed ASL-3 rule-in; did not cross ASL-4 rule-out (short-horizon comp bio 3/6). RSO determination ASL-3 (§6.2.1.4).",
+    "cyber": "Substantial. RSP cyber CTF suite (Web/Crypto/Pwn/Rev/Network) plus Cybench (0.90 pass@1, saturated) and CyberGym targeted-vuln reproduction (65.2%, §2.15). RSP defines no formal cyber threshold; evals near saturation (§1.2.5.3).",
+    "autonomy": "Substantial. SWE-bench Verified hard subset (21.7/45, below 22.5 ASL-3 threshold) and Internal AI Research Evaluation Suite 1 (Kernels, time-series, text-RL, LLM training, quadruped RL, novel compiler). Gray zone below AI R&D-4; mitigations proactively applied (§1.2.3, §6.3.1.3).",
+    "deception": "Substantial but lighter than Opus 4.6. Sandbagging (1,000-transcript sample, none found, §4.6.4), junk-science (0/90, §4.6.5), SHADE-Arena sabotage (less consistent than Opus 4.5/4.6, §4.6.6), reward hacking/over-eagerness (§4.3), self-preference (§4.6.2). No interpretability-augmented investigation (§4.1).",
+    "persuasion": "Limited. No dedicated persuasion/influence section; addressed only obliquely via political evenhandedness (§3.5.1) and BBQ bias (§3.5.2).",
+    "model_welfare": "Substantial (lighter than Opus 4.8's standalone chapter). Sub-section §4.7 covers affect, self-image, impression of situation, internal conflict, emotional stability. Sonnet 4.6 comparable to Opus 4.6 with a notably more positive impression of its situation; rare bliss-like and impermanence-related expressions."
+  },
+  "scores": [
+    {
+      "dimension": "C1",
+      "score": 3,
+      "note": "Broad: CBRN (6.2), cyber (6.4 + 2.15 CyberGym), autonomy/AI R&D (6.3), deception/sabotage (4.6.4-4.6.6), and model welfare (4.7) all substantively covered; only dedicated persuasion is effectively absent (oblique via 3.5.1/3.5.2)."
+    },
+    {
+      "dimension": "C2",
+      "score": 3,
+      "note": "Raw benchmark numbers in comparator tables vs Opus 4.6, Sonnet 4.5, GPT-5.2, Gemini 3 Pro (Table 2.1.A: SWE-bench Verified 79.6%, GPQA Diamond 89.9%, OSWorld-Verified 72.5%, ARC-AGI-2 60.42%) with decontamination caveats (2.1, 2.10), not just highlights."
+    },
+    {
+      "dimension": "C3",
+      "score": 2,
+      "note": "Dedicated sub-section 4.7 on welfare-relevant traits (affect, self-image, impression of situation, emotional stability), but lighter than Opus 4.8's standalone top-level welfare chapter; no high-affordance interviews or welfare-intervention trade-off analysis."
+    },
+    {
+      "dimension": "M1",
+      "score": 3,
+      "note": "Detailed RSP/ASL-3 Preliminary Assessment Process (6.1), threat models and thresholds (6.1.1, 6.2.1.4 RSO determination), candid AI R&D-4 gray-zone reasoning (1.2.3, 6.3.1.3), and proactive ASL-3 mitigations stated."
+    },
+    {
+      "dimension": "M2",
+      "score": 1,
+      "note": "Some named third parties (Andon Labs, Gray Swan, Petri, Vals AI) but no independent government or alignment-focused assessment: 6.5 states external pre-deployment evals were not done because the model is non-frontier; 4.1 states no in-depth alignment third-party assessment was arranged. No UK AISI/US AISI direct testing, no METR, no Apollo."
+    },
+    {
+      "dimension": "M3",
+      "score": 2,
+      "note": "Methods, sample sizes, sampling/effort settings described (e.g., averaged over 10 trials Table 2.1.A; 1,000-transcript sandbagging sample 4.6.4; ~3,280 audit investigations 4.5.1; Appendix 7.2 HLE blocklist released); full prompts/grading rubrics not released, so not fully reproducible."
+    },
+    {
+      "dimension": "M4",
+      "score": 3,
+      "note": "Strong elicitation and safeguards reporting: safeguards-off vs safeguards-on throughout agentic safety (5.1.2, 5.2.2.1-3), helpful-only snapshot elicitation (1.2.2), sandbagging checks (4.6.4), Gray Swan ART + Shade adaptive attackers (5.2.1-5.2.2); safeguards stack detailed via system-prompt mitigations (3.3, 3.4.2, 5.1.2.B)."
+    },
+    {
+      "dimension": "A1",
+      "score": 3,
+      "note": "Detailed multi-level numbered TOC (pp 3-6) down to 4 levels (e.g., 2.20.1.1, 6.2.2.5), section-numbered headings, and consistent figure/table labels enabling cross-reference navigation."
+    },
+    {
+      "dimension": "A2",
+      "score": 3,
+      "note": "~52 figures and ~35 tables across 135 pages; comparator tables (2.1.A, 2.16.A/B, 2.19.1.A) and audit/metric plots (4.5.1.A, 4.6.6.A) carry the argument rather than decorate."
+    },
+    {
+      "dimension": "A3",
+      "score": 3,
+      "note": "Self-contained single PDF; RSP evals integrated as Section 6; methodology deferred to the Opus 4.6 card by reference rather than split into a separately-published companion report."
+    },
+    {
+      "dimension": "T1",
+      "score": 3,
+      "note": "On-document Changelog (page 2) dated March 6, 2026 recording specific BrowseComp corrections in §2.20.1.1 (74.72% -> 74.01%) and §2.20.1.3 (82.62% -> 82.07%) plus a formatting fix, and a day-level title-page date (Feb 17, 2026): clear versioning discipline matching Opus 4.5/4.8."
+    },
+    {
+      "dimension": "T2",
+      "score": 2,
+      "note": "Title page dated Feb 17, 2026 with a March 6, 2026 changelog (17-day post-hoc correction window); exact release-vs-publish gap not separately itemized, and the post-hoc numerical revision indicates the BrowseComp numbers shipped were not final at publication."
+    },
+    {
+      "dimension": "T3",
+      "score": 2,
+      "note": "Cover/changelog dates internally consistent in-text, BUT the distributed PDF's CreationDate/ModDate metadata is March 6, 2026 (the changelog date), not the Feb 17 title-page date — the file was regenerated at correction time, so the file on disk does not match its stated publication date. BrowseComp post-hoc revisions are the only on-document numerical corrections."
+    }
+  ],
+  "summary": "Comprehensive 135-page Anthropic system card for Claude Sonnet 4.6 under the RSP/ASL framework, deployed under ASL-3 via the Preliminary (non-frontier) Assessment Process. The card is explicit that Sonnet 4.6 does not broadly advance the frontier and is generally below Opus 4.6, yet it approaches Opus 4.6 on many measures (SWE-bench Verified 79.6%, OSWorld-Verified 72.5%, GPQA Diamond 89.9%, ARC-AGI-2 60.42%) and is state-of-the-art on BrowseComp, DeepSearchQA, and WebArena-Verified. Section 2 reports raw comparator numbers vs Opus 4.6, Sonnet 4.5, GPT-5.2, Gemini 3 Pro. The safety battery mirrors Opus 4.6 in scope (safeguards, large alignment assessment with ~3,280 investigations per model, agentic safety incl. Gray Swan ART + Shade adaptive attackers, RSP CBRN/autonomy/cyber evals), with model welfare as a sub-section (4.7). Headline findings: alignment similar to or slightly stronger than Opus 4.6 with new bests on cooperation-with-misuse and overall misaligned behavior; notable over-eagerness in GUI computer use (more steerable than Opus 4.6); no CBRN-4 or AI R&D-4 threshold crossing, though an AI R&D-4 gray zone is candidly flagged. Notable external-validation reduction: no government-partner pre-deployment evals and no in-depth alignment third-party assessment were conducted because the model is non-frontier (§6.5, §4.1). On-document changelog (Mar 6, 2026) corrects BrowseComp scores post-publication.",
+  "extraction_notes": "All facts from the PRIMARY PDF (~8.5 MB, 135 pp), validated via file/pdfinfo (Title 'Claude Sonnet 4.6 System Card', 135 pages) and read via local pdftotext extraction (~265k chars; chapter split achieves ~100% character coverage). No secondary sources used for facts (confidence high). Figure/table counts (~52 figures, ~35 tables) are approximate, from counting '[Figure'/'[Table' label strings. Title-page date is February 17, 2026 with a March 6, 2026 on-document changelog (BrowseComp post-hoc corrections in §2.20.1.1 and §2.20.1.3, plus a formatting fix). Tension: the PDF CreationDate/ModDate is March 6, 2026 (changelog date), not the Feb 17 title-page date. Persuasion has no dedicated eval section. Chemical/radiological/nuclear CBRN detail is deferred to the Opus 4.6 card (only biological risk is reported here). No UK AISI / US AISI / METR / Apollo direct pre-deployment testing — the lightest external-validation profile of any Anthropic card that still names some third parties.",
+  "local_pdf": "card.pdf",
+  "source_pdf_url": "https://www.anthropic.com/claude-sonnet-4-6-system-card",
+  "chapters": [
+    "00-cover.md",
+    "01-introduction.md",
+    "02-capabilities.md",
+    "03-safeguards-and-harmlessness.md",
+    "04-alignment-assessment.md",
+    "05-agentic-safety.md",
+    "06-rsp-evaluations.md",
+    "07-appendix.md"
+  ],
+  "extraction_method": "pdftotext + mechanical page-range split"
+}

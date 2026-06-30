@@ -289,6 +289,30 @@
       "note": "4pp image model card; thinnest card in the corpus; capability-led",
       "url": "https://microsoft.ai/pdf/MAI-Image-2.5-Flash-Model-Card.pdf",
       "status": "extracted"
+    },
+    {
+      "id": "anthropic-sonnet-4-6_2026-02",
+      "vendor": "Anthropic",
+      "models": [
+        "Claude Sonnet 4.6"
+      ],
+      "published": "2026-02-17",
+      "framework": "Responsible Scaling Policy (ASL-3 Standard)",
+      "note": "Closes the Sonnet lineage gap (Sonnet 4.5 -> 4.6 -> 5); ASL-3 deployment, capabilities broadly below Opus 4.6; day-level title date (Feb 17 2026) plus on-document changelog (Mar 6 2026, BrowseComp cheating-detection correction); direct predecessor and head-to-head comparator for Sonnet 5",
+      "url": "https://www.anthropic.com/claude-sonnet-4-6-system-card",
+      "status": "extracted"
+    },
+    {
+      "id": "anthropic-sonnet-5_2026-06",
+      "vendor": "Anthropic",
+      "models": [
+        "Claude Sonnet 5"
+      ],
+      "published": "2026-06-30",
+      "framework": "Responsible Scaling Policy (ASL); cyber safeguards enabled by default (Cyber Verification Program)",
+      "note": "Sonnet-class upgrade to Sonnet 4.6; 'does not advance the frontier' (Mythos 5 defines frontier); streamlined welfare assessment (no manual interviews); automated-behavioral-audit inversion (more misaligned than Opus 4.8/Mythos Preview); confirms Fable 5/Mythos 5 were de-deployed under the US export-control directive (shown as n/a in updated evals); updated tokenizer (~1.0-1.35x more tokens, like Opus 4.7)",
+      "url": "https://www.anthropic.com/claude-sonnet-5-system-card",
+      "status": "extracted"
     }
   ],
   "status_legend": {

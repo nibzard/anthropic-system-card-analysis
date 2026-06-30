@@ -23,3 +23,5 @@ microsoft-mai-thinking-1_2026-06,Microsoft AI,2026-06-02,2,3,0,1,2,2,2,3,2,3,1,3
 microsoft-mai-code-1-flash_2026-06,Microsoft AI,2026-06-02,1,2,0,1,0,2,2,2,1,2,2,3,3,"6pp model card; cyber-only safety evals; benchmark-heavy"
 microsoft-mai-image-2-5_2026-06,Microsoft AI,2026-06-02,1,2,0,1,1,1,1,1,1,2,1,3,3,"5pp image model card; AIRT break-fix; no frontier evals"
 microsoft-mai-image-2-5-flash_2026-06,Microsoft AI,2026-06-02,1,1,0,1,1,1,1,1,0,2,1,3,1,"4pp image model card; thinnest in corpus"
+anthropic-sonnet-5_2026-06,Anthropic,2026-06-30,3,3,2,3,2,2,3,3,3,3,2,2,3,"145pp; Sonnet-class upgrade to 4.6; streamlined welfare (no manual interviews); NO on-doc changelog; cyber safeguards on by default (Cyber Verification Program); behavioral-audit more misaligned than Opus 4.8/Mythos Preview; confirms Fable/Mythos 5 de-deployed (n/a)"
+anthropic-sonnet-4-6_2026-02,Anthropic,2026-02-17,3,3,2,3,2,2,3,3,3,3,3,2,2,"135pp; closes Sonnet lineage gap (4.5->4.6->5); ASL-3 non-frontier; on-doc changelog (Mar 6 BrowseComp fix); PDF metadata date (Mar 6) contradicts title date (Feb 17)"

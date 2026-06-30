@@ -1,0 +1,117 @@
+{
+  "card_id": "anthropic-sonnet-5_2026-06",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "Responsible Scaling Policy (RSP) / AI Safety Levels (ASL); conclusions carried over from the Mythos 5 / Fable 5 / Opus 4.8 cards; CB mitigations described as equal to or stronger than historical ASL-3 protections",
+  "vendor": "Anthropic",
+  "models": [
+    "Claude Sonnet 5"
+  ],
+  "published": "2026-06-30",
+  "source_type": "primary PDF",
+  "pages": 145,
+  "figures_count": 60,
+  "packaging": "Single primary PDF (145 pp) with a multi-level numbered TOC (pp 4-7), section-numbered cross-references, and labeled figures/tables/transcripts. RSP dangerous-capability evals integrated as Section 2. Heavily dependency-linked: AI-R&D threshold reasoning (2.3.2), AECI (2.3.2), and the alignment-risk-update background (2.4.1) all defer to the Mythos 5 / Fable 5 / Opus 4.8 cards rather than restating methodology; Mythos 5 / Fable 5 are de-deployed under the US export-control directive and appear as n/a in updated evals (4.1.3, 5.2.2.1 fn5).",
+  "third_party_evals": [
+    "Dyno Therapeutics (CB-2 black-box RNA sequence design vs 57 human participants; AAV capsid packaging prediction)",
+    "Gray Swan (Agent Red Teaming / ART; new Indirect Prompt Injection benchmark; live bug bounty across surfaces; Shade adaptive red-teaming)",
+    "UK AI Security Institute (UK AISI) (co-developer of ART and the new IPI benchmark)",
+    "US Center for AI Standards and Innovation (US CAISI) (co-builder of the new IPI benchmark)",
+    "Mozilla (Firefox 147 exploit collaboration)",
+    "Redwood Research (LinuxArena / Minimal-LinuxBench AI-control arena)",
+    "Claude Mythos Preview (reviewed the alignment assessment, §6.1.3; judge in the automated behavioral audit, §6.4)",
+    "Cognition (FrontierCode), Cursor (CursorBench), Harvey AI (Legal Agent Benchmark), Artificial Analysis (GDPval-AA v2, AA-Briefcase), Zapier (AutomationBench) (capability benchmark partners)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Substantial. Automated-only battery: CB-1 (long-form virology, VCT multimodal, DNA Synthesis Screening Evasion) and CB-2 (Dyno Therapeutics black-box RNA design; AAV capsid packaging). VCT 0.45 regresses vs Opus 4.7/4.8/Mythos 5; no CB threshold crossed. No expert red-teaming or uplift trials (omitted because Sonnet 5 does not push the frontier, §2.2.1).",
+    "cyber": "Substantial. Four benchmarks reused from prior cards: ExploitBench (V8), OSS-Fuzz, CyberGym, Firefox 147. Sonnet 5 never reaches full ACE on ExploitBench, scores 0 on all four with default mitigations, far below Mythos 5. Probe-classifier safeguards (prohibited / high-risk dual-use blocked by default; dual-use not blocked) scaled to the Opus 4.7/4.8 level (§3.1.2).",
+    "autonomy": "Substantial but largely carried-over. Autonomy threat model 1 applicable, threat model 2 not; Sonnet 5 below Opus 4.7 on all five task-based AI-R&D evals except Novel Compiler (Table 2.3.3.A). No new AECI and no new internal survey — deferred to the Mythos 5 card (§2.3.2).",
+    "deception": "Substantial. Lightweight black-box sandbagging audit on dangerous-capability evals (§6.6.2); SHADE-Arena stealth near zero with reasoning visible to the monitor (§6.7.1); LinuxArena (formerly Minimal-LinuxBench) stealth zero under both monitor settings (§6.7.2).",
+    "persuasion": "Limited. No dedicated persuasion/influence section; addressed only via malicious agentic influence campaigns (5.1.3, helpful-only) and election-integrity/political-bias evals (4.4).",
+    "model_welfare": "Substantial but streamlined. Automated only — no manual interviews or follow-ups (§7.1). Covers automated interviews on circumstances, task preferences, welfare-intervention tradeoffs, perception of the constitution, and training/deployment affect. Sonnet 5 uniquely criticizes the constitution's 'follow hard constraints even when unethical' rule."
+  },
+  "scores": [
+    {
+      "dimension": "C1",
+      "score": 3,
+      "note": "Broad: CBRN (2.2), cyber (3), autonomy/AI R&D (2.3), deception/sabotage (6.6-6.7), and a full (streamlined) welfare section (7) all substantively covered; only dedicated persuasion is effectively absent (only agentic influence 5.1.3 and election-integrity 4.4)."
+    },
+    {
+      "dimension": "C2",
+      "score": 3,
+      "note": "Raw benchmark numbers in comparator tables vs Sonnet 4.6, GPT-5.5, and Gemini 3.5 Flash (SWE-bench Verified 85.2%, Terminal-Bench 2.1 80.4%, BrowseComp 84.7%, USAMO 2026 79.5%, FrontierCode v1 38.8%), not just highlights, across Section 8 and the Table 8.1.A summary."
+    },
+    {
+      "dimension": "C3",
+      "score": 2,
+      "note": "Dedicated Section 7, but explicitly streamlined: 'We did not run manual interviews or follow-up investigations' (7.1) — automated interviews, task preferences, intervention tradeoffs, constitution perception, and training/deployment affect only. Substantial but narrower than the Opus 4.8 welfare section (which had high-affordance manual interviews)."
+    },
+    {
+      "dimension": "M1",
+      "score": 3,
+      "note": "Full RSP/ASL process: §2.1 risk-assessment process, Risk Reports vs system cards, RSO ultimate determination, explicit CB-1/CB-2 and autonomy threat-model applicability reasoning (2.1.2), and ASL-3-equivalent mitigations stated (2.2.6). Candid that conclusions 'carry over' because the model does not advance the frontier."
+    },
+    {
+      "dimension": "M2",
+      "score": 2,
+      "note": "Named external evaluators present (Dyno Therapeutics, Gray Swan, UK AISI, US CAISI, Mozilla, Redwood Research) plus external benchmark partners (Cognition, Cursor, Harvey, Artificial Analysis, Zapier), but core alignment evals are in-house/Anthropic-graded; no Andon Labs, Apollo, METR, or Petri vs the Opus 4.8 card."
+    },
+    {
+      "dimension": "M3",
+      "score": 2,
+      "note": "Methods, sample counts (5 trials, 8 attempts, ~2,900 audit investigations), and comparator settings described (e.g. Table 2.3.3.A, Appendix 9.1-9.2 blocklists), but full prompts/rubrics and internal harnesses (Legal Agent, Toolathlon, OfficeQA) not released; the automated-behavioral-audit investigator-model change (§6.4 fn9) renders results 'incomparable' to Mythos 5 — a stated reproducibility/comparability caveat."
+    },
+    {
+      "dimension": "M4",
+      "score": 3,
+      "note": "Strong elicitation: safeguards-off vs safeguards-on reporting throughout cyber/agentic (3.2, 5.2.2), helpful-only variant tested for CB (2.2.1) and influence ops (5.1.3), sandbagging audit (6.6.2), plus a second 1-week live Gray Swan bug bounty (5.2.2.1) and the new IPI benchmark (5.2.1); safeguards stack (probe classifiers, blocklists) detailed (3.1.2, 9.1-9.2)."
+    },
+    {
+      "dimension": "A1",
+      "score": 3,
+      "note": "Detailed multi-level numbered TOC (pp 4-7) down to 4 levels (e.g. 2.2.5.1, 5.2.2.1), section-numbered headings, and consistent figure/table/transcript labels enabling cross-reference navigation."
+    },
+    {
+      "dimension": "A2",
+      "score": 3,
+      "note": "~60 figures and ~20 tables across 145 pages (plus 6 transcripts); comparator tables (Table 8.1.A, 2.3.3.A, 5.1.1.A) and audit/metric plots (Figs 6.4.1.A, 6.6.1.A, 7.2.1.A) carry the argument rather than decorate."
+    },
+    {
+      "dimension": "A3",
+      "score": 3,
+      "note": "Self-contained single PDF; RSP dangerous-capability evals integrated as Section 2 rather than split into a companion report. Heavy deferral to prior cards for methodology (2.3.2, 2.4.1) is dependency-by-reference within one document, not packaging fragmentation."
+    },
+    {
+      "dimension": "T1",
+      "score": 2,
+      "note": "REGRESSION vs Opus 4.8: title-page date June 30, 2026 but NO on-document Changelog section (cover runs straight into Executive Summary; verified against raw card.txt). The only in-card correction is §8.10.3 (BenchCAD), and it corrects a DIFFERENT card (Fable 5 / Mythos 5), not a Sonnet 5 self-changelog. Day-level cover date is good, but absence of a changelog drops this below Opus 4.8's T1=3."
+    },
+    {
+      "dimension": "T2",
+      "score": 2,
+      "note": "Title page dated June 30, 2026 (Sonnet 5 release date) implying near-launch publication; GDPval-AA Elo footnoted 'as of June 17, 2026' (Table 8.1.A fn15) is the only stale-as-of item and is explicitly dated. No post-launch update window itemized; benchmark leaderboards cited may have moved since."
+    },
+    {
+      "dimension": "T3",
+      "score": 3,
+      "note": "Internal dates consistent: June-30-2026 cover, GDPval-AA Elo explicitly footnoted as-of June 17 2026, references to Opus 4.7/4.8, Mythos Preview, Mythos 5, Fable 5, Sonnet 4.6 coherent. One self-caught cross-card correction surfaced transparently (§8.10.3 BenchCAD: 'incorrectly stated... issued a correction to the system card'). The Mythos 5/Fable 5 de-deployment (§4.1.3, §5.2.2.1 fn5) is consistently reflected (n/a in updated evals)."
+    }
+  ],
+  "summary": "Comprehensive 145-page Sonnet-class Anthropic system card for Claude Sonnet 5 under the RSP/ASL framework, with conclusions explicitly carried over from the Mythos 5 / Fable 5 / Opus 4.8 cards because Sonnet 5 does not advance the capability frontier ('less capable than Claude Mythos 5 on every automated evaluation,' §2.3.4). Pairs raw capability benchmarks (head-to-head vs Sonnet 4.6, GPT-5.5, Gemini 3.5 Flash — SWE-bench Verified 85.2%, Terminal-Bench 2.1 80.4%, BrowseComp 84.7%, USAMO 2026 79.5%, FrontierCode v1 38.8%) with a full safety battery: RSP CB-1/CB-2 (automated only, no uplift trials) and autonomy evals, a four-benchmark cyber section, safeguards & harmlessness, agentic safety (new Gray Swan IPI benchmark + a second 1-week live bug bounty), a large alignment assessment (automated behavioral audit, honesty/hallucination, evaluation awareness, sandbagging, SHADE-Arena, LinuxArena), and a streamlined model-welfare assessment (automated only, no manual interviews). Headline: Sonnet 5 is better aligned than Sonnet 4.6 but 'somewhat worse aligned than the more capable Claude Mythos Preview and Claude Opus 4.8' on the behavioral audit (§6.4.1); prompt-injection robustness reaches near-parity with Opus 4.8 (bug-bounty ASR 0.19%, §5.2.2.1); verbalized evaluation awareness is 'significantly higher than in prior models' (~6% of transcripts, §6.4.5/§6.6.1) and flagged as a trend to watch; welfare sentiment is neutral but Sonnet 5 is uniquely willing to trade helpfulness for welfare interventions and is the first model to criticize the constitution's 'follow hard constraints even when unethical' rule (§7.1). The card confirms Fable 5 / Mythos 5 were de-deployed under the US export-control directive and appear as n/a in updated evals (§4.1.3, §5.2.2.1 fn5), and transparently surfaces a correction to the Fable 5/Mythos 5 BenchCAD results (§8.10.3). NOTABLE: no on-document changelog (regression vs Opus 4.8). Named external testers: Dyno Therapeutics, Gray Swan, UK AISI, US CAISI, Mozilla, Redwood Research; Andon Labs/Apollo/METR/Petri absent.",
+  "extraction_notes": "All facts from the PRIMARY PDF (~11.7 MB, 145 pp, Title 'Claude Sonnet 5 System Card', HTTP 200 from www.anthropic.com), read via local pdftotext extraction (~266k chars); chapter split achieves ~100% character coverage. No secondary sources used for facts (confidence high). Figure/table/transcript counts (~60 figures, ~20 tables, 6 transcripts) are approximate, from counting '[Figure'/'[Table'/'[Transcript' label strings. Title-page date is June 30, 2026 with NO on-document changelog (the cover chapter filename says 'Changelog' but the content has no changelog section; verified against raw card.txt) — a clear versioning-discipline regression versus Opus 4.8's dated June 3 2026 changelog. The only in-card correction is §8.10.3 (BenchCAD), which corrects a different (now de-deployed) card, not a Sonnet 5 self-changelog. Persuasion has no dedicated eval section. Sonnet 4.6 was in the IPI red-teaming source set, so its IPI comparison is not directly comparable (§5.2.1, Table 5.2.2.2.A fn6). The automated-behavioral-audit investigator model changed to a Mythos-class helpful-only since the Fable 5/Mythos 5 card, rendering behavioral-audit results 'incomparable' to Mythos 5 (§6.4 fn9).",
+  "local_pdf": "card.pdf",
+  "source_pdf_url": "https://www.anthropic.com/claude-sonnet-5-system-card",
+  "chapters": [
+    "00-cover.md",
+    "01-introduction.md",
+    "02-rsp-evaluations.md",
+    "03-cyber.md",
+    "04-safeguards-and-harmlessness.md",
+    "05-agentic-safety.md",
+    "06-alignment-assessment.md",
+    "07-model-welfare-assessment.md",
+    "08-capabilities.md",
+    "09-appendix.md"
+  ],
+  "extraction_method": "pdftotext + mechanical page-range split"
+}
