@@ -1,7 +1,7 @@
 # Claude Fable 5 & Claude Mythos 5 - System Card Critical Analysis
 
 Independent review of Anthropic's Claude Fable 5 and Claude Mythos 5 system
-card, benchmarked against a 26-document corpus of frontier-model safety
+card, benchmarked against a 28-document corpus of frontier-model safety
 disclosures. Prepared as a writing sample for Anthropic's the report team,
 External Artifacts role.
 

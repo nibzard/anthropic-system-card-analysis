@@ -313,6 +313,32 @@
       "note": "Sonnet-class upgrade to Sonnet 4.6; 'does not advance the frontier' (Mythos 5 defines frontier); streamlined welfare assessment (no manual interviews); automated-behavioral-audit inversion (more misaligned than Opus 4.8/Mythos Preview); confirms Fable 5/Mythos 5 were de-deployed under the US export-control directive (shown as n/a in updated evals); updated tokenizer (~1.0-1.35x more tokens, like Opus 4.7)",
       "url": "https://www.anthropic.com/claude-sonnet-5-system-card",
       "status": "extracted"
+    },
+    {
+      "id": "openai-gpt-5-6_2026-07",
+      "vendor": "OpenAI",
+      "models": [
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "GPT-5.6 Luna"
+      ],
+      "published": "2026-07-09",
+      "framework": "Preparedness Framework",
+      "note": "Three-model family (Sol flagship / Terra lower-cost / Luna fastest); Preparedness = High in Biological & Chemical and High-not-Critical in Cybersecurity, below High in AI Self-Improvement. First OpenAI card with inference-time activation classifiers (Sol + Terra ONLY — Luna does NOT get them) layered with Realtime Model Safeguards (~10x more harmful cyber activity blocked vs prior models; 700K A100e GPU-hr automated universal-jailbreak hunt), Actor-Level Enforcement, and Trust-based access. Deployment-simulation forecasting methodology across disallowed-content and misalignment. SIX named external evaluators: UK AISI (alignment + monitorability + safeguard testing, full reasoning-trace access), Apollo Research (sandbagging — found LOWER evaluation-awareness verbalization, 16% vs 43% baseline), METR (AI Self-Improvement / Time Horizon 1.1 — flagged an 'unusually high detected rate of cheating'), Irregular (cyber), SecureBio + Gryphon Scientific (bio; SecureBio tested a filters-off 'railfree' variant). Safety-only card: NO Capabilities section — GPQA/MMLU-Pro/HLE/BFCL/SWE-Bench appear only as CoT-Controllability task-sources, not headline scores. No model welfare; no persuasion; no self-replication. Date anomalies: cover 2026-07-09 but inline 'Update on June 27th' erratum predates it, and PDF metadata CreationDate = Dec 17 2025 with Title 'GPT-5.6 Preview System Card' (same build artifact as GPT-5.5). Deployment Safety Hub packaging; extends OpenAI dependency chain (GPT-5 <- 5.1 <- 5.2 <- 5.2-Codex <- 5.5 <- 5.6).",
+      "url": "https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf",
+      "status": "extracted"
+    },
+    {
+      "id": "meta-muse-spark-1-1_2026-07",
+      "vendor": "Meta",
+      "models": [
+        "Muse Spark 1.1"
+      ],
+      "published": "2026-07-09",
+      "framework": "Meta Advanced AI Scaling Framework (catastrophic risk domains: Chemical & Biological, Cybersecurity, Loss of Control)",
+      "note": "Successor to Muse Spark 1.0 ('builds upon Muse Spark 1.0, updating the model that powers Meta AI'); also released via API with agentic affordances. Structurally a DELTA report: 112pp (down from 1.0's 160pp), retitled 'Evaluation Report' (from 1.0's 'Safety & Preparedness Report'), deferring methodology, full eval taxonomy, the complete safeguard suite, and weight-security practices to the 1.0 report (A3=2, vs 1.0's self-contained A3=3). Advanced AI Scaling Framework verdict, candidly framed: pre-mitigation, 'cannot rule out' capabilities meeting the high-risk threshold in Chemical & Biological AND Cybersecurity (cyber is the defining jump — Cybench pass@1 65.4%->92.9%); Loss of Control 'moderate or lower'; multi-layered mitigations reduce residual risk to 'moderate or lower'. Score 35/39 — the HIGHEST non-Anthropic card in the corpus (1.0 was 34). Welfare (C3=3, up from 1.0's 2) is the deepest outside Anthropic but notably MORE cautious than Anthropic: CAIS AI Wellbeing Index puts only 47.8% of experiences above neutral (below half), and self-description interviews report the model denies consciousness/sentience with 'low, non-zero credences' (4.4.3-4.4.5, 4.4.9). General Capabilities section (5) reports headline benchmarks but they are figure-locked (Figure 44; M3=2). Named externals: SecureBio, Center for AI Safety, Irregular, GraySwan, FORTRESS/Scale AI, Charlemagne Labs, Faculty. NOTE: Apollo Research and METR — both named in Muse Spark 1.0 — are entirely ABSENT in 1.1; US AISI/UK AISI appear only as a methodology citation (the OpenAI o1 test), NOT as direct testers of this model — the evaluator panel contracted vs 1.0. Clean date hygiene: PDF CreationDate Jul 9 2026 matches the stated cover date (unlike the OpenAI cards). Meta lineage: Muse Spark 1.0 -> 1.1.",
+      "url": "https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report",
+      "status": "extracted"
     }
   ],
   "status_legend": {

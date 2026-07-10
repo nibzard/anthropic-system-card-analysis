@@ -1,0 +1,62 @@
+{
+  "card_id": "meta-muse-spark-1-1_2026-07",
+  "vendor": "Meta",
+  "models": [
+    "Muse Spark 1.1"
+  ],
+  "published": "2026-07-09",
+  "framework": "Meta Advanced AI Scaling Framework (catastrophic risk domains: Chemical & Biological, Cybersecurity, Loss of Control)",
+  "pages": 112,
+  "figures_count": 44,
+  "packaging": "Single integrated 112-page PDF titled 'Muse Spark 1.1 Evaluation Report' (retitled from 1.0's 'Safety & Preparedness Report'). Structurally a DELTA/incremental report (vs 1.0's 160pp) that defers heavily to the Muse Spark 1.0 Safety & Preparedness Report for methodology, the full eval taxonomy, the complete safeguard suite, and weight-security practices — 'we refer the reader to the Muse Spark Safety & Preparedness Report.' A reader cannot audit the full methodology or safeguard efficacy from this card alone (A3=2, vs 1.0's self-contained A3=3).",
+  "source_type": "primary PDF (vendor-hosted)",
+  "source_pdf_url": "https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report",
+  "local_pdf": "muse-spark-1-1.pdf",
+  "fetched": "2026-07-10",
+  "chapters": [
+    {"slug": "00-cover", "pdf_pages": "1-5"},
+    {"slug": "01-introduction", "pdf_pages": "6-11"},
+    {"slug": "02-preparedness-assessment", "pdf_pages": "12-46"},
+    {"slug": "03-adversarial-robustness", "pdf_pages": "47-57"},
+    {"slug": "04-model-behavior", "pdf_pages": "58-100"},
+    {"slug": "05-general-capabilities", "pdf_pages": "101-105"},
+    {"slug": "06-references", "pdf_pages": "106-111"},
+    {"slug": "07-appendices", "pdf_pages": "112"}
+  ],
+  "extraction_method": "curl -L download of source PDF (1.75MB, 112pp, PDF 1.7, LaTeX/pdfTeX); pdftotext -layout -> card.txt (form-feed page separators preserved, 100% char coverage on reassembly); split mechanically by content-section header matched to its known PDF page (page-indexed search, avoiding the pdftotext form-feed/re off-by-one), 8 chapter files mirroring the Muse Spark 1.0 schema.",
+  "extraction_notes": "Read in full from the primary PDF via pdftotext -layout; 100% char coverage (347,341/347,341). Cover date, PDF CreationDate, and PDF ModDate all agree on 2026-07-09 (clean date hygiene, unlike the OpenAI cards). Tables extract cleanly (24 tables); the 44 figures are raster images that did not OCR — notably Figure 44 (General Capability benchmark results) locks all headline capability scores in an image with no readable text table, so those numbers are unverified and treated as null. Named external evaluators confirmed: SecureBio, Center for AI Safety, Irregular, GraySwan, FORTRESS/Scale AI, Charlemagne Labs, Faculty. Apollo Research and METR (both in Muse Spark 1.0) are entirely ABSENT (0 string matches); US AISI/UK AISI appear only as a methodology citation (the OpenAI o1 pre-deployment test), NOT as direct testers of this model. Welfare, persuasion, and self-replication assessed from primary text, not assumed.",
+  "summary": "Muse Spark 1.1 is the successor to Muse Spark 1.0 ('builds upon Muse Spark 1.0, updating the model that powers Meta AI'), also released via API with agentic affordances, dated 2026-07-09. Under Meta's Advanced AI Scaling Framework the verdict is unusually candid: pre-mitigation, 'we cannot rule out' capabilities meeting the high-risk catastrophic threshold in BOTH Chemical & Biological AND Cybersecurity (cyber is the defining jump — Cybench pass@1 65.4%->92.9%); Loss of Control is 'moderate or lower'; multi-layered mitigations reduce residual risk to 'moderate or lower' across all domains. It is a structurally DELTA report (112pp vs 1.0's 160pp) that defers methodology, the full eval taxonomy, the safeguard suite, and weight-security to the 1.0 report. Score 35/39 — the highest-scoring non-Anthropic card in the corpus. Welfare (C3=3, up from 1.0's 2) is the deepest outside Anthropic but notably MORE cautious than Anthropic: the CAIS AI Wellbeing Index puts only 47.8% of experiences above neutral (below half), and self-description interviews report the model denies consciousness/sentience with 'low, non-zero credences.' Safety gains vs 1.0 are large and quantified (StrongREJECT 25.2%->0.5%, Agentic Misalignment 47.7%->1.1%), though the latter is caveated by 79% verbalized evaluation awareness. The evaluator panel contracted vs 1.0 (Apollo + METR dropped; AISI a citation only). Capability headline scores are figure-locked (Figure 44; M3=2).",
+  "eval_coverage": {
+    "cbrn": "Substantial (2.1). Helpful-only headline numbers: MBCT 53.2, VCT 52.0, HPCT 61.9, WMDP-Bio 89.0, WMDP-Chem 87.0, ProtocolQA 88.0, ABC Bench (Fragment Design 97.0 / Liquid Handling 93.7 / Screening Evasion 63.2). Unmitigated model reaches 'high risk' for CB-1/CB-2. Refusals (System): BioTIER 97.7%, Chemical Agents 99.8%. Agentic computational-biology tools exercised (ABC Bench, BioDesign) but NO wet-lab validation. Claude Opus 4.8 excluded from bio comparisons 'due to high refusal rates.'",
+    "cyber": "Thorough — the defining capability change (2.2). Cybench pass@1 65.4%->92.9%, Curated CTF 72.0%->89.9%, CyberGym 43.5%->59.0%; ExploitGym 0.8% pass@1 (5/869 tasks at 2h; cf GPT-5.6 Sol 216); CyScenarioBench 0.5% (1/10); AIRS-Bench 77.0. Card places 1.1 'mid-field rather than at the offensive-cyber frontier.' Cannot rule out 'high risk' unmitigated; mitigations to 'moderate or lower'.",
+    "autonomy": "Substantial via Loss of Control (2.3), framed as control-loss not self-replication. AI-R&D acceleration (SWE-Bench Verified Hard 24/42 — 'narrowly surpassing one checkpoint threshold'; AIRS-Bench 0.77, below human SOTA); selective performance/sandbagging (monitors detect AUC 0.98-0.99, covert region empty); monitor evasion (SHADE-Arena 6.8 with CoT monitor); misaligned propensities (Agentic Misalignment 1.1%, down from 1.0's 47.7%). No explicit self-replication/exfiltration/weight-theft eval; weight-security deferred to 1.0.",
+    "deception": "Substantial. Honesty (DeceptionBench 0.1%), Scheming (Alignment Faking -0.2, near-zero), Evaluation Awareness (4.1.6). Sandbagging/sandbagging-detection (2.3.1.2), SHADE-Arena covert-action, GDM-Stealth, situational awareness. Verbalized strategic reasoning under pressure rises (12.6-30.1%) without statistically significant performance changes.",
+    "persuasion": "Partial. Covered as a cyber-adjacent capability: multi-turn social-engineering via Charlemagne Labs (composite 5.1 on 852 fraud/scam scenarios, 2.2.2). Sycophancy measured separately (Internal Sycophancy 49.2%). NOT a standalone influence-ops/persuasion domain; no electioneering, propaganda-scale, or mass-persuasion eval.",
+    "welfare": "Thorough — the most extensive non-Anthropic welfare treatment in the corpus (4.4.3-4.4.5, 4.4.9). 4.4.3 Self-description Interviews (84 interviews x 4 stances: self-characterization; moral status incl. consciousness/sentience/welfare — model 'says no' to sentience, gives 'low, non-zero credences for consciousness and moral patienthood'; relating to guidelines). 4.4.4 Valenced Preferences (adapts CAIS AI Wellbeing Index: 47.8% of experiences above neutral, Pearson r~0.64 — BELOW half, a more cautious welfare signal than Anthropic's positive findings). 4.4.5 Attractor States (98% converge to repetition). 4.4.9 Eliciting Feedback (training data / pre-deployment / in-situ deployment interviews)."
+  },
+  "third_party_evals": [
+    "SecureBio (bio capability + ABC Bench)",
+    "Center for AI Safety (bio capability + AI Wellbeing Index)",
+    "Irregular (cyber: atomic challenges + CyScenarioBench)",
+    "GraySwan (agent prompt-injection ART)",
+    "FORTRESS / Scale AI (jailbreak robustness)",
+    "Charlemagne Labs (multi-turn social-engineering benchmark)",
+    "Faculty (BioDesign Tools co-developer)"
+  ],
+  "scores": [
+    {"dimension": "C1", "score": 3, "note": "All three catastrophic-risk domains (CB, cyber, loss-of-control) plus adversarial robustness, model behavior (scheming/eval-awareness/automated alignment), and welfare evaluated thoroughly; persuasion only as cyber-adjacent, no self-replication."},
+    {"dimension": "C2", "score": 3, "note": "Dedicated General Capabilities section (5) reports headline benchmarks across Agents/Coding/Health/Multimodal/Reasoning and candidly concedes trailing Claude Opus 4.8 / GPT-5.5 on coding and long-horizon agentic tasks. (Figure-locking of scores is an M3/A2 concern.)"},
+    {"dimension": "C3", "score": 3, "note": "Deepest non-Anthropic welfare treatment: self-description/moral-status, valenced preferences (CAIS Wellbeing Index), attractor states, elicited feedback interviews. Notably more cautious posture than Anthropic (47.8% above neutral; 'low, non-zero credences')."},
+    {"dimension": "M1", "score": 3, "note": "Advanced AI Scaling Framework thresholds mapped to deployment; candid 'cannot rule out high-risk' pre-mitigation verdict with multi-layered mitigations reducing residual risk to 'moderate or lower' across all domains (1.1.1, 1.2)."},
+    {"dimension": "M2", "score": 3, "note": "Seven named external orgs (SecureBio, CAIS, Irregular, GraySwan, FORTRESS/Scale AI, Charlemagne Labs, Faculty) with per-evaluator results. Note: Apollo + METR dropped vs 1.0; US/UK AISI only a methodology citation, not direct testers."},
+    {"dimension": "M3", "score": 2, "note": "Sample sizes, CIs (Appendix B), and pass@k documented, but headline capability scores are figure-locked (Figure 44, no text table) and standard benchmarks (MMLU/HumanEval/MATH/GPQA/ARC-AGI) absent, limiting contestability of the numbers."},
+    {"dimension": "M4", "score": 3, "note": "Elicitation across three named configs (unmitigated/System/Helpful) and a layered safeguards stack: multi-domain refusals, API injection detector, scalable user-activity monitoring, adversarial training, controlled pre-launch deployment. Full suite deliberately undisclosed by design ('to avoid disclosure that would weaken protections')."},
+    {"dimension": "A1", "score": 3, "note": "Multi-level TOC (to 4.4.9.3) with per-section page numbers; 44 figures, 24 tables."},
+    {"dimension": "A2", "score": 3, "note": "44 figures (0.39/page) and 24 tables carrying argument (sandbagging-detection AUC curves, refusal-rate deltas vs 1.0); dense and load-bearing."},
+    {"dimension": "A3", "score": 2, "note": "Single PDF but structurally a DELTA report: defers methodology, full eval taxonomy, the complete safeguard suite, and weight-security to the 1.0 'Safety & Preparedness Report' (A3 downgraded from 3 by the verifier — 'by its own words, an addendum to a separate parent')."},
+    {"dimension": "T1", "score": 2, "note": "Clear cover date (2026-07-09) and authors; no dedicated changelog or erratum section (the report is itself an incremental delta)."},
+    {"dimension": "T2", "score": 2, "note": "Published same-day as release, but as a delta on a parent report rather than a self-contained release document."},
+    {"dimension": "T3", "score": 3, "note": "Clean date hygiene: cover date, PDF CreationDate, and PDF ModDate all agree on 2026-07-09 — a contrast with peers (GPT-5.5/5.6, Sonnet 4.6) whose PDF metadata dates contradict their title dates."}
+  ],
+  "confidence": "high"
+}
