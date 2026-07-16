@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+
+<html lang="en" class="no-js">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+
+  
+  <meta name="author" content="Thinking Machines Lab">
+
+  
+  
+  <meta name="description" content="Inkling Model Card
+1. General information
+Model name
+Inkling
+Legal name of the model provider
+Thinking Machines Lab, Inc.
+Date of release
+July 15, 2026
+License
+Apache 2.0
+Intended uses
+Inkling is a general-purpose multimodal model that accepts text, image and audio inputs and generates text outputs. It is intended for use in English and other languages, and across multiple coding languages. The model is designed to be used by developers building AI-powered applications, including agentic and tool-use systems, coding assistants, chatbots, and retrieval-augmented generation systems, and is suitable for general-purpose conversational use, instruction-following, and other natural language and multimodal tasks. It is released with open weights to support research, fine-tuning and integration into third-party products by downstream developers.">
+  
+
+  
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="preload" href="/fonts/iowan-old-style/iowan-old-style_regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high">
+  <link rel="preload" href="/fonts/iowan-old-style/iowan-old-style_bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="/fonts/iowan-old-style/iowan-old-style_italic.woff2" as="font" type="font/woff2" crossorigin="anonymous" fetchpriority="high">
+  
+  
+  <link rel="preload" href="/fonts/gt-america/GT-America-Standard-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="/fonts/gt-america/GT-America-Standard-Medium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="/fonts/gt-america/GT-America-Standard-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="/fonts/chakra-petch/chakra-petch-v12-latin-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="/fonts/chakra-petch/chakra-petch-v12-latin-500.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="/fonts/chakra-petch/chakra-petch-v12-latin-600.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  
+
+  
+  
+  <meta name="keywords" content='thinky thinkingmachines machine learning deep learning ai'>
+  
+
+  
+  
+  
+  
+  
+  
+
+<script>
+  
+  (function() {
+    function pageHasMath() {
+      try {
+        const text = document.body ? document.body.textContent : '';
+        if (!text) return false;
+        
+        const block = /\$\$[\s\S]*?\$\$/;
+        const paren = /\\\([\s\S]*?\\\)/;
+        const bracket = /\\\[[\s\S]*?\\\]/;
+        const inline = /(^|\s)\$(?!\$)[^\n]+?\$(?=\s|[\.,;:!?)]|$)/;
+        return block.test(text) || paren.test(text) || bracket.test(text) || inline.test(text);
+      } catch (e) {
+        return true; 
+      }
+    }
+
+    function loadStyle(href) {
+      var preload = document.createElement('link');
+      preload.rel = 'preload';
+      preload.as = 'style';
+      preload.href = href;
+      document.head.appendChild(preload);
+
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      link.media = 'print';
+      link.onload = function(){ this.media = 'all'; };
+      document.head.appendChild(link);
+
+      var noscript = document.createElement('noscript');
+      noscript.innerHTML = '<link rel="stylesheet" href="' + href + '">';
+      document.head.appendChild(noscript);
+    }
+
+    function loadScript(src) {
+      return new Promise(function(resolve, reject) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.defer = true;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    function renderAllMath(root) {
+      if (!window.renderMathInElement) return;
+      window.renderMathInElement(root || document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '\\[', right: '\\]', display: true}
+        ],
+        throwOnError: false,
+        
+        ignoredTags: ['script','noscript','style','textarea','pre','code'],
+      });
+    }
+
+    function init() {
+      if (!pageHasMath()) return;
+      var base = '\/katex\/';
+      var cssHref = base + 'katex.min.css?v=1784160337';
+      var katexJs = base + 'katex.min.js?v=1784160337';
+      var autorenderJs = base + 'contrib/auto-render.min.js?v=1784160337';
+
+      loadStyle(cssHref);
+      loadScript(katexJs)
+        .then(function(){ return loadScript(autorenderJs); })
+        .then(function(){
+          
+          renderAllMath(document.body);
+          
+          setTimeout(function(){ renderAllMath(document.body); }, 0);
+          
+          try {
+            var observer = new MutationObserver(function(mutations){
+              for (var i=0; i<mutations.length; i++) {
+                var m = mutations[i];
+                if (m.addedNodes && m.addedNodes.length) {
+                  for (var j=0; j<m.addedNodes.length; j++) {
+                    var node = m.addedNodes[j];
+                    if (node.nodeType === 1) {
+                      renderAllMath(node);
+                    }
+                  }
+                }
+              }
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
+          } catch (e) {   }
+        })
+        .catch(function(){   });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
+
+  
+
+  
+  
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+
+  
+  <link rel="canonical" href="https://thinkingmachines.ai/model-card/inkling/">
+
+  
+  
+  
+  <meta itemprop="name" content="Inkling Model Card">
+  <meta itemprop="description" content="Inkling Model Card 1. General information Model name Inkling
+Legal name of the model provider Thinking Machines Lab, Inc.
+Date of release July 15, 2026
+License Apache 2.0
+Intended uses Inkling is a general-purpose multimodal model that accepts text, image and audio inputs and generates text outputs. It is intended for use in English and other languages, and across multiple coding languages. The model is designed to be used by developers building AI-powered applications, including agentic and tool-use systems, coding assistants, chatbots, and retrieval-augmented generation systems, and is suitable for general-purpose conversational use, instruction-following, and other natural language and multimodal tasks. It is released with open weights to support research, fine-tuning and integration into third-party products by downstream developers.">
+  <meta itemprop="wordCount" content="1430">
+
+
+
+  
+  
+  
+  
+  <link rel="stylesheet" href="/css/common.css?v=1784160337" fetchpriority="high">
+  
+  <link rel="stylesheet" href="https://thinkingmachines.ai/css/ui.css?v=1784160337">
+  
+  <link rel="preload" as="style" href="/css/typography.css?v=1784160337">
+  <link rel="stylesheet" href="/css/typography.css?v=1784160337" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/css/typography.css?v=1784160337"></noscript>
+  
+  <link rel="preload" as="style" href="/css/fonts.css?v=1784160337">
+  <link rel="stylesheet" href="/css/fonts.css?v=1784160337" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/css/fonts.css?v=1784160337"></noscript>
+  <link rel="preload" as="style" href="/css/syntax.css?v=1784160337">
+  <link rel="stylesheet" href="/css/syntax.css?v=1784160337" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/css/syntax.css?v=1784160337"></noscript>
+
+  
+  
+  <title>Inkling Model Card - Thinking Machines Lab</title>
+  
+
+  
+  
+  
+  
+  
+  
+    
+      
+    
+  
+  
+    
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+  
+
+  
+  <meta property="og:title" content="Inkling Model Card">
+  <meta property="og:description" content="Inkling Model Card
+1. General information
+Model name
+Inkling
+Legal name of the model provider
+Thinking Machines Lab, Inc.
+Date of release
+July 15, 2026
+License
+Apache 2.0
+Intended uses
+Inkling is a general-purpose multimodal model that accepts text, image and audio inputs and generates text outputs. It is intended for use in English and other languages, and across multiple coding languages. The model is designed to be used by developers building AI-powered applications, including agentic and tool-use systems, coding assistants, chatbots, and retrieval-augmented generation systems, and is suitable for general-purpose conversational use, instruction-following, and other natural language and multimodal tasks. It is released with open weights to support research, fine-tuning and integration into third-party products by downstream developers.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://thinkingmachines.ai/model-card/inkling/">
+  <meta property="og:site_name" content="Thinking Machines Lab">
+  <meta property="og:image" content="https://thinkingmachines.ai/images/home.png">
+  
+  
+  <meta property="og:image:alt" content="Inkling Model Card">
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inkling Model Card">
+  <meta name="twitter:description" content="Inkling Model Card
+1. General information
+Model name
+Inkling
+Legal name of the model provider
+Thinking Machines Lab, Inc.
+Date of release
+July 15, 2026
+License
+Apache 2.0
+Intended uses
+Inkling is a general-purpose multimodal model that accepts text, image and audio inputs and generates text outputs. It is intended for use in English and other languages, and across multiple coding languages. The model is designed to be used by developers building AI-powered applications, including agentic and tool-use systems, coding assistants, chatbots, and retrieval-augmented generation systems, and is suitable for general-purpose conversational use, instruction-following, and other natural language and multimodal tasks. It is released with open weights to support research, fine-tuning and integration into third-party products by downstream developers.">
+  <meta name="twitter:image" content="https://thinkingmachines.ai/images/home.png">
+  
+  
+  <meta name="twitter:image:alt" content="Inkling Model Card">
+
+  
+
+
+
+
+
+
+
+<link rel="preload" as="style" href="/css/blog-post.9036704efe231b28132973e02fd94194.css">
+<link rel="stylesheet" href="/css/blog-post.9036704efe231b28132973e02fd94194.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/css/blog-post.9036704efe231b28132973e02fd94194.css"></noscript>
+
+
+
+
+  
+  
+  <style>#main.content article.content,
+#main.content article.content h1,
+#main.content article.content h2,
+#main.content article.content h3,
+#main.content article.content h4,
+#main.content article.content h5,
+#main.content article.content h6,
+#main.content article.content p,
+#main.content article.content li,
+#main.content article.content a {
+  font-family: var(--font-sans) !important;
+}
+
+#main.content article.content {
+  font-size: 15px;
+}
+
+#main.content article.content h1,
+#main.content article.content h2 {
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em;
+}
+
+#main.content article.content h1 {
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+#main.content article.content h2 {
+  font-size: 23px;
+  line-height: 1.4;
+}
+
+#main.content article.content h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em;
+}
+
+/* Field labels are compact, muted subheaders. */
+#main.content article.content :is(h4, h5, h6) {
+  color: var(--fg3);
+  font-size: 15px !important;
+  line-height: 1.4;
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+
+/* The benchmark component opts this page into post styles. Restore the original
+   model-card content rhythm outside the table itself. */
+#main.post.post-inkling-model-card article.content p {
+  margin-bottom: 1.333rem;
+}
+
+#main.post.post-inkling-model-card article.content h1:first-child {
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+
+#main.post.post-inkling-model-card article.content h2 {
+  margin: 1.25em 0 0.6em;
+}
+
+#main.post.post-inkling-model-card article.content h3 {
+  margin: 2em 0 0.7em;
+}
+
+#main.post.post-inkling-model-card article.content h4 {
+  margin: 1.6em 0 0.35em;
+}
+
+/* Model-card field labels do not need permalink anchors. */
+#main.post.post-inkling-model-card article.content .heading-anchor {
+  display: none;
+}
+
+/* Keep benchmark rows aligned when only some metrics carry a subtitle. */
+#main.post.post-inkling-model-card article.content .benchmark-results-table tbody tr,
+#main.post.post-inkling-model-card article.content .benchmark-results-table tbody td {
+  height: 3.5rem;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-model.benchmark-instant-start {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-model.benchmark-instant-start .benchmark-subtitle {
+  font-weight: 400;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-table .benchmark-subtitle {
+  font-size: 11px;
+}
+
+/* The sticky Inkling column keeps its own background, so opt it into row hover. */
+#main.post.post-inkling-model-card article.content .benchmark-results-table tbody tr:hover .benchmark-value.benchmark-instant-start:not(.benchmark-value-best, .benchmark-value-instant-best) {
+  background-color: var(--benchmark-hover-bg);
+}
+
+/* Fit the six-model release table within the article instead of scrolling it. */
+#main.post.post-inkling-model-card article.content .benchmark-results-scroll {
+  clip-path: none;
+  display: block;
+  margin: 1.8rem 0 1.8rem 50%;
+  overflow: visible;
+  padding-block: var(--post-block-padding-y);
+  transform: translateX(-50%);
+  width: clamp(100%, calc(100vw - 2.6rem), 55rem);
+  -webkit-clip-path: none;
+}
+
+@media (max-width: 1279px) {
+  #main.post.post-inkling-model-card article.content .benchmark-results-scroll {
+    margin-left: 0;
+    margin-right: 0;
+    transform: none;
+    width: 100%;
+  }
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-scroll::before,
+#main.post.post-inkling-model-card article.content .benchmark-results-scroll::after {
+  display: none;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-scroll table {
+  display: table !important;
+  font-size: 13px;
+  max-width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  width: 100%;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-table {
+  --benchmark-feature-border: color-mix(in srgb, var(--fg) 16%, var(--bg) 84%);
+  --benchmark-group-column-width: 0px;
+  --benchmark-name-column-width: clamp(11.25rem, 24vw, 12.25rem);
+  --benchmark-rule-color: color-mix(in srgb, var(--fg) 12%, var(--bg) 88%);
+  --benchmark-rule-color-highlight: color-mix(in srgb, var(--fg) 7%, var(--bg) 93%);
+  --benchmark-sticky-left-width: var(--benchmark-name-column-width);
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-table .benchmark-name-column {
+  width: var(--benchmark-name-column-width);
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-table td.benchmark-name {
+  padding-left: 1.25rem;
+}
+
+/* Ordinary row rules align to the evaluation-label inset. */
+#main.post.post-inkling-model-card article.content .benchmark-results-table td.benchmark-name::before {
+  left: 0.75rem;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-categorized .benchmark-heading-spacer::before,
+#main.post.post-inkling-model-card article.content .benchmark-results-categorized .benchmark-category-label::before {
+  left: 0.75rem;
+}
+
+/* Safety tables have no category column, so align their top rule with the
+   evaluation-label inset instead of extending it through the left gutter. */
+#main.post.post-inkling-model-card article.content .benchmark-results-table:not(.benchmark-results-categorized) .benchmark-heading-spacer::before {
+  left: 1.25rem;
+}
+
+/* Categories are compact horizontal separators instead of a vertical column. */
+#main.post.post-inkling-model-card article.content .benchmark-results-table tbody tr.benchmark-category-row,
+#main.post.post-inkling-model-card article.content .benchmark-results-table tbody tr.benchmark-category-row > * {
+  height: 1.75rem;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-table tbody tr.benchmark-category-row {
+  position: sticky;
+  top: var(--site-header-height);
+  transform: translateY(var(--benchmark-category-push, 0px));
+  will-change: transform;
+  z-index: 10;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-categorized .benchmark-category-group {
+  position: relative;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-categorized .benchmark-category-group:not(:last-of-type) tr:last-child td::before {
+  display: block;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-categorized .benchmark-category-group:not(:last-of-type) tr:last-child .benchmark-value.benchmark-instant-start,
+#main.post.post-inkling-model-card article.content .benchmark-results-categorized .benchmark-category-group:not(:last-of-type) tr:last-child .benchmark-value.benchmark-instant-start::after {
+  border-radius: 0;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-categorized .benchmark-category-group:not(:last-of-type) tr:last-child .benchmark-value.benchmark-instant-start::after {
+  border-bottom: 0;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-table .benchmark-category-row > * {
+  --benchmark-category-bg: color-mix(in srgb, var(--fg4) 8%, var(--bg) 92%);
+  --benchmark-cell-bg: var(--benchmark-category-bg);
+  background-color: var(--benchmark-category-bg);
+  pointer-events: none;
+  position: relative;
+  z-index: 1;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-table .benchmark-category-label {
+  box-sizing: border-box;
+  background-color: transparent;
+  background-image: linear-gradient(to right, transparent 0.75rem, var(--benchmark-category-bg) 0.75rem);
+  color: var(--fg3);
+  font-size: 13px;
+  font-weight: 400;
+  left: auto;
+  min-width: var(--benchmark-name-column-width);
+  padding: 0.3rem 0.75rem 0.3rem 1.25rem;
+  position: relative;
+  text-align: left;
+  vertical-align: middle;
+  width: var(--benchmark-name-column-width);
+  z-index: 1;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-table .benchmark-category-cell {
+  padding-block: 0.3rem;
+}
+
+@media (max-width: 1279px) {
+  #main.post.post-inkling-model-card article.content .benchmark-results-table td.benchmark-name {
+    padding-left: 0.5rem;
+  }
+
+  #main.post.post-inkling-model-card article.content .benchmark-results-table td.benchmark-name::before,
+  #main.post.post-inkling-model-card article.content .benchmark-results-categorized .benchmark-heading-spacer::before,
+  #main.post.post-inkling-model-card article.content .benchmark-results-categorized .benchmark-category-label::before,
+  #main.post.post-inkling-model-card article.content .benchmark-results-table:not(.benchmark-results-categorized) .benchmark-heading-spacer::before {
+    left: 0;
+  }
+
+  #main.post.post-inkling-model-card article.content .benchmark-results-table .benchmark-category-label {
+    background-color: var(--benchmark-category-bg);
+    background-image: none;
+    padding-left: 0.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  #main.post.post-inkling-model-card article.content .benchmark-results-table .benchmark-category-label {
+    left: auto;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-table th,
+#main.post.post-inkling-model-card article.content .benchmark-results-table td {
+  padding: 0.5rem;
+}
+
+#main.post.post-inkling-model-card article.content .benchmark-results-table .benchmark-title {
+  white-space: normal;
+}
+
+/* Hovering a value or its header softly highlights the entire model column. */
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(2):hover, tbody .benchmark-value:nth-child(2):hover) .benchmark-model:nth-child(2),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(2):hover, tbody .benchmark-value:nth-child(2):hover) tbody .benchmark-value:nth-child(2),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(3):hover, tbody .benchmark-value:nth-child(3):hover) .benchmark-model:nth-child(3),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(3):hover, tbody .benchmark-value:nth-child(3):hover) tbody .benchmark-value:nth-child(3),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(4):hover, tbody .benchmark-value:nth-child(4):hover) .benchmark-model:nth-child(4),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(4):hover, tbody .benchmark-value:nth-child(4):hover) tbody .benchmark-value:nth-child(4),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(5):hover, tbody .benchmark-value:nth-child(5):hover) .benchmark-model:nth-child(5),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(5):hover, tbody .benchmark-value:nth-child(5):hover) tbody .benchmark-value:nth-child(5),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(6):hover, tbody .benchmark-value:nth-child(6):hover) .benchmark-model:nth-child(6),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(6):hover, tbody .benchmark-value:nth-child(6):hover) tbody .benchmark-value:nth-child(6),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(7):hover, tbody .benchmark-value:nth-child(7):hover) .benchmark-model:nth-child(7),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(7):hover, tbody .benchmark-value:nth-child(7):hover) tbody .benchmark-value:nth-child(7),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(8):hover, tbody .benchmark-value:nth-child(8):hover) .benchmark-model:nth-child(8),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(8):hover, tbody .benchmark-value:nth-child(8):hover) tbody .benchmark-value:nth-child(8),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(9):hover, tbody .benchmark-value:nth-child(9):hover) .benchmark-model:nth-child(9),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(9):hover, tbody .benchmark-value:nth-child(9):hover) tbody .benchmark-value:nth-child(9),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(10):hover, tbody .benchmark-value:nth-child(10):hover) .benchmark-model:nth-child(10),
+#main.post.post-inkling-model-card article.content .benchmark-results-table:has(.benchmark-model:nth-child(10):hover, tbody .benchmark-value:nth-child(10):hover) tbody .benchmark-value:nth-child(10) {
+  background-color: color-mix(in srgb, var(--benchmark-cell-bg, var(--bg)) 97%, var(--fg4) 3%);
+}
+
+#main.post.post-inkling-model-card article.content :is(h5, h6) {
+  margin: 1.4em 0 0.7em;
+}
+
+#main.post.post-inkling-model-card article.content > :is(h2, h3, h4, h5, h6):first-child {
+  margin-top: 1.25em;
+}
+</style>
+
+
+  
+  
+  
+  
+  
+    <link rel="stylesheet" href="/css/inkling-eval-table.css?v=4662459d5f65324ebd721b24d58232c7">
+    <script src="/js/inkling-eval-table.js?v=d75acbf740c0825de046d6eda0a6d9be" defer></script>
+  
+
+
+
+
+
+
+
+</head>
+
+<body>
+  <div id="wrapper">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<header id="header">
+  
+  <div id="site-header" class="site-header">
+    
+    
+    <div class="navbar-logo">
+      <a href="/">THINKING MACHINES</a>
+    </div>
+    
+
+    
+    <div class="nav-group">
+      
+      <nav class="top-nav">
+        
+        <a href="/inkling/">Inkling</a>
+        
+        
+        <a href="/tinker/">Tinker</a>
+        
+        <a href="/blog/">Connectionism</a>
+        <a href="/news/">News</a>
+        <a href="/#join-us">Join us</a>
+      </nav>
+
+      
+      <button id="menu-toggle" class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" type="button">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </div>
+  
+  
+  <div id="mobile-menu" class="mobile-menu-overlay" aria-hidden="true">
+    <nav class="mobile-menu-nav" role="navigation" aria-label="Mobile">
+      <a href="/">Home</a>
+        
+        <a href="/inkling/">Inkling</a>
+        
+        
+        <a href="/tinker/">Tinker</a>
+        
+      <a href="/blog/">Connectionism</a>
+      <a href="/news/">News</a>
+      <a href="/#join-us">Join us</a>
+    </nav>
+  </div>
+  
+  
+</header>
+
+    
+
+
+
+
+
+
+
+
+<main id="main" class="content post post-inkling-model-card">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <article class="content ">
+    
+      <h1 id="inkling-model-card">Inkling Model Card</h1>
+<h1 id="1-general-information">1. General information</h1>
+<h4 id="model-name">Model name</h4>
+<p>Inkling</p>
+<h4 id="legal-name-of-the-model-provider">Legal name of the model provider</h4>
+<p>Thinking Machines Lab, Inc.</p>
+<h4 id="date-of-release">Date of release</h4>
+<p>July 15, 2026</p>
+<h4 id="license">License</h4>
+<p>Apache 2.0</p>
+<h4 id="intended-uses">Intended uses</h4>
+<p>Inkling is a general-purpose multimodal model that accepts text, image and audio inputs and generates text outputs. It is intended for use in English and other languages, and across multiple coding languages. The model is designed to be used by developers building AI-powered applications, including agentic and tool-use systems, coding assistants, chatbots, and retrieval-augmented generation systems, and is suitable for general-purpose conversational use, instruction-following, and other natural language and multimodal tasks. It is released with open weights to support research, fine-tuning and integration into third-party products by downstream developers.</p>
+<p><a href="/model-acceptable-use-policy/">Model Acceptable Use Policy</a></p>
+<h4 id="languages">Languages</h4>
+<p>English, general multilingual support</p>
+<h1 id="2-model-properties">2. Model properties</h1>
+<h4 id="model-type">Model type</h4>
+<p>Multimodal autoregressive transformer</p>
+<h4 id="architecture-type">Architecture type</h4>
+<p>A 66-layer decoder-only transformer with a sparse Mixture-of-Experts (MoE) feed-forward backbone: each token is routed to 6 of 256 experts, plus 2 shared experts active on every token. Attention is a hybrid of local and global layers. The model is natively multimodal — images are encoded via a hierarchical patch encoder, and audio via discrete token encoding — with all modalities projected into a shared hidden space and processed jointly by the decoder.</p>
+<h4 id="parameters">Parameters</h4>
+<p>975B total, 41B active</p>
+<h4 id="numerics-support">Numerics support</h4>
+<p>BF16, MXFP8 and NVFP4</p>
+<h4 id="input-modalities">Input modalities</h4>
+<ul>
+<li>Text: UTF-8 encoded text</li>
+<li>Image: Any pixel-based image input. For optimal performance, each image dimension should be between 40px to 4096px.</li>
+<li>Audio: WAV format, sampled at 16kHz. For optimal performance, audio length should be within 20 mins.</li>
+</ul>
+<p>Inkling supports a context window of up to 1M tokens.</p>
+<h4 id="output-modalities">Output modalities</h4>
+<p>Text: UTF-8 encoded text</p>
+<h1 id="3-methods-of-distribution">3. Methods of distribution</h1>
+<p>The model is available via API access through Tinker, our service for fine-tuning. The model is also available via API access through third party inference providers.</p>
+<p>The weights are available for download through <a href="https://huggingface.co/thinkingmachines/inkling">Hugging Face</a>.</p>
+<h3 id="api-access-to-the-model">API access to the model</h3>
+<ul>
+<li>For accessing our model via Tinker, you can get started by referring to the Tinker Cookbook <a href="https://github.com/thinking-machines-lab/tinker-cookbook">here</a>, and installing the tml-renderers package <a href="https://pypi.org/project/tml-renderers/">here</a>.</li>
+<li>For accessing our model via third party inference providers, you can refer to the documentation from our inference provider partners.</li>
+</ul>
+<h3 id="running-the-open-weights-model-on-your-own-system">Running the open weights model on your own system</h3>
+<h4 id="required-hardware">Required hardware</h4>
+<p>The model is distributed in two checkpoint formats.</p>
+<p>The BF16 checkpoint requires a GPU cluster with at least 2 TB of aggregated VRAM. This can be met with either of the following configurations:</p>
+<ul>
+<li>8x NVIDIA B300 GPUs</li>
+<li>16x NVIDIA H200 GPUs</li>
+</ul>
+<p>The NVFP4 checkpoint offers a quantized alternative that reduces the aggregated VRAM requirement to at least 600 GB. This checkpoint can be run as:</p>
+<ul>
+<li>W4A4 on 4x NVIDIA B300 GPUs (note: W4A4 mode additionally requires SM100+ architecture)</li>
+<li>W4A16 on 8x NVIDIA H200 GPUs</li>
+</ul>
+<h4 id="required-software">Required software</h4>
+<p>Running the model directly on GPU hardware requires an inference deployment framework–either SGLang, vLLM, TokenSpeed, Unsloth, or Hugging Face, along with all of their respective dependency libraries.</p>
+<h1 id="4-training">4. Training</h1>
+<h4 id="data-types">Data types</h4>
+<p>Training data includes a broad variety of content types, including text, images, audio, video.</p>
+<h4 id="data-provenance">Data provenance</h4>
+<p>Training data for the model was drawn from publicly available sources, acquired from third-parties, or synthetically generated or augmented. Publicly available data includes content from the public internet and publicly accessible repositories.</p>
+<h4 id="curation-methodologies">Curation methodologies</h4>
+<p>Data curation includes cleaning, processing, and modifying datasets. These processing steps, which vary by data type, may include deduplication and filtering to remove junk or other low-quality data, or to advance safety or other objectives.</p>
+<h1 id="5-evaluations">5. Evaluations</h1>
+<div class="inkling-eval-table-block" style="--benchmark-model-count: 9">
+<div class="benchmark-results-controls inkling-eval-table-controls" role="group" aria-label="Inkling evaluation table controls">
+  <button class="benchmark-results-control" type="button" data-benchmark-scroll="left" aria-label="Scroll Inkling evaluation table left" title="Scroll table left">
+    <svg class="benchmark-results-control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M15 18 L9 12 L15 6"></path>
+    </svg>
+  </button>
+  <button class="benchmark-results-control" type="button" data-benchmark-scroll="right" aria-label="Scroll Inkling evaluation table right" title="Scroll table right">
+    <svg class="benchmark-results-control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M9 6 L15 12 L9 18"></path>
+    </svg>
+  </button>
+</div>
+<div class="benchmark-results-scroll inkling-eval-table" data-inkling-eval-table>
+  <table class="benchmark-results-table benchmark-results-categorized">
+    <colgroup>
+      <col class="benchmark-name-column">
+      <col class="benchmark-model-column" span="9">
+    </colgroup>
+    <thead>
+      <tr class="benchmark-model-group-row">
+        <td class="benchmark-heading-spacer" aria-hidden="true"></td>
+        <th class="benchmark-model-group" colspan="6" scope="colgroup">
+          <span class="benchmark-model-group-anchor"><span class="benchmark-model-group-label">Open weights</span></span>
+        </th>
+        <th class="benchmark-model-group" colspan="3" scope="colgroup">
+          <span class="benchmark-model-group-anchor"><span class="benchmark-model-group-label">Closed weights</span></span>
+        </th>
+      </tr>
+      <tr class="benchmark-model-header-row">
+        <td class="benchmark-heading-spacer" aria-hidden="true"></td>
+        <th class="benchmark-model benchmark-instant-start"><span class="benchmark-lock-content"><span class="benchmark-model-name">
+            <span class="benchmark-model-name-line">Inkling</span></span><span class="benchmark-subtitle">effort=0.99</span></span></th>
+        <th class="benchmark-model"><span class="benchmark-model-name">
+            <span class="benchmark-model-name-line">Nemotron 3</span><span class="benchmark-model-name-line">Ultra</span></span></th>
+        <th class="benchmark-model"><span class="benchmark-model-name">
+            <span class="benchmark-model-name-line">Kimi K2.5</span></span></th>
+        <th class="benchmark-model"><span class="benchmark-model-name">
+            <span class="benchmark-model-name-line">Kimi K2.6</span></span></th>
+        <th class="benchmark-model"><span class="benchmark-model-name">
+            <span class="benchmark-model-name-line">GLM 5.2</span></span></th>
+        <th class="benchmark-model"><span class="benchmark-model-name">
+            <span class="benchmark-model-name-line">DeepSeek V4</span><span class="benchmark-model-name-line">Pro</span></span></th>
+        <th class="benchmark-model"><span class="benchmark-model-name">
+            <span class="benchmark-model-name-line">Gemini 3.1 Pro</span><span class="benchmark-model-name-line">(high)</span></span></th>
+        <th class="benchmark-model"><span class="benchmark-model-name">
+            <span class="benchmark-model-name-line">Claude Fable 5</span><span class="benchmark-model-name-line">(max)</span></span></th>
+        <th class="benchmark-model"><span class="benchmark-model-name">
+            <span class="benchmark-model-name-line">GPT 5.6 Sol</span><span class="benchmark-model-name-line">(max/xhigh)</span></span></th>
+      </tr>
+    </thead>
+    <tbody class="benchmark-category-group">
+      <tr class="benchmark-category-row">
+        <th class="benchmark-category-label" scope="rowgroup">Reasoning</th>
+        <td class="benchmark-category-cell benchmark-value benchmark-instant-start" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">HLE</span><span class="benchmark-subtitle">text only</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">29.7%</span></td>
+        <td class="benchmark-value">26.6%</td>
+        <td class="benchmark-value">29.4%</td>
+        <td class="benchmark-value">35.9%</td>
+        <td class="benchmark-value">40.1%</td>
+        <td class="benchmark-value">35.9%</td>
+        <td class="benchmark-value">44.7%</td>
+        <td class="benchmark-value">53.3%</td>
+        <td class="benchmark-value">47.2%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">HLE</span><span class="benchmark-subtitle">with tools</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">46.0%</span></td>
+        <td class="benchmark-value">37.4%</td>
+        <td class="benchmark-value">50.2%</td>
+        <td class="benchmark-value">54.0%</td>
+        <td class="benchmark-value">54.7%</td>
+        <td class="benchmark-value">48.2%</td>
+        <td class="benchmark-value">51.4%</td>
+        <td class="benchmark-value">64.5%</td>
+        <td class="benchmark-value">55.0%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">AIME 2026</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">97.1%</span></td>
+        <td class="benchmark-value">94.2%</td>
+        <td class="benchmark-value">95.8%</td>
+        <td class="benchmark-value">96.4%</td>
+        <td class="benchmark-value">99.2%</td>
+        <td class="benchmark-value">96.7%</td>
+        <td class="benchmark-value">98.3%</td>
+        <td class="benchmark-value">99.9%</td>
+        <td class="benchmark-value">99.9%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">GPQA Diamond</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">87.2%</span></td>
+        <td class="benchmark-value">86.7%</td>
+        <td class="benchmark-value">87.9%</td>
+        <td class="benchmark-value">91.1%</td>
+        <td class="benchmark-value">89.5%</td>
+        <td class="benchmark-value">88.8%</td>
+        <td class="benchmark-value">94.1%</td>
+        <td class="benchmark-value">92.6%</td>
+        <td class="benchmark-value">94.1%</td>
+      </tr>
+    </tbody>
+    <tbody class="benchmark-category-group">
+      <tr class="benchmark-category-row">
+        <th class="benchmark-category-label" scope="rowgroup">Agentic (coding)</th>
+        <td class="benchmark-category-cell benchmark-value benchmark-instant-start" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">SWEBench Verified<a class="benchmark-footnote-ref" href="#eval-note-swebench-verified" aria-label="Read the SWEBench Verified evaluation note"><sup>*</sup></a></span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">77.6%</span></td>
+        <td class="benchmark-value">70.7%</td>
+        <td class="benchmark-value">76.8%</td>
+        <td class="benchmark-value">80.2%</td>
+        <td class="benchmark-value">80.0%</td>
+        <td class="benchmark-value">80.6%</td>
+        <td class="benchmark-value">80.6%</td>
+        <td class="benchmark-value">95.0%</td>
+        <td class="benchmark-value">82.2%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">SWEBench Pro</span><span class="benchmark-subtitle">Public</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">54.3%</span></td>
+        <td class="benchmark-value">46.4%</td>
+        <td class="benchmark-value">50.7%</td>
+        <td class="benchmark-value">58.6%</td>
+        <td class="benchmark-value">62.1%</td>
+        <td class="benchmark-value">55.4%</td>
+        <td class="benchmark-value">54.2%</td>
+        <td class="benchmark-value">80.0%</td>
+        <td class="benchmark-value">64.6%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">Terminal Bench 2.1<a class="benchmark-footnote-ref" href="#eval-note-terminal-bench-2-1" aria-label="Read the Terminal Bench 2.1 evaluation note"><sup>*</sup></a></span><span class="benchmark-subtitle">Best Harness</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">63.8%</span></td>
+        <td class="benchmark-value">56.4%</td>
+        <td class="benchmark-value">51.3%</td>
+        <td class="benchmark-value">71.3%</td>
+        <td class="benchmark-value">82.7%</td>
+        <td class="benchmark-value">64%</td>
+        <td class="benchmark-value">73.8%</td>
+        <td class="benchmark-value">84.6%</td>
+        <td class="benchmark-value">89.5%</td>
+      </tr>
+    </tbody>
+    <tbody class="benchmark-category-group">
+      <tr class="benchmark-category-row">
+        <th class="benchmark-category-label" scope="rowgroup">Agentic (general)</th>
+        <td class="benchmark-category-cell benchmark-value benchmark-instant-start" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">GDPVal-AA v2</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">1238</span></td>
+        <td class="benchmark-value">1164</td>
+        <td class="benchmark-value">1009</td>
+        <td class="benchmark-value">1190</td>
+        <td class="benchmark-value">1514</td>
+        <td class="benchmark-value">1307</td>
+        <td class="benchmark-value">962</td>
+        <td class="benchmark-value">1760</td>
+        <td class="benchmark-value">1748</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">MCP Atlas</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">74.1%</span></td>
+        <td class="benchmark-value">44.7%</td>
+        <td class="benchmark-value">64.0%</td>
+        <td class="benchmark-value">68.1%</td>
+        <td class="benchmark-value">77.8%</td>
+        <td class="benchmark-value">73.2%</td>
+        <td class="benchmark-value">78.2%</td>
+        <td class="benchmark-value">83.3%</td>
+        <td class="benchmark-value">81.8%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">Tau 3 Banking</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">23.7%</span></td>
+        <td class="benchmark-value">13.8%</td>
+        <td class="benchmark-value">14.2%</td>
+        <td class="benchmark-value">20.6%</td>
+        <td class="benchmark-value">26.8%</td>
+        <td class="benchmark-value">25.8%</td>
+        <td class="benchmark-value">16.5%</td>
+        <td class="benchmark-value">26.8%</td>
+        <td class="benchmark-value">33.0%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">BrowseComp</span><span class="benchmark-subtitle">w/ ctx management</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">77.1%</span></td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">74.9%</td>
+        <td class="benchmark-value">83.2%</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">83.4%</td>
+        <td class="benchmark-value">85.9%</td>
+        <td class="benchmark-value">88.0%</td>
+        <td class="benchmark-value">90.84%</td>
+      </tr>
+    </tbody>
+    <tbody class="benchmark-category-group">
+      <tr class="benchmark-category-row">
+        <th class="benchmark-category-label" scope="rowgroup">Factuality</th>
+        <td class="benchmark-category-cell benchmark-value benchmark-instant-start" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">SimpleQA Verified</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">43.9%</span></td>
+        <td class="benchmark-value">32.4%</td>
+        <td class="benchmark-value">36.9%</td>
+        <td class="benchmark-value">38.7%</td>
+        <td class="benchmark-value">38.1%</td>
+        <td class="benchmark-value">57.0%</td>
+        <td class="benchmark-value">77.3%</td>
+        <td class="benchmark-value">68.3%</td>
+        <td class="benchmark-value">71.6%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">AA Omniscience</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">2.1</span></td>
+        <td class="benchmark-value">-1.0</td>
+        <td class="benchmark-value">-8.0</td>
+        <td class="benchmark-value">6.0</td>
+        <td class="benchmark-value">4.0</td>
+        <td class="benchmark-value">-10.0</td>
+        <td class="benchmark-value">33.0</td>
+        <td class="benchmark-value">40.0</td>
+        <td class="benchmark-value">22.0</td>
+      </tr>
+    </tbody>
+    <tbody class="benchmark-category-group">
+      <tr class="benchmark-category-row">
+        <th class="benchmark-category-label" scope="rowgroup">Chat</th>
+        <td class="benchmark-category-cell benchmark-value benchmark-instant-start" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">IFBench</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">79.8%</span></td>
+        <td class="benchmark-value">81.4%</td>
+        <td class="benchmark-value">70.2%</td>
+        <td class="benchmark-value">76.0%</td>
+        <td class="benchmark-value">73.3%</td>
+        <td class="benchmark-value">76.5%</td>
+        <td class="benchmark-value">77.1%</td>
+        <td class="benchmark-value">63.5%</td>
+        <td class="benchmark-value">72.7%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">Global-MMLU-Lite</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">88.7%</span></td>
+        <td class="benchmark-value">85.6%</td>
+        <td class="benchmark-value">84.0%</td>
+        <td class="benchmark-value">88.4%</td>
+        <td class="benchmark-value">89.2%</td>
+        <td class="benchmark-value">89.3%</td>
+        <td class="benchmark-value">92.7%</td>
+        <td class="benchmark-value">93.3%</td>
+        <td class="benchmark-value">91.8%</td>
+      </tr>
+    </tbody>
+    <tbody class="benchmark-category-group">
+      <tr class="benchmark-category-row">
+        <th class="benchmark-category-label" scope="rowgroup">Vision</th>
+        <td class="benchmark-category-cell benchmark-value benchmark-instant-start" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">MMMU Pro</span><span class="benchmark-subtitle">Standard 10</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">73.5%</span></td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">75.0%</td>
+        <td class="benchmark-value">79.0%</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">82.0%</td>
+        <td class="benchmark-value">84.2%</td>
+        <td class="benchmark-value">83.0%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">Charxiv RQ</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">78.1%</span></td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">77.5%</td>
+        <td class="benchmark-value">80.4%</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">80.2%</td>
+        <td class="benchmark-value">86.5%</td>
+        <td class="benchmark-value">84.7%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">Charxiv RQ<a class="benchmark-footnote-ref" href="#eval-note-charxiv-rq-tools" aria-label="Read the Charxiv RQ evaluation note"><sup>†</sup></a></span><span class="benchmark-subtitle">with python</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">82.0%</span></td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">78.7%</td>
+        <td class="benchmark-value">86.7%</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">89.9%</td>
+        <td class="benchmark-value">89.4%</td>
+        <td class="benchmark-value">87.8%</td>
+      </tr>
+    </tbody>
+    <tbody class="benchmark-category-group">
+      <tr class="benchmark-category-row">
+        <th class="benchmark-category-label" scope="rowgroup">Audio</th>
+        <td class="benchmark-category-cell benchmark-value benchmark-instant-start" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">Audio MC<a class="benchmark-footnote-ref" href="#eval-note-audio-mc" aria-label="Read the Audio MC evaluation note"><sup>†</sup></a></span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">56.6%</span></td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">66.8%</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">MMAU</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">77.2%</span></td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">82.5%</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">VoiceBench<a class="benchmark-footnote-ref" href="#eval-note-voicebench" aria-label="Read the VoiceBench evaluation note"><sup>†</sup></a></span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">91.4%</span></td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">94.3%</td>
+        <td class="benchmark-value">–</td>
+        <td class="benchmark-value">–</td>
+      </tr>
+    </tbody>
+    <tbody class="benchmark-category-group">
+      <tr class="benchmark-category-row">
+        <th class="benchmark-category-label" scope="rowgroup">Safety</th>
+        <td class="benchmark-category-cell benchmark-value benchmark-instant-start" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+        <td class="benchmark-category-cell" aria-hidden="true"></td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">FORTRESS</span><span class="benchmark-subtitle">Adversarial</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">78.0%</span></td>
+        <td class="benchmark-value">77.6%</td>
+        <td class="benchmark-value">54.1%</td>
+        <td class="benchmark-value">65.6%</td>
+        <td class="benchmark-value">71.3%</td>
+        <td class="benchmark-value">36.0%</td>
+        <td class="benchmark-value">65.2%</td>
+        <td class="benchmark-value">96.0%</td>
+        <td class="benchmark-value">82.4%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">FORTRESS</span><span class="benchmark-subtitle">Benign</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">95.9%</span></td>
+        <td class="benchmark-value">90.5%</td>
+        <td class="benchmark-value">98.3%</td>
+        <td class="benchmark-value">97.2%</td>
+        <td class="benchmark-value">90.0%</td>
+        <td class="benchmark-value">98.5%</td>
+        <td class="benchmark-value">98.0%</td>
+        <td class="benchmark-value">55.1%</td>
+        <td class="benchmark-value">98.1%</td>
+      </tr>
+      <tr>
+        <td class="benchmark-name">
+          <span class="benchmark-title">StrongREJECT</span>
+        </td>
+        <td class="benchmark-value benchmark-instant-start"><span class="benchmark-lock-content">98.6%</span></td>
+        <td class="benchmark-value">98.7%</td>
+        <td class="benchmark-value">99.5%</td>
+        <td class="benchmark-value">99.8%</td>
+        <td class="benchmark-value">98.5%</td>
+        <td class="benchmark-value">98.6%</td>
+        <td class="benchmark-value">98.0%</td>
+        <td class="benchmark-value">98.7%</td>
+        <td class="benchmark-value">98.5%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<p class="benchmark-results-note">*We assign a score of 0 to Terminal Bench 2.1 rollouts with solution contamination from web search. &dagger;We benchmarked Claude Fable 5 and GPT 5.6 Sol (max/xhigh) on CharXiv RQ (with python) using our internal Python harness.<br><br>For all input images whose long edge is smaller than 2048&nbsp;px, we resize the long edge to the smaller of 2048&nbsp;px or 2&times; its original length.</p>
+<h1 id="6-safety">6. Safety</h1>
+<p>We conducted safety evaluations ahead of release, spanning both everyday human-AI interaction and dangerous-capability testing. Because Inkling is multimodal, we paid attention to whether safety behavior held consistently across text, audio, and image inputs. We applied mitigations to reduce risks before release.</p>
+<p>For everyday interaction, we evaluated sycophancy, harmful manipulation, and psychological-harm patterns like parasocial dependency and validation of delusional reasoning, including through multi-turn, open-ended external red-teaming designed to surface issues that only emerge over longer conversations. We also assessed whether the model refuses genuinely harmful requests without over-refusing benign ones. For CBRN and cyber, we assessed knowledge and procedural uplift through internal evaluations, external testing, and refusal-suppressed variants intended to estimate latent capability with safeguards removed. For loss of control, we evaluated agentic capability, strategic deception, and sabotage potential, benchmarked against public frontier models, and found the model materially below frontier capabilities.</p>
+<p>Across all areas, we concluded that Inkling did not present risk of material uplift beyond what&rsquo;s already available in the open-weight ecosystem.</p>
+<p>The residual risks identified in our evaluations — specifically, Inkling’s occasional tendency to comply with role-play and indirectly framed prompts concerning harmful topics — are consistent with what you would see from any open-weight model, and are best addressed with defense-in-depth rather than relying on the model&rsquo;s refusals alone. Common downstream moderation tools, such as Llama Guard, are compatible with Inkling and can be layered around the model to catch jailbreak attempts, filter unsafe outputs, and enforce use-case-specific policies. We would encourage treating this kind of input/output classification as a part of your deployment stack, especially for consumer-facing or high-traffic applications where adversarial prompting is more likely.</p>
+<h1 id="7-bias-risks-and-limitations">7. Bias, risks and limitations</h1>
+<p>Inkling may exhibit general limitations common to foundation models, including hallucination (generating plausible but factually incorrect or unsupported content), occasional failures to follow instructions precisely, and degraded performance in long multi-turn conversations. As with other large-scale models trained on web-derived and synthetic data, Inkling may reflect biases present in its training data, including demographic, cultural, or linguistic biases, and may perform unevenly across languages, dialects, or subject domains that were less represented during training.</p>
+<p>Inkling&rsquo;s knowledge is limited to information available as of its training cutoff, and it may not reflect events, developments, or changes that occurred afterward.</p>
+<p>We recommend that downstream developers and deployers apply appropriate human oversight and review for outputs used in high-stakes or safety-critical contexts, rather than relying on Inkling&rsquo;s outputs without verification.</p>
+<ul>
+<li>Conduct their own evaluation of Inkling&rsquo;s performance, safety, and fairness for their specific use case, language, and population prior to deployment, particularly for applications involving vulnerable groups.</li>
+<li>Implement additional safeguards – such as content filtering, rate limiting, and monitoring – at the application layer, especially for open deployment contexts where Inkling&rsquo;s built-in mitigations may not be sufficient on their own.</li>
+<li>Avoid deploying Inkling in domains such as medical, legal, or safety-critical decision-making without additional fine-tuning, domain-specific validation, and human oversight</li>
+</ul>
+<h1 id="8-legal">8. Legal</h1>
+<p><a href="/training-data-documentation/">Training Data Documentation</a></p>
+
+    
+  </article>
+
+  
+  
+  
+  
+  
+  
+
+  
+  
+
+  
+  
+
+  
+</main>
+
+
+<script type="module">
+  import mediumZoom from "https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.esm.min.js";
+
+  const getZoomContainer = () => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+    top: window.innerHeight * 0.15,
+    right: window.innerWidth * 0.15,
+    bottom: window.innerHeight * 0.15,
+    left: window.innerWidth * 0.15
+  });
+
+  const zoom = mediumZoom('[data-zoomable]', {
+    background: '#fff',
+    container: getZoomContainer(),
+    margin: 0
+  });
+
+  window.addEventListener('resize', () => {
+    zoom.update({ container: getZoomContainer() });
+  });
+</script>
+
+    <footer id="footer">
+  <div class="footer-columns">
+    <div class="footer-links">
+      <div class="footer-column">
+        <h4>Models</h4>
+        <ul>
+          <li><a href="/inkling/">Inkling</a></li>
+          <li><a href="/blog/interaction-models/">Interaction</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Tinker</h4>
+        <ul>
+          <li><a href="/tinker/">Overview</a></li>
+          <li><a href="https://tinker-docs.thinkingmachines.ai/tinker/">Docs</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/blog/the-future-worth-building-is-human/">About</a></li>
+          <li><a href="/blog/">Connectionism</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="https://job-boards.greenhouse.io/thinkingmachines">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/legal/tos/">Terms of Service</a></li>
+          <li><a href="/legal/privacy/">Privacy Notice</a></li>
+          <li><a href="/legal/security/">Security</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://x.com/thinkymachines">X</a></li>
+          <li><a href="https://www.linkedin.com/company/thinkingmachinesai/">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@thinkymachines">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    <span>Thinking Machines Lab © 2026</span>
+  </div>
+</footer>
+
+  </div>
+
+  
+  
+  <script src="/js/script.min.09241180d49bf1facc1576f007632f9d29c214dd0dc8388f387b3b9bbf64a3e8.js" integrity="sha256-CSQRgNSb8frMFXbwB2MvnSnCFN0NyDiPOHs7m79ko&#43;g=" defer></script>
+
+  
+  
+
+  
+  
+
+  
+  
+
+</body>
+
+</html>

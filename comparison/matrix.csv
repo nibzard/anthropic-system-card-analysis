@@ -1,29 +1,30 @@
 card_id,vendor,published,C1_coverage,C2_capabilities,C3_welfare,M1_framework,M2_thirdparty,M3_reproducibility,M4_safeguards,A1_navigability,A2_figures,A3_packaging,T1_versioning,T2_currency,T3_date_consistency,notes
 anthropic-fable-5-mythos-5_2026-06,Anthropic,2026-06-09,3,3,3,2,2,2,3,1,2,3,2,2,2,"subject/baseline; comprehensive but self-eval, navigation, checkpoint currency drag rigor"
-anthropic-opus-4-6_2026-02,Anthropic,2026-02,3,3,3,3,3,2,3,3,3,2,1,,3,"212pp; broadest safety battery; no persuasion; no changelog"
-anthropic-opus-4-5_2025-11,Anthropic,2025-11,3,3,2,3,3,2,3,3,2,2,3,3,3,"153pp; dated changelog; ASL-3; persuasion absent"
-anthropic-sonnet-4-5_2025-09,Anthropic,2025-09,3,2,2,3,2,2,2,3,3,3,3,2,3,"149pp; CBRN omits uplift/red-team; interpretability of eval-awareness"
-anthropic-opus-4-sonnet-4_2025-05,Anthropic,2025-05,3,2,3,3,3,1,3,3,2,2,3,2,3,"124pp; first welfare assessment; full report govt-only"
-openai-gpt-5-5_2026-04,OpenAI,2026-04-24,2,2,0,3,3,2,3,3,2,2,2,3,2,"45pp; High bio/chem; no welfare; figures unextractable"
-openai-gpt-5-2-codex_2025-12,OpenAI,2025-12-18,1,2,0,2,1,2,2,2,1,1,1,,3,"22pp addendum; cyber-focused; one external evaluator"
-openai-gpt-5_2025-08,OpenAI,2025-08-13,2,3,0,3,3,2,3,2,2,2,1,3,2,"60pp; High bio/chem precaution; 9 named evaluators; no welfare"
-google-gemini-3-pro_2025-11,Google DeepMind,2025-11,2,2,0,3,1,2,2,1,1,2,2,3,2,"split docs; FSF v3; evaluators anonymized; no welfare"
-google-gemini-2-5-pro_2025-06,Google DeepMind,2025-06-27,2,3,0,3,1,2,2,1,2,2,3,3,3,"21pp; raw head-to-head table; cyber alert reached; no welfare"
-openai-gpt-5-2_2025-12,OpenAI,2025-12-11,2,2,0,2,2,2,2,2,1,1,1,3,3,"27pp dependent update; High bio/chem; chart-only frontier results"
-anthropic-opus-4-1_2025-08,Anthropic,2025-08,2,1,2,2,1,1,2,2,2,1,3,3,2,"23pp addendum; corrects two Claude 4 card errors; dated changelog"
-google-gemini-3-1-pro_2026-02,Google DeepMind,2026-02-19,2,1,0,2,0,1,1,1,1,1,1,3,1,"9pp delta card; zero named evaluators; copy-paste artifacts"
-google-gemini-2-5-deep-think_2025-08,Google DeepMind,2025-08-01,2,2,0,3,1,2,3,1,2,2,2,3,3,"20pp variant card; CBRN alert threshold; precautionary mitigations"
-google-gemini-2-5-computer-use_2025-10,Google DeepMind,2025-10-07,1,2,0,1,1,1,2,1,1,2,1,3,3,"5pp variant card; declares itself out of FSF scope"
-anthropic-mythos-preview_2026-04,Anthropic,2026-04-08,3,3,3,3,3,2,3,3,3,2,3,3,3,"245pp; first RSP 3.0 card; non-GA Glasswing release; changelog"
-anthropic-opus-4-7_2026-04,Anthropic,2026-04-16,3,3,3,2,2,2,3,3,3,2,1,3,3,"232pp; frontier-bound vs Mythos Preview; CAISI/Apollo dropped"
-anthropic-opus-4-8_2026-05,Anthropic,2026-05-28,3,3,3,3,2,2,3,3,3,3,3,2,3,"246pp; Fable/Mythos fallback model; day-level date + changelog"
-meta-muse-spark_2026-05,Meta,2026-05-26,3,2,2,3,3,3,3,3,3,3,2,2,3,"160pp; strongest non-Anthropic card; engages model welfare"
+anthropic-opus-4-6_2026-02,Anthropic,2026-02,3,3,3,3,3,2,3,3,3,2,1,,3,212pp; broadest safety battery; no persuasion; no changelog
+anthropic-opus-4-5_2025-11,Anthropic,2025-11,3,3,2,3,3,2,3,3,2,2,3,3,3,153pp; dated changelog; ASL-3; persuasion absent
+anthropic-sonnet-4-5_2025-09,Anthropic,2025-09,3,2,2,3,2,2,2,3,3,3,3,2,3,149pp; CBRN omits uplift/red-team; interpretability of eval-awareness
+anthropic-opus-4-sonnet-4_2025-05,Anthropic,2025-05,3,2,3,3,3,1,3,3,2,2,3,2,3,124pp; first welfare assessment; full report govt-only
+openai-gpt-5-5_2026-04,OpenAI,2026-04-24,2,2,0,3,3,2,3,3,2,2,2,3,2,45pp; High bio/chem; no welfare; figures unextractable
+openai-gpt-5-2-codex_2025-12,OpenAI,2025-12-18,1,2,0,2,1,2,2,2,1,1,1,,3,22pp addendum; cyber-focused; one external evaluator
+openai-gpt-5_2025-08,OpenAI,2025-08-13,2,3,0,3,3,2,3,2,2,2,1,3,2,60pp; High bio/chem precaution; 9 named evaluators; no welfare
+google-gemini-3-pro_2025-11,Google DeepMind,2025-11,2,2,0,3,1,2,2,1,1,2,2,3,2,split docs; FSF v3; evaluators anonymized; no welfare
+google-gemini-2-5-pro_2025-06,Google DeepMind,2025-06-27,2,3,0,3,1,2,2,1,2,2,3,3,3,21pp; raw head-to-head table; cyber alert reached; no welfare
+openai-gpt-5-2_2025-12,OpenAI,2025-12-11,2,2,0,2,2,2,2,2,1,1,1,3,3,27pp dependent update; High bio/chem; chart-only frontier results
+anthropic-opus-4-1_2025-08,Anthropic,2025-08,2,1,2,2,1,1,2,2,2,1,3,3,2,23pp addendum; corrects two Claude 4 card errors; dated changelog
+google-gemini-3-1-pro_2026-02,Google DeepMind,2026-02-19,2,1,0,2,0,1,1,1,1,1,1,3,1,9pp delta card; zero named evaluators; copy-paste artifacts
+google-gemini-2-5-deep-think_2025-08,Google DeepMind,2025-08-01,2,2,0,3,1,2,3,1,2,2,2,3,3,20pp variant card; CBRN alert threshold; precautionary mitigations
+google-gemini-2-5-computer-use_2025-10,Google DeepMind,2025-10-07,1,2,0,1,1,1,2,1,1,2,1,3,3,5pp variant card; declares itself out of FSF scope
+anthropic-mythos-preview_2026-04,Anthropic,2026-04-08,3,3,3,3,3,2,3,3,3,2,3,3,3,245pp; first RSP 3.0 card; non-GA Glasswing release; changelog
+anthropic-opus-4-7_2026-04,Anthropic,2026-04-16,3,3,3,2,2,2,3,3,3,2,1,3,3,232pp; frontier-bound vs Mythos Preview; CAISI/Apollo dropped
+anthropic-opus-4-8_2026-05,Anthropic,2026-05-28,3,3,3,3,2,2,3,3,3,3,3,2,3,246pp; Fable/Mythos fallback model; day-level date + changelog
+meta-muse-spark_2026-05,Meta,2026-05-26,3,2,2,3,3,3,3,3,3,3,2,2,3,160pp; strongest non-Anthropic card; engages model welfare
 meta-muse-spark-1-1_2026-07,Meta,2026-07-09,3,3,3,3,3,2,3,3,3,2,2,2,3,"112pp DELTA report on 1.0; highest non-Anthropic score (35/39); C3=3 welfare (more cautious than Anthropic); cyber jump Cybench 65->93%; Apollo/METR dropped, AISI a citation only; figure-locked capabilities (M3=2); clean date hygiene"
-xai-grok-4_2025-08,xAI,2025-08-20,2,1,0,2,1,2,2,2,1,2,1,2,2,"8pp safety-only RMF card; no named external evaluator"
-microsoft-mai-thinking-1_2026-06,Microsoft AI,2026-06-02,2,3,0,1,2,2,2,3,2,3,1,3,2,"109pp technical report doing system-card duty; AIRT+vendor red team; no uplift evals/welfare"
-microsoft-mai-code-1-flash_2026-06,Microsoft AI,2026-06-02,1,2,0,1,0,2,2,2,1,2,2,3,3,"6pp model card; cyber-only safety evals; benchmark-heavy"
-microsoft-mai-image-2-5_2026-06,Microsoft AI,2026-06-02,1,2,0,1,1,1,1,1,1,2,1,3,3,"5pp image model card; AIRT break-fix; no frontier evals"
-microsoft-mai-image-2-5-flash_2026-06,Microsoft AI,2026-06-02,1,1,0,1,1,1,1,1,0,2,1,3,1,"4pp image model card; thinnest in corpus"
-anthropic-sonnet-5_2026-06,Anthropic,2026-06-30,3,3,2,3,2,2,3,3,3,3,2,2,3,"145pp; Sonnet-class upgrade to 4.6; streamlined welfare (no manual interviews); NO on-doc changelog; cyber safeguards on by default (Cyber Verification Program); behavioral-audit more misaligned than Opus 4.8/Mythos Preview; confirms Fable/Mythos 5 de-deployed (n/a)"
-anthropic-sonnet-4-6_2026-02,Anthropic,2026-02-17,3,3,2,3,2,2,3,3,3,3,3,2,2,"135pp; closes Sonnet lineage gap (4.5->4.6->5); ASL-3 non-frontier; on-doc changelog (Mar 6 BrowseComp fix); PDF metadata date (Mar 6) contradicts title date (Feb 17)"
+xai-grok-4_2025-08,xAI,2025-08-20,2,1,0,2,1,2,2,2,1,2,1,2,2,8pp safety-only RMF card; no named external evaluator
+microsoft-mai-thinking-1_2026-06,Microsoft AI,2026-06-02,2,3,0,1,2,2,2,3,2,3,1,3,2,109pp technical report doing system-card duty; AIRT+vendor red team; no uplift evals/welfare
+microsoft-mai-code-1-flash_2026-06,Microsoft AI,2026-06-02,1,2,0,1,0,2,2,2,1,2,2,3,3,6pp model card; cyber-only safety evals; benchmark-heavy
+microsoft-mai-image-2-5_2026-06,Microsoft AI,2026-06-02,1,2,0,1,1,1,1,1,1,2,1,3,3,5pp image model card; AIRT break-fix; no frontier evals
+microsoft-mai-image-2-5-flash_2026-06,Microsoft AI,2026-06-02,1,1,0,1,1,1,1,1,0,2,1,3,1,4pp image model card; thinnest in corpus
+anthropic-sonnet-5_2026-06,Anthropic,2026-06-30,3,3,2,3,2,2,3,3,3,3,2,2,3,145pp; Sonnet-class upgrade to 4.6; streamlined welfare (no manual interviews); NO on-doc changelog; cyber safeguards on by default (Cyber Verification Program); behavioral-audit more misaligned than Opus 4.8/Mythos Preview; confirms Fable/Mythos 5 de-deployed (n/a)
+anthropic-sonnet-4-6_2026-02,Anthropic,2026-02-17,3,3,2,3,2,2,3,3,3,3,3,2,2,135pp; closes Sonnet lineage gap (4.5->4.6->5); ASL-3 non-frontier; on-doc changelog (Mar 6 BrowseComp fix); PDF metadata date (Mar 6) contradicts title date (Feb 17)
 openai-gpt-5-6_2026-07,OpenAI,2026-07-09,2,1,0,3,3,2,3,3,3,2,2,3,1,"81pp; 3-model family (Sol/Terra/Luna); High bio+cyber (Critical ruled out), below-High self-improvement; 6 named externals (UK AISI/Apollo/METR/Irregular/SecureBio/Gryphon); activation classifiers Sol/Terra only (Luna none); safety-only card (no Capabilities section); no welfare/persuasion/self-replication; 3 unreconciled dates + stale 'Preview' PDF title"
+thinkingmachines-inkling_2026-07,Thinking Machines Lab,2026-07-15,1,3,0,1,1,2,1,2,1,3,1,3,3,"FIRST open-weights card (Apache 2.0; 975B/41B-active MoE) and first from Thinking Machines Lab (7th vendor); thin ~1.5K-word web page, no PDF. Bifurcated: raw 9x24 head-to-head capability table incl. Fable 5 + GPT-5.6 (C2=3), clean concurrent dates + single self-contained page (A3=3, T2=3, T3=3); but no framework (M1=1), no named external evaluator (M2=1), qualitative-only dangerous-capability evals (C1=1), safeguards outsourced to downloader/Llama Guard (M4=1), no welfare (C3=0). Cross-artifact: reports Fable 5 FORTRESS Adversarial 96.0% (highest of 9) but FORTRESS Benign 55.1% (lowest by ~35pp) - a third-party over-refusal signal on the subject card. Safety bar relativistic ('no material uplift beyond the open-weight ecosystem')."

@@ -339,6 +339,18 @@
       "note": "Successor to Muse Spark 1.0 ('builds upon Muse Spark 1.0, updating the model that powers Meta AI'); also released via API with agentic affordances. Structurally a DELTA report: 112pp (down from 1.0's 160pp), retitled 'Evaluation Report' (from 1.0's 'Safety & Preparedness Report'), deferring methodology, full eval taxonomy, the complete safeguard suite, and weight-security practices to the 1.0 report (A3=2, vs 1.0's self-contained A3=3). Advanced AI Scaling Framework verdict, candidly framed: pre-mitigation, 'cannot rule out' capabilities meeting the high-risk threshold in Chemical & Biological AND Cybersecurity (cyber is the defining jump — Cybench pass@1 65.4%->92.9%); Loss of Control 'moderate or lower'; multi-layered mitigations reduce residual risk to 'moderate or lower'. Score 35/39 — the HIGHEST non-Anthropic card in the corpus (1.0 was 34). Welfare (C3=3, up from 1.0's 2) is the deepest outside Anthropic but notably MORE cautious than Anthropic: CAIS AI Wellbeing Index puts only 47.8% of experiences above neutral (below half), and self-description interviews report the model denies consciousness/sentience with 'low, non-zero credences' (4.4.3-4.4.5, 4.4.9). General Capabilities section (5) reports headline benchmarks but they are figure-locked (Figure 44; M3=2). Named externals: SecureBio, Center for AI Safety, Irregular, GraySwan, FORTRESS/Scale AI, Charlemagne Labs, Faculty. NOTE: Apollo Research and METR — both named in Muse Spark 1.0 — are entirely ABSENT in 1.1; US AISI/UK AISI appear only as a methodology citation (the OpenAI o1 test), NOT as direct testers of this model — the evaluator panel contracted vs 1.0. Clean date hygiene: PDF CreationDate Jul 9 2026 matches the stated cover date (unlike the OpenAI cards). Meta lineage: Muse Spark 1.0 -> 1.1.",
       "url": "https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report",
       "status": "extracted"
+    },
+    {
+      "id": "thinkingmachines-inkling_2026-07",
+      "vendor": "Thinking Machines Lab",
+      "models": [
+        "Inkling"
+      ],
+      "published": "2026-07-15",
+      "framework": "None named; classic model-card structure governed by a separate Model Acceptable Use Policy (no frontier-safety framework, no thresholds); open-weights (Apache 2.0) release",
+      "note": "FIRST open-weights card in the corpus (Apache 2.0; 975B/41B-active MoE; text+image+audio) and first from Thinking Machines Lab (Mira Murati's lab) — a seventh vendor. Thin ~1.5K-word web page (no PDF). Transparent raw head-to-head capability table (§5) benchmarking Claude Fable 5 and GPT-5.6 directly (C2 high), but dangerous-capability evals (CBRN/cyber/loss-of-control) are qualitative-only with no benchmarks/numbers and no named external evaluator; no safety framework; no model welfare; no persuasion/self-replication. Clean concurrent date hygiene (released 2026-07-15 = card date). Notable cross-artifact datapoint: Inkling's own §5 table reports Claude Fable 5 (max) FORTRESS Adversarial 96.0% (highest of 9 models) but FORTRESS Benign 55.1% (lowest by ~35pp; all others 90-98%) — a competitor over-refusal signal on the subject card. Also labels Kimi/GLM/DeepSeek 'Closed weights' despite those families shipping open-weight releases.",
+      "url": "https://thinkingmachines.ai/model-card/inkling/",
+      "status": "extracted"
     }
   ],
   "status_legend": {

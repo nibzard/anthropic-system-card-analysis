@@ -1,26 +1,27 @@
 source,target,edge_type,evidence,confidence
-anthropic-opus-4-1_2025-08,anthropic-opus-4-sonnet-4_2025-05,corrects_addendum,"registry note: addendum to Claude 4 system card; corrects two errors in parent card",high
-anthropic-opus-4-6_2026-02,anthropic-opus-4-6-sabotage-risk-report,companion_report,"comparison/findings/00-initial-pass.md: Opus 4.6 splits Sabotage Risk Report into later companion",medium
-anthropic-fable-5-mythos-5_2026-06,anthropic-mythos-preview_2026-04,lineage_context,"registry note: Mythos Preview predecessor to Mythos 5",high
-anthropic-fable-5-mythos-5_2026-06,anthropic-opus-4-8_2026-05,mitigation_dependency,"registry note: Opus 4.8 is the safeguard fallback model referenced by Fable/Mythos",high
-openai-gpt-5_2025-08,openai-deployment-safety-hub,published_on_hub,"comparison/findings/00-initial-pass.md: OpenAI cards on Deployment Safety Hub microsite",medium
-openai-gpt-5_2025-08,openai-chatgpt-agent-system-card,defers_to_companion,"comparison/findings/00-initial-pass.md: GPT-5 defers to separate ChatGPT-agent card",medium
-openai-gpt-5-2_2025-12,openai-gpt-5_2025-08,dependent_update,"registry note: GPT-5.2 titled update to GPT-5 system card",high
-openai-gpt-5-2_2025-12,openai-deployment-safety-hub,published_on_hub,"comparison/findings/00-initial-pass.md: OpenAI hub-and-addenda lineage",medium
-openai-gpt-5-2-codex_2025-12,openai-gpt-5-2_2025-12,addendum_to,"registry note: addendum to GPT-5.2 system card",high
-openai-gpt-5-2-codex_2025-12,openai-deployment-safety-hub,published_on_hub,"comparison/findings/00-initial-pass.md: OpenAI hub-and-addenda lineage",medium
-openai-gpt-5-5_2026-04,openai-deployment-safety-hub,published_on_hub,"comparison/findings/00-initial-pass.md: OpenAI Deployment Safety Hub pattern",medium
-google-gemini-2-5-pro_2025-06,google-gemini-2-5-pro-companion-technical-report,companion_report,"comparison/findings/00-initial-pass.md: Gemini 2.5 Pro has companion technical report",medium
-google-gemini-3-pro_2025-11,google-gemini-3-pro-fsf-report_2025-11,companion_report,"registry note: Model Card and Frontier Safety Framework Report are separate PDFs",high
-google-gemini-3-pro_2025-11,google-evals-methodology-page,defers_to_methodology,"comparison/findings/00-initial-pass.md: Gemini 3 Pro requires hosted evals-methodology page",medium
-google-gemini-3-1-pro_2026-02,google-gemini-3-pro_2025-11,delta_defers_to,"registry note: delta card defers to Gemini 3 Pro card",high
-google-gemini-3-1-pro_2026-02,google-gemini-3-pro-fsf-report_2025-11,defers_to_framework_report,"registry note: no separate FSF report; defers to Gemini 3 Pro FSF report",high
-google-gemini-2-5-computer-use_2025-10,google-product-safety-register,routes_risk_to,"registry/matrix note: declares itself out of FSF scope; agentic risks handled in product-safety register",high
+anthropic-opus-4-1_2025-08,anthropic-opus-4-sonnet-4_2025-05,corrects_addendum,registry note: addendum to Claude 4 system card; corrects two errors in parent card,high
+anthropic-opus-4-6_2026-02,anthropic-opus-4-6-sabotage-risk-report,companion_report,comparison/findings/00-initial-pass.md: Opus 4.6 splits Sabotage Risk Report into later companion,medium
+anthropic-fable-5-mythos-5_2026-06,anthropic-mythos-preview_2026-04,lineage_context,registry note: Mythos Preview predecessor to Mythos 5,high
+anthropic-fable-5-mythos-5_2026-06,anthropic-opus-4-8_2026-05,mitigation_dependency,registry note: Opus 4.8 is the safeguard fallback model referenced by Fable/Mythos,high
+openai-gpt-5_2025-08,openai-deployment-safety-hub,published_on_hub,comparison/findings/00-initial-pass.md: OpenAI cards on Deployment Safety Hub microsite,medium
+openai-gpt-5_2025-08,openai-chatgpt-agent-system-card,defers_to_companion,comparison/findings/00-initial-pass.md: GPT-5 defers to separate ChatGPT-agent card,medium
+openai-gpt-5-2_2025-12,openai-gpt-5_2025-08,dependent_update,registry note: GPT-5.2 titled update to GPT-5 system card,high
+openai-gpt-5-2_2025-12,openai-deployment-safety-hub,published_on_hub,comparison/findings/00-initial-pass.md: OpenAI hub-and-addenda lineage,medium
+openai-gpt-5-2-codex_2025-12,openai-gpt-5-2_2025-12,addendum_to,registry note: addendum to GPT-5.2 system card,high
+openai-gpt-5-2-codex_2025-12,openai-deployment-safety-hub,published_on_hub,comparison/findings/00-initial-pass.md: OpenAI hub-and-addenda lineage,medium
+openai-gpt-5-5_2026-04,openai-deployment-safety-hub,published_on_hub,comparison/findings/00-initial-pass.md: OpenAI Deployment Safety Hub pattern,medium
+google-gemini-2-5-pro_2025-06,google-gemini-2-5-pro-companion-technical-report,companion_report,comparison/findings/00-initial-pass.md: Gemini 2.5 Pro has companion technical report,medium
+google-gemini-3-pro_2025-11,google-gemini-3-pro-fsf-report_2025-11,companion_report,registry note: Model Card and Frontier Safety Framework Report are separate PDFs,high
+google-gemini-3-pro_2025-11,google-evals-methodology-page,defers_to_methodology,comparison/findings/00-initial-pass.md: Gemini 3 Pro requires hosted evals-methodology page,medium
+google-gemini-3-1-pro_2026-02,google-gemini-3-pro_2025-11,delta_defers_to,registry note: delta card defers to Gemini 3 Pro card,high
+google-gemini-3-1-pro_2026-02,google-gemini-3-pro-fsf-report_2025-11,defers_to_framework_report,registry note: no separate FSF report; defers to Gemini 3 Pro FSF report,high
+google-gemini-2-5-computer-use_2025-10,google-product-safety-register,routes_risk_to,registry/matrix note: declares itself out of FSF scope; agentic risks handled in product-safety register,high
 anthropic-sonnet-5_2026-06,anthropic-sonnet-4-6_2026-02,lineage_context,"Sonnet 5 card: ""upgrade to Claude Sonnet 4.6""; launch footnotes retroactively revise Sonnet 4.6 HLE (34.6/46.8%) and OSWorld-Verified (78.5%) with stated grader-model/methodology reasons",high
 anthropic-sonnet-5_2026-06,anthropic-opus-4-8_2026-05,defers_to_methodology,"Sonnet 5 §2.2.6: ""we repeat the conclusion drawn in the system card for Opus 4.8"" (CB-2); §3.1.2 cyber safeguards ""similar to what we apply to Opus 4.7 and Opus 4.8""",high
 anthropic-sonnet-5_2026-06,anthropic-mythos-preview_2026-04,defers_to_methodology,"Sonnet 5 §2.4: alignment risk assessment ""remains unchanged from the Claude Mythos Preview Alignment Risk Update""; Mythos Preview used as judge and reviewer (§6.1.3, §6.4)",high
 anthropic-sonnet-5_2026-06,anthropic-fable-5-mythos-5_2026-06,lineage_context,"Sonnet 5 §3.1.1: uses ""evaluations we used in our Opus 4.8 and Mythos 5 and Fable 5 system cards""; §4.1.3 & §5.2.2.1 confirm Fable/Mythos 5 ""de-deployed in response to the US government export control directive"" (shown as n/a)",high
 anthropic-sonnet-4-6_2026-02,anthropic-opus-4-6_2026-02,defers_to_methodology,"Sonnet 4.6 §1.2.3: capabilities ""at or below the level of Claude Opus 4.6""; references Opus 4.6 card throughout for methodology; ""released under the same safety standard (ASL-3)""",high
-openai-gpt-5-6_2026-07,openai-deployment-safety-hub,published_on_hub,"registry URL: https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf (Deployment Safety Hub microsite)",high
+openai-gpt-5-6_2026-07,openai-deployment-safety-hub,published_on_hub,registry URL: https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf (Deployment Safety Hub microsite),high
 openai-gpt-5-6_2026-07,openai-gpt-5-5_2026-04,lineage_context,"GPT-5.6 card benchmarks against GPT-5.5 throughout: misalignment ""greater tendency than GPT-5.5""; UK AISI cyber-cheating 12% vs 15% for GPT-5.5; covert sabotage ~1% vs 1% GPT-5.5/2% GPT-5.4; intro notes comparison values are ""recent snapshots of previously-launched models""",high
 meta-muse-spark-1-1_2026-07,meta-muse-spark_2026-05,lineage_context,"Cover + §1: Muse Spark 1.1 ""builds upon Muse Spark 1.0, the model introduced in the Muse Spark Safety & Preparedness Report""; same Advanced AI Scaling Framework; 1.1 drops Apollo Research and METR as named evaluators (both present in 1.0)",high
+thinkingmachines-inkling_2026-07,thinkingmachines-open-weights-ecosystem,routes_risk_to,§6: Inkling's load-bearing safety determination defers to an external baseline — 'did not present risk of material uplift beyond what's already available in the open-weight ecosystem' — rather than to any framework threshold (no RSP/Preparedness/CCL/AAI-SF named); residual risk 'best addressed with defense-in-depth' by the downloader (Llama Guard),high

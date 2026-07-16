@@ -19,7 +19,8 @@ OUT = ROOT / "comparison" / "stats" / "figures"
 OUT.mkdir(exist_ok=True)
 
 VENDOR_COLOR = {"Anthropic": "#CC785C", "OpenAI": "#10A37F", "Google DeepMind": "#4285F4",
-                "Meta": "#9C27B0", "xAI": "#222222", "Microsoft AI": "#E8A33D"}
+                "Meta": "#9C27B0", "xAI": "#222222", "Microsoft AI": "#E8A33D",
+                "Thinking Machines Lab": "#00838F"}
 
 # Document type: F full, A addendum, V capability-variant, D thin delta
 DOC_TYPE = {
@@ -36,7 +37,7 @@ DOC_TYPE = {
     "anthropic-sonnet-4-6_2026-02": "F", "meta-muse-spark_2026-05": "F",
     "xai-grok-4_2025-08": "F", "microsoft-mai-thinking-1_2026-06": "F",
     "microsoft-mai-code-1-flash_2026-06": "F", "microsoft-mai-image-2-5_2026-06": "F",
-    "microsoft-mai-image-2-5-flash_2026-06": "F",
+    "microsoft-mai-image-2-5-flash_2026-06": "F", "thinkingmachines-inkling_2026-07": "F",
 }
 TYPE_COLOR = {"F": "#4C72B0", "A": "#DD8452", "V": "#55A868", "D": "#C44E52"}
 TYPE_LABEL = {"F": "Full card", "A": "Addendum", "V": "Variant card", "D": "Thin delta"}
@@ -58,6 +59,7 @@ SHORT = {
     "microsoft-mai-code-1-flash_2026-06": "MAI-Code-1-Flash",
     "microsoft-mai-image-2-5_2026-06": "MAI-Image-2.5",
     "microsoft-mai-image-2-5-flash_2026-06": "MAI-Image-2.5-Flash",
+    "thinkingmachines-inkling_2026-07": "Inkling",
 }
 
 

@@ -1,7 +1,7 @@
 # Claude Fable 5 & Claude Mythos 5 - System Card Critical Analysis
 
 Independent review of Anthropic's Claude Fable 5 and Claude Mythos 5 system
-card, benchmarked against a 28-document corpus of frontier-model safety
+card, benchmarked against a 29-document corpus of frontier-model safety
 disclosures. Prepared as a writing sample for Anthropic's the report team,
 External Artifacts role.
 
@@ -44,8 +44,8 @@ External Artifacts role.
 ## What This Demonstrates
 
 - Close reading of a high-stakes technical safety document.
-- Cross-card comparison across Anthropic, OpenAI, Google DeepMind, Meta, xAI, and
-  Microsoft AI.
+- Cross-card comparison across Anthropic, OpenAI, Google DeepMind, Meta, xAI,
+  Microsoft AI, and Thinking Machines Lab.
 - A re-runnable stats pipeline for length, topic, framing, evaluator, and rubric
   analysis.
 - Research-operations controls for launch documents: result provenance, open

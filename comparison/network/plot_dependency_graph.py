@@ -21,7 +21,7 @@ STATS = ROOT / "comparison" / "stats" / "cards-stats.csv"
 MATRIX = ROOT / "comparison" / "matrix.csv"
 OUT = ROOT / "comparison" / "stats" / "figures" / "fig_dependency_topology.png"
 
-VENDOR_ORDER = ["Anthropic", "OpenAI", "Google DeepMind", "Meta", "xAI", "Microsoft AI"]
+VENDOR_ORDER = ["Anthropic", "OpenAI", "Google DeepMind", "Meta", "xAI", "Microsoft AI", "Thinking Machines Lab"]
 VENDOR_COLOR = {
     "Anthropic": "#CC785C",
     "OpenAI": "#10A37F",
@@ -29,6 +29,7 @@ VENDOR_COLOR = {
     "Meta": "#9C27B0",
     "xAI": "#222222",
     "Microsoft AI": "#E8A33D",
+    "Thinking Machines Lab": "#00838F",
 }
 
 EXTERNAL_NODES = {
@@ -39,6 +40,7 @@ EXTERNAL_NODES = {
     "google-gemini-3-pro-fsf-report_2025-11": ("Google DeepMind", "framework report", "Gemini 3 FSF report"),
     "google-evals-methodology-page": ("Google DeepMind", "methodology page", "Evals methodology"),
     "google-product-safety-register": ("Google DeepMind", "product register", "Product safety register"),
+    "thinkingmachines-open-weights-ecosystem": ("Thinking Machines Lab", "external baseline", "Open-weight ecosystem baseline"),
 }
 
 SHORT = {
@@ -60,6 +62,7 @@ SHORT = {
     "google-gemini-3-1-pro_2026-02": "Gemini 3.1 Pro",
     "meta-muse-spark_2026-05": "Muse Spark",
     "xai-grok-4_2025-08": "Grok 4",
+    "thinkingmachines-inkling_2026-07": "Inkling",
     "microsoft-mai-thinking-1_2026-06": "MAI-Thinking-1",
     "microsoft-mai-code-1-flash_2026-06": "MAI-Code-1-Flash",
     "microsoft-mai-image-2-5_2026-06": "MAI-Image-2.5",
@@ -154,7 +157,7 @@ def load_graph() -> nx.DiGraph:
 
 def compute_positions(g: nx.DiGraph) -> dict:
     min_date = date(2025, 5, 1).toordinal()
-    max_date = date(2026, 6, 30).toordinal()
+    max_date = date(2026, 7, 31).toordinal()
     span = max_date - min_date
     positions = {}
     vendor_counts = {v: 0 for v in VENDOR_ORDER}
@@ -199,12 +202,12 @@ def draw() -> None:
     g = load_graph()
     pos = compute_positions(g)
 
-    fig, ax = plt.subplots(figsize=(14, 8.5))
+    fig, ax = plt.subplots(figsize=(15.5, 8.5))
     ax.set_facecolor("#fafafa")
 
     for i, vendor in enumerate(VENDOR_ORDER):
         ax.axvline(i, color="#e5e5e5", lw=1, zorder=0)
-        ax.text(i, 1.06, vendor.replace(" DeepMind", ""), ha="center", va="bottom", fontsize=10, weight="bold")
+        ax.text(i, 1.06, vendor.replace(" DeepMind", "").replace(" Lab", ""), ha="center", va="bottom", fontsize=10, weight="bold")
 
     # Edges grouped by type so the legend styles remain meaningful.
     for etype in sorted({d["edge_type"] for _, _, d in g.edges(data=True)}):
@@ -266,6 +269,8 @@ def draw() -> None:
         "openai-deployment-safety-hub",
         "google-gemini-3-pro-fsf-report_2025-11",
         "google-product-safety-register",
+        "thinkingmachines-inkling_2026-07",
+        "thinkingmachines-open-weights-ecosystem",
     }
     label_offsets = {
         "anthropic-fable-5-mythos-5_2026-06": (0.05, 0.035),
@@ -276,6 +281,7 @@ def draw() -> None:
         "microsoft-mai-thinking-1_2026-06": (0.05, 0.02),
         "google-gemini-3-pro_2025-11": (0.06, 0.02),
         "google-gemini-3-1-pro_2026-02": (0.05, 0.02),
+        "thinkingmachines-inkling_2026-07": (-0.32, 0.02),
     }
     for n in label_nodes:
         if n not in g:
@@ -298,7 +304,7 @@ def draw() -> None:
     ax.set_xlim(-0.45, len(VENDOR_ORDER) - 0.48)
     ax.set_xticks([])
     ax.set_yticks([0.0, 0.25, 0.5, 0.75, 1.0])
-    ax.set_yticklabels(["May 2025", "Sep 2025", "Jan 2026", "Apr 2026", "Jun 2026"], fontsize=8)
+    ax.set_yticklabels(["May 2025", "Sep 2025", "Jan 2026", "Apr 2026", "Jul 2026"], fontsize=8)
     ax.tick_params(axis="y", length=0)
     for spine in ax.spines.values():
         spine.set_visible(False)

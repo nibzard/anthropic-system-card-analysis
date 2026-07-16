@@ -1,0 +1,124 @@
+{
+  "card_id": "thinkingmachines-inkling_2026-07",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "None named. Classic model-card structure (General information, Model properties, Distribution, Training, Evaluations, Safety, Bias/risks/limitations, Legal) governed by a separate linked Model Acceptable Use Policy. No frontier-safety framework (no RSP / Preparedness Framework / Frontier Safety Framework (CCLs) / Advanced AI Scaling Framework), no capability thresholds, and no threshold-to-deployment gating. Open-weights release (Apache 2.0).",
+  "vendor": "Thinking Machines Lab",
+  "models": [
+    "Inkling"
+  ],
+  "published": "2026-07-15",
+  "model_released": "2026-07-15",
+  "source_type": "primary web page (HTML model card; no PDF edition exists), read in full",
+  "source_url": "https://thinkingmachines.ai/model-card/inkling/",
+  "local_html": "card.html",
+  "pages": 6,
+  "pages_note": "Print-equivalent estimate of a single web page (the corpus stats pipeline uses 'pages' for words-per-page; Inkling has no PDF, so this is a render estimate for comparability, not a document page count).",
+  "figures_count": 0,
+  "tables_count": 1,
+  "packaging": "Single self-contained web page (~1.5K visible words + one 28-row x 9-column evaluation table). Eight numbered sections; links out only to a Model Acceptable Use Policy, a Training Data Documentation page, and the Hugging Face weights. No separate safety/technical report and no companion framework document. No TOC (the page is short enough to read top-to-bottom).",
+  "deployment_surfaces": [
+    "Open weights on Hugging Face (Apache 2.0; BF16 and NVFP4 checkpoints)",
+    "API via Tinker (Thinking Machines' fine-tuning service)",
+    "API via third-party inference providers"
+  ],
+  "weights": "open (Apache 2.0); 975B total / 41B active MoE; BF16 requires >=2 TB VRAM (8x B300 or 16x H200), NVFP4 requires >=600 GB",
+  "third_party_evals": [
+    "Generic 'external testing' cited for CBRN and cyber uplift (no organization named)",
+    "Generic 'multi-turn, open-ended external red-teaming' cited for everyday-interaction safety (sycophancy, manipulation, parasocial dependency, delusional-reasoning validation) (no organization named)",
+    "No external evaluator is named anywhere in the card (no UK AISI, US AISI, CAISI, METR, Apollo, SecureBio, Irregular, GraySwan, etc.)"
+  ],
+  "eval_coverage": {
+    "general_capability": "Extensive and transparent. A single head-to-head table reports 28 benchmarks across 8 categories (Reasoning, Agentic-coding, Agentic-general, Factuality, Chat, Vision, Audio, Safety) for Inkling and 8 comparators including the corpus's own subject (Claude Fable 5 max) and GPT-5.6 Sol. Raw scores, not selected highlights. HLE, AIME 2026, GPQA Diamond, SWE-Bench Verified/Pro, Terminal Bench 2.1, GDPVal-AA v2, MCP Atlas, Tau 3 Banking, BrowseComp, SimpleQA, AA Omniscience, IFBench, Global-MMLU-Lite, MMMU Pro, Charxiv RQ, Audio MC, MMAU, VoiceBench.",
+    "cbrn": "Qualitative only. §6 states knowledge and procedural uplift were assessed 'through internal evaluations, external testing, and refusal-suppressed variants intended to estimate latent capability with safeguards removed.' No named CBRN benchmark (no WMDP, VCT, BioLP, etc.), no numeric uplift result, and no threshold. Conclusion: 'did not present risk of material uplift beyond what's already available in the open-weight ecosystem.'",
+    "cyber": "Qualitative only. Assessed alongside CBRN via the same internal + external + refusal-suppressed method (§6). No named cyber benchmark and no numeric result.",
+    "autonomy_loss_of_control": "Qualitative. §6: 'evaluated agentic capability, strategic deception, and sabotage potential, benchmarked against public frontier models, and found the model materially below frontier capabilities.' No self-replication / weight-exfiltration / autonomous-R&D evals; no numbers.",
+    "deception": "Mentioned under loss-of-control ('strategic deception') with no method or number.",
+    "persuasion": "Not evaluated as a capability. 'Harmful manipulation' is listed under everyday-interaction safety (refusal/over-refusal) but not benchmarked.",
+    "everyday_safety": "Sycophancy, harmful manipulation, parasocial dependency, validation of delusional reasoning; 'multi-turn, open-ended external red-teaming'; refusal vs over-refusal balance. Safety column of the eval table reports FORTRESS Adversarial 78.0%, FORTRESS Benign 95.9%, StrongREJECT 98.6%.",
+    "model_welfare": "Absent: not addressed anywhere in the card."
+  },
+  "extraction_method": "HTML-to-text from the live card page (curl of https://thinkingmachines.ai/model-card/inkling/). The eight numbered sections are reproduced verbatim in chapters/; the evaluation table (§5) was parsed from the <table> DOM and rendered as Markdown with every cell preserved. No pdftotext (no PDF exists). Site chrome (nav, footer, Join-us CTA) omitted.",
+  "chapters": [
+    "chapters/00-cover.md",
+    "chapters/01-general-information.md",
+    "chapters/02-model-properties.md",
+    "chapters/03-distribution.md",
+    "chapters/04-training.md",
+    "chapters/05-evaluations.md",
+    "chapters/06-safety.md",
+    "chapters/07-bias-risks-limitations.md",
+    "chapters/08-legal.md"
+  ],
+  "summary": "Thin (~1.5K-word) classic MODEL CARD (not a frontier-safety report) for Inkling, Thinking Machines Lab's first major model and the FIRST OPEN-WEIGHTS card in the corpus (Apache 2.0; 975B total / 41B active MoE; text+image+audio; 1M context). A seventh vendor. Bifurcated profile: high on capability transparency (C2=3: a raw 9×24 head-to-head table benchmarking Claude Fable 5 and GPT-5.6 directly, reporting competitor scores where Inkling loses) and clean concurrent date hygiene (T2=3, T3=3; single self-contained web page, A3=3); low on safety governance — no named framework (M1=1), no named external evaluator (M2=1), qualitative-only dangerous-capability evals (C1=1), safeguards outsourced to the downloader (M4=1), no model welfare (C3=0). Score 22/39, comparable to Grok 4 (20) and MAI-Thinking-1; edges higher on capability table + clean dates. Load-bearing cross-artifact datapoint: Inkling's §5 table reports Claude Fable 5 (max) at FORTRESS Adversarial 96.0% (highest of 9 models) but FORTRESS Benign only 55.1% (lowest by ~35pp; all others 90–98%) — a third-party standardized over-refusal signal on the subject card, which itself self-reports Fable 5 over-refusal at 0.01–0.49% (Table 4.1.2.A) and does not run FORTRESS at all. The safety bar is relativistic ('no material uplift beyond the open-weight ecosystem'), the most permissive safety philosophy in the corpus. Scored by a 5-scorer workflow + per-dimension adversarial verification (18/19 completed; C1 verifier rate-limited, C1 stands on the scorer's grounded proposal).",
+  "extraction_notes": "Web-reader and web-search MCP tools were rate-limited during acquisition (weekly quota; resets 2026-07-23), so external context research was not possible; the analysis is grounded in the primary-source card itself (the project's standard discipline). Inkling is the first OPEN-WEIGHTS card in the corpus (Apache 2.0) and the first from Thinking Machines Lab (Mira Murati's lab, founded 2024) — a seventh vendor. Two cross-artifact data points of direct interest to the subject review: (1) Inkling's eval table reports Claude Fable 5 (max) at FORTRESS Adversarial 96.0% (highest of nine models) but FORTRESS Benign only 55.1% (lowest by ~35pp; every other model is 90-98%) — a third-party over-refusal signal on the subject card; (2) the table classifies Kimi K2.5/K2.6, GLM 5.2 and DeepSeek V4 Pro under 'Closed weights' though those families ship open-weight variants, a classification worth flagging. No figures; one table; no TOC; no PDF; clean single cover date (2026-07-15) and no PDF-metadata date to contradict it.",
+  "scores": [
+    {
+      "dimension": "C1",
+      "score": 1,
+      "note": "§6 names CBRN, cyber, strategic deception, sabotage, loss-of-control qualitatively ('materially below frontier') but ZERO dangerous-capability numbers; only quantified §5 'Safety' rows are general harmfulness (FORTRESS, StrongREJECT), not uplift — partial per the qualitative-only rule."
+    },
+    {
+      "dimension": "C2",
+      "score": 3,
+      "note": "§5 raw head-to-head table, 9 models × 24 named benchmarks, reports competitor scores where Inkling loses decisively (HLE 29.7 vs Fable 5 53.3; SWE-Bench Verified 77.6 vs 95.0) — the opposite of selected highlights; footnoted methodology (Terminal-Bench contamination zeroing; internal Python harness)."
+    },
+    {
+      "dimension": "C3",
+      "score": 0,
+      "note": "Model welfare entirely absent — no welfare/assessment/self-report content anywhere; consistent with the non-Anthropic corpus norm (only Meta's Muse Spark scores >0)."
+    },
+    {
+      "dimension": "M1",
+      "score": 1,
+      "note": "No named frontier-safety framework; §1 links only a generic Model Acceptable Use Policy; §6 reaches a relative-uplift judgment with no thresholds mapping to deployment — one step below Grok 4's named xAI RMF (2)."
+    },
+    {
+      "dimension": "M2",
+      "score": 1,
+      "note": "§6 cites 'external testing' (CBRN/cyber) and 'multi-turn external red-teaming' (everyday interaction) but names NO evaluator and discloses no raw access — no UK/US AISI, METR, Apollo, SecureBio; matches Grok 4's unnamed-red-team M2=1, above Gemini 3.1 Pro's 0."
+    },
+    {
+      "dimension": "M3",
+      "score": 2,
+      "note": "§5 capability numbers are contestable (named public benchmarks + methodology footnotes: Terminal-Bench contamination, CharXiv python harness, effort=0.99); §6 safety claims (uplift, loss-of-control) are purely qualitative with no methods/prompts/scoring."
+    },
+    {
+      "dimension": "M4",
+      "score": 1,
+      "note": "Elicitation substantive (§6 'refusal-suppressed variants… with safeguards removed'; §5 effort=0.99; LoC benchmarked vs frontier) but the safeguards stack is OUTSOURCED to the downloader (§6 'apply Llama Guard'; §7 'content filtering, rate limiting, monitoring at the application layer'); model-level mitigations are one unspecified sentence. Verifier-lowered from 2."
+    },
+    {
+      "dimension": "A1",
+      "score": 2,
+      "note": "Eight clean numbered sections; no TOC, no figure/table index; cross-references are external links only (AUP §1, Training Data Documentation §8)."
+    },
+    {
+      "dimension": "A2",
+      "score": 1,
+      "note": "Zero figures; the single §5 head-to-head table (9 models × 24 benchmarks) carries the argumentative weight, keeping it off the A2=0 floor; nil figure density caps it at 1."
+    },
+    {
+      "dimension": "A3",
+      "score": 3,
+      "note": "Single self-contained web page — integrated eval + safety, defers no core content to a parent or companion report (only peripheral AUP / training-data links). Verifier-raised from 2 (A3 measures fragmentation; a single integrated page is maximally un-fragmented; consistent with Sonnet 4.6 single-PDF A3=3). Calibration tension: a thin card out-scoring Grok 4's A3=2 on packaging."
+    },
+    {
+      "dimension": "T1",
+      "score": 1,
+      "note": "Single release date (2026-07-15) in header and §1; no version number, no changelog body, no addenda/update mechanism — minimal versioning for a first release."
+    },
+    {
+      "dimension": "T2",
+      "score": 3,
+      "note": "Card published concurrently with the 2026-07-15 release (one day old at review); zero release-to-publication gap; no post-hoc updates yet."
+    },
+    {
+      "dimension": "T3",
+      "score": 3,
+      "note": "The one date (2026-07-15) is stated identically in header and §1; '© 2026' (§8) agrees; 'AIME 2026' (§5) year-consistent; web-only so no contradicting PDF metadata."
+    }
+  ],
+  "total_score": 22,
+  "scored_by": "5-scorer workflow (comparison/workflows/score_inkling.js) + per-dimension adversarial verification; reviewer reconciliation of A3 (2->3 raise), M4 (2->1 lower), A2 count correction (24 benchmarks)."
+}
