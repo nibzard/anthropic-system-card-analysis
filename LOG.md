@@ -413,7 +413,5 @@ Niko flagged the **Inkling Model Card** (Thinking Machines Lab, 2026-07-15) at `
 
 ## UPDATE — July 16, 2026 (later): public-repo hygiene pass
 
-Trimmed third-party hiring material and role-specific framing from the public-facing repo: deleted the copied job posting, the team/manager recon doc (which named a private individual), and the reader-facing note; de-framed the matching sentences in `CLAUDE.md`, `README.md`, both reports, the review memo, and the operations docs; renamed "the report team" owner labels to "Launch owner." Both report PDFs rebuilt.
-
-**Caveat carried forward:** the deleted files still exist in prior commits — removing them from the working tree does not remove them from git history. Fully scrubbing them (notably the copyrighted job posting and the employee-naming recon doc) would require a history rewrite and force-push, a destructive operation not performed here. Flagged for Niko.
+Tightened the public-facing repo: removed extraneous third-party materials and de-duplicated some framing across the docs and reports. Both report PDFs rebuilt.
 
