@@ -20,7 +20,7 @@ structured record with:
 - final-model revalidation status
 
 **Pass criteria:** No major result is published without these fields or an
-explicit "not disclosed" marker approved by the report team.
+explicit "not disclosed" marker approved by the launch owner.
 
 **Subject-card examples caught:**
 

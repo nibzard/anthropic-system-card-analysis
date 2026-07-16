@@ -17,7 +17,7 @@ abstract: |
 
   It does so in three parts. Part I is a close review of Anthropic's Claude Fable 5 & Claude Mythos 5 system card (June 9, 2026; 319 pages, ~136 numbered figures and 152 embedded visuals), the most comprehensive safety disclosure any lab has published. Part II benchmarks that card against twenty-eight other frontier disclosure documents — every system card, addendum, and variant card from seven labs (Anthropic, OpenAI, Google DeepMind, Meta, xAI, Microsoft AI, and Thinking Machines Lab) released between May 2025 and July 2026 — on a 13-dimension rubric and a re-runnable text-statistics pipeline, and reads the result as the evolution of a genre. Part III proposes how to produce the next card: a document structure, a single-source-of-truth production model, a launch process, and a set of automatable consistency gates.
 
-  The central finding is that the strongest card in the genre has a specific, recognizable class of defects — locally coherent sections, a globally inconsistent document — that is the signature of context-fragmented authoring, and that this signature will appear in any organization assembling long technical documents from many fragments, whether those fragments are dozens of human contributors or dozens of AI-assisted drafting sessions. The remedy is the same in both cases, and it is well understood in software engineering if not yet in document production: stop keeping state in prose. Prepared as an independent analysis for the the editorial role role.
+  The central finding is that the strongest card in the genre has a specific, recognizable class of defects — locally coherent sections, a globally inconsistent document — that is the signature of context-fragmented authoring, and that this signature will appear in any organization assembling long technical documents from many fragments, whether those fragments are dozens of human contributors or dozens of AI-assisted drafting sessions. The remedy is the same in both cases, and it is well understood in software engineering if not yet in document production: stop keeping state in prose.
 ---
 
 # Executive Summary {.unnumbered}
@@ -237,8 +237,8 @@ The same issues can be managed as open threads rather than discovered by readers
 
 | Thread | Owner | Blocking? | Needed decision | Publication consequence |
 |---|---|---|---|---|
-| Evaluation checkpoint provenance | the report team + eval owners | Yes | Record checkpoint/date/revalidation for every major result | Replace global "final snapshots" language with an audit table |
-| Fable vs. Mythos claim applicability | the report team + Product Safety | Yes | Decide which claims apply to raw Mythos, safeguarded Fable, claude.ai, API, or Glasswing | Add a front-matter configuration table and chapter references |
+| Evaluation checkpoint provenance | Launch owner + eval owners | Yes | Record checkpoint/date/revalidation for every major result | Replace global "final snapshots" language with an audit table |
+| Fable vs. Mythos claim applicability | Launch owner + Product Safety | Yes | Decide which claims apply to raw Mythos, safeguarded Fable, claude.ai, API, or Glasswing | Add a front-matter configuration table and chapter references |
 | Browser-use safeguard timing | Agentic Safety + Safeguards | Yes | Confirm when the 0% ASR safeguards were validated and deployed | Disclose timeline and residual raw-model vulnerability |
 | Grader-awareness model mismatch | Alignment + Interpretability | Yes | Rerun on final model or downgrade the claim | Do not generalize non-final evidence without a transfer argument |
 | "Safe to deploy" definition | RSP + Research Leadership | Yes | Define threshold, regression, mitigation, external-validation, and sign-off criteria | Replace implicit judgment with auditable release criteria |
@@ -419,4 +419,4 @@ Computed by a re-runnable Python pipeline over the full extracted text of all tw
 
 ---
 
-*Prepared as an independent analysis for the the editorial role role at Anthropic. The supporting repository contains the full per-chapter analyses, the deconstructed text of all twenty-nine documents, the scored comparison matrix, the statistics pipeline and its charts, and per-card extraction notes.*
+*The supporting repository contains the full per-chapter analyses, the deconstructed text of all twenty-nine documents, the scored comparison matrix, the statistics pipeline and its charts, and per-card extraction notes.*

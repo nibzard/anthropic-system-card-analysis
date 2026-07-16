@@ -2,15 +2,12 @@
 
 Independent review of Anthropic's Claude Fable 5 and Claude Mythos 5 system
 card, benchmarked against a 29-document corpus of frontier-model safety
-disclosures. Prepared as a writing sample for Anthropic's the report team,
-External Artifacts role.
+disclosures.
 
 ## Start Here
 
 - `deliverables/full-report.md` - comprehensive report: close review,
   comparative study, and production proposal.
-- `deliverables/research-ops-writing sample-note.md` - one-page guide to what this
-  repo demonstrates for the role.
 - `comparison/operations/README.md` - launch-control artifacts: provenance audit,
   open-threads tracker, configuration matrix, and QA gates.
 - `subject/analysis/system-card-review-memo.md` - core structural review of the
@@ -32,12 +29,11 @@ External Artifacts role.
 │   ├── dimensions.md        13-dimension comparison rubric
 │   ├── matrix.csv           Card x rubric scoring matrix
 │   ├── findings/            Comparative findings writeups
-│   ├── operations/          the report team launch-control artifacts
+│   ├── operations/          Launch-control artifacts
 │   └── stats/               Re-runnable text-statistics pipeline and charts
-├── deliverables/            Final report, article, and reader-facing note
+├── deliverables/            Final report, article, and comparison findings
 ├── context/                 External context documents
 ├── registry.json            Source of truth for corpus metadata
-├── job-description.md       Role description used to shape the writing sample
 └── LOG.md                   Master project log
 ```
 
@@ -48,7 +44,7 @@ External Artifacts role.
   Microsoft AI, and Thinking Machines Lab.
 - A re-runnable stats pipeline for length, topic, framing, evaluator, and rubric
   analysis.
-- Research-operations controls for launch documents: result provenance, open
+- Operational controls for launch documents: result provenance, open
   threads, configuration-specific claims, and final QA gates.
 - Editorial judgment aimed at making frontier safety research legible without
   flattening uncertainty.

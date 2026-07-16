@@ -195,9 +195,8 @@ Expanded the project from a single-card review into a comparative study.
 - **Initial pass done**: all 9 corpus cards fetched from primary-source PDFs (pdftotext), scored on the 13-dimension rubric, written to `corpus/<id>/{card.md,metadata.json}`. Cross-card synthesis in `comparison/findings/00-initial-pass.md`; matrix fully populated including the subject row (scored from `subject/analysis/`). Registry statuses → `initial-pass`.
 - **Headline cross-card findings**: model welfare is Anthropic-only (C3: 2–3 vs. 0 everywhere else); persuasion tested as a capability by only 1 of 10 cards (Gemini 3 Pro); OpenAI leads external validation (GPT-5 names 9 evaluators, Google anonymizes); Anthropic's changelog discipline regressed Opus 4.5 → 4.6 → Fable/Mythos; subject card's A1 navigability (1) is the lowest of any Anthropic card.
 - **Deliverables** (in `deliverables/`):
-  - `x-article.md` — long-form X article, constructive-critic tone, no application mention. Audience: Anthropic employees.
-  - `next-card-report.md` + `next-card-report.pdf` (15 pp., pandoc/xelatex) — Part I quality assessment + 10-card benchmark; Part II proposed structure, production process (8-week timeline, roles, open-threads protocol, definition of done), 5 QA gates, 6 eval-portfolio gaps. For the job application.
-- `job-description.md` saved at root; CLAUDE.md notes the writing sample context.
+  - `x-article.md` — long-form X article, constructive-critic tone. Audience: Anthropic employees and the wider safety-disclosure community.
+  - `next-card-report.md` + `next-card-report.pdf` (15 pp., pandoc/xelatex) — Part I quality assessment + 10-card benchmark; Part II proposed structure, production process (8-week timeline, roles, open-threads protocol, definition of done), 5 QA gates, 6 eval-portfolio gaps.
 - Possible next steps: OCR figure-locked benchmark numbers (OpenAI/Google cards); cross-framework normalization table (ASL ↔ Preparedness ↔ CCL); deeper chapter-level extraction of Opus 4.6 / GPT-5.5 / Gemini 3 Pro.
 
 ---
@@ -284,28 +283,27 @@ New findings doc: `comparison/findings/02-export-directive-framing.md`. Analyzes
 
 ---
 
-## UPDATE — June 19, 2026: the report team launch-control artifacts
+## UPDATE — June 19, 2026: launch-control artifacts
 
-Added `comparison/operations/`, a job-description-aligned set of operational artifacts that translate the report's critique into system-card production controls:
+Added `comparison/operations/`, a set of operational artifacts that translate the report's critique into system-card production controls:
 
 - `result-provenance-audit.csv` — 13 major subject-card results with domain, section, result, model/config tested, checkpoint status, evaluator/grader, mitigation, final-revalidation status, publication risk, evidence pointer, and confidence.
 - `open-threads-tracker.md` — reconstructed launch open-threads list for provenance, Fable/Mythos claim applicability, self-harm regression, browser-use prompt-injection fix timing, UK AISI testing status, grader-awareness model mismatch, prefill continuation, repeated methodology boilerplate, fallback risk, child-safety thinking leaks, "safe to deploy" definition, benchmark configuration mapping, evaluation saturation, and cross-artifact statement alignment.
 - `configuration-claims-matrix.md` — Fable 5 vs. Mythos 5 configuration table plus claim-applicability matrix for raw capability, product safeguards, fallback routing, API/claude.ai differences, and benchmark/model switching.
 - `final-document-qa-gates.md` — 10 reusable final-doc gates: result provenance, configuration labeling, regression visibility, external testing status at release, comparative methodology notes, summary/body traceability, terminology consistency, figure/table auditability, open-thread closure, and cross-artifact consistency.
 
-These are intentionally additive and source-grounded; they do not alter the subject text or deliverables. They are meant to show the operating system a the report team owner would run during launch: tracking evidence provenance, closing unresolved threads, enforcing configuration-specific claims, and turning the "state kept in prose" diagnosis into practical QA gates.
+These are intentionally additive and source-grounded; they do not alter the subject text or deliverables. They are meant to show the operating system a launch owner would run during launch: tracking evidence provenance, closing unresolved threads, enforcing configuration-specific claims, and turning the "state kept in prose" diagnosis into practical QA gates.
 
 ---
 
-## UPDATE — June 19, 2026: operations artifacts integrated into application package
+## UPDATE — June 19, 2026: operations artifacts integrated into the report package
 
-Integrated the new the report team artifacts into the reader-facing package:
+Integrated the new operations artifacts into the reader-facing package:
 
 - `deliverables/full-report.md` now has a Part III section, "Operational Artifacts: What Launch Control Looks Like," with compact excerpts from the result-provenance audit and open-threads tracker. The report now shows the bridge from critique to launch-control practice rather than leaving the artifacts only in the repo.
 - `README.md` replaced the stale original layout (`chapters/`, `analysis/`, etc.) with the current `subject/`, `corpus/`, `comparison/`, `comparison/operations/`, and `deliverables/` structure.
-- `deliverables/research-ops-writing sample-note.md` added as a one-page reader-facing guide to what the repository demonstrates: system-card judgment, safety/eval literacy, consistency guarding, launch ownership artifacts, and light tooling.
 
-No source chapters were changed. PDF rebuild still pending if the updated `full-report.md` is used as the submitted artifact.
+No source chapters were changed. PDF rebuild still pending if the updated `full-report.md` is used as the canonical artifact.
 
 ---
 
@@ -410,4 +408,12 @@ Niko flagged the **Inkling Model Card** (Thinking Machines Lab, 2026-07-15) at `
 **Two honest open threads (flagged, not resolved).** (1) Inkling (dated 2026-07-15) ran Fable 5 at effort=max across many benchmarks, though Fable 5 was de-deployed under the US export-control directive in June 2026; Inkling does not state when or through what access channel. (2) The §5 "Open weights" / "Closed weights" legend labels Kimi K2.5/K2.6, GLM 5.2, and DeepSeek V4 Pro as "Closed," though those families ship open-weight releases — a framing artifact (the one table that most serves market positioning rather than safety disclosure), not a safety issue.
 
 **Mechanical resync.** `registry.json` +1 (status `extracted`); `matrix.csv` +1 row; `cards-stats.csv` regenerated over 29 docs; all 5 stats charts + the dependency-topology figure regenerated. **Plotter edits for the 7th vendor + the July date range:** `plot_stats.py` and `plot_dependency_graph.py` both gained `Thinking Machines Lab` (color `#00838F`) in their vendor maps/legends, plus Inkling's short-label and (dep graph) an `EXTERNAL_NODES` entry for the **"Open-weight ecosystem baseline"** that Inkling routes its safety bar to — the first card whose safety case is relativized to an external baseline rather than a framework threshold, and a new `routes_risk_to` edge in `dependency_edges.csv`. The dep graph's `max_date` was extended from 2026-06-30 to 2026-07-31 (the three July cards — GPT-5.6, Muse Spark 1.1, Inkling — previously plotted crammed above the June tick line). **Self-caught bug:** the dep graph derives `doc_type` from registry-note keywords, and my note's "open-weight variants" phrase false-triggered `doc_type="variant"` for Inkling; reworded to "open-weight releases" → correct `doc_type="full"`. Deliverables resynced to 29 docs / 7 vendors: counts (twenty-eight→twenty-nine, six→seven labs), the welfare count (seventeen→eighteen non-Anthropic; fifteen→sixteen score 0 — Inkling joins the score-0 group; both Meta cards still the lone non-Anthropic welfare exceptions), the date window (…June 2026 → …July 2026), Appendix B (provenance + scores) and C tables +1 row each in both reports, the x-article/vendor list in README. **Two new comparison beats woven into all three prose deliverables**, both Inkling-driven: the open-weights pole (externalized safeguard stack) and the FORTRESS over-refusal cross-check (with the prompt-set caveat). Both PDFs rebuilt clean with figures embedded (full-report 44pp, next-card-report 24pp). Verifier-grounded per-card review at `corpus/thinkingmachines-inkling_2026-07/{card.md,metadata.json}`.
+
+---
+
+## UPDATE — July 16, 2026 (later): public-repo hygiene pass
+
+Trimmed third-party hiring material and role-specific framing from the public-facing repo: deleted the copied job posting, the team/manager recon doc (which named a private individual), and the reader-facing note; de-framed the matching sentences in `CLAUDE.md`, `README.md`, both reports, the review memo, and the operations docs; renamed "the report team" owner labels to "Launch owner." Both report PDFs rebuilt.
+
+**Caveat carried forward:** the deleted files still exist in prior commits — removing them from the working tree does not remove them from git history. Fully scrubbing them (notably the copyrighted job posting and the employee-naming recon doc) would require a history rewrite and force-push, a destructive operation not performed here. Flagged for Niko.
 

@@ -1,7 +1,7 @@
 # System Card Operations Artifacts
 
 This folder translates the report's critique into launch-operation artifacts for
-the the editorial role role. The emphasis is accuracy,
+system-card production. The emphasis is accuracy,
 thread closure, and document consistency rather than additional narrative.
 
 ## Files
@@ -26,7 +26,7 @@ For report integration, the strongest sequence is:
 3. Use `configuration-claims-matrix.md` to make the Fable/Mythos split readable
    and to identify where current prose is ambiguous.
 4. Use `final-document-qa-gates.md` as the process-improvement artifact: the
-   checklist a the report team owner could run before publication.
+   checklist a launch owner could run before publication.
 
 The artifacts are intentionally conservative. Rows are grounded in existing
 analysis files and the extracted subject chapters; they should be expanded only

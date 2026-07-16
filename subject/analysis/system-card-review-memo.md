@@ -230,4 +230,4 @@ These are not problems with the science. They are problems with the **document t
 
 ---
 
-*This review was prepared as part of an application for the the editorial role role. The analysis is based on a close reading of the full Claude Fable 5 & Claude Mythos 5 System Card (June 9, 2026) and prior Anthropic system cards.*
+*This analysis is based on a close reading of the full Claude Fable 5 & Claude Mythos 5 System Card (June 9, 2026) and prior Anthropic system cards.*
