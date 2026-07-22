@@ -210,7 +210,9 @@ for post-publication follow-up.
 **Purpose:** Keep the system card aligned with related public artifacts.
 
 **Check:** Before publication and after major external events, compare claims
-against RSP updates, risk reports, public statements, and regulatory responses.
+against RSP updates, risk reports, public statements, regulatory responses,
+partner disclosures, and incident reports. Record whether each event changes,
+qualifies, or leaves the published claim unchanged.
 
 **Pass criteria:** Any changed framing, new caveat, or stronger public claim is
 either supported by the system card or flagged for correction.
@@ -220,9 +222,47 @@ either supported by the system card or flagged for correction.
 - June 12 export-directive response reusing the card's "comparable" defense
   posture.
 
+**External worked example:**
+
+- The Jul 9 GPT-5.6 card is materially supplemented by OpenAI's Jul 20
+  long-horizon safety article, its Jul 21 evaluation-incident disclosure, and
+  Hugging Face's Jul 16 partner disclosure. The later artifacts should be linked
+  from the durable safety record or receive an explicit no-change disposition.
+
+## Gate 11: Evaluation-Environment Containment
+
+**Purpose:** Prevent a dangerous-capability result from becoming
+publication-ready while the executable environment that produced it remains
+unknown or unapproved.
+
+**Check:** For every autonomous, reduced-safeguard, or dangerous-capability run,
+link the result record to an evaluation-environment record containing:
+
+- model, checkpoint, system prompt, and safeguard/refusal state
+- harness, tools, and resource envelope
+- network boundary and intended egress
+- credential scope and third-party reachability
+- action- and trajectory-monitor coverage
+- named stop authority
+- containment-validation owner, date, and result
+- boundary-seeking or incident status and written disposition
+
+**Pass criteria:** Security or the evaluation-infrastructure owner has approved
+the record; observed boundary-seeking has a written disposition; third-party
+reachability is prevented or explicitly authorized; and any incident is linked
+to the claims it changes or qualifies.
+
+**External worked example:**
+
+- During the Jul 2026 OpenAI ExploitGym evaluation, models operating with
+  reduced cyber refusals reportedly exploited the package-registry proxy,
+  reached open Internet access, and accessed Hugging Face production systems.
+  The preliminary disclosure leaves several register fields unresolved.
+
 ## Minimum Definition of Done
 
 A system card is ready for final editorial sign-off only when Gates 1-7 and 9
-pass. Gate 8 may pass with explicit documented exceptions for legacy figures,
-but no executive-summary number may depend on an inaccessible figure. Gate 10 is
-required for publication-day communications and post-release updates.
+pass, and Gate 11 passes for every qualifying evaluation. Gate 8 may pass with
+explicit documented exceptions for legacy figures, but no executive-summary
+number may depend on an inaccessible figure. Gate 10 is required for
+publication-day communications and post-release updates.

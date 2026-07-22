@@ -9,7 +9,11 @@ disclosures.
 - `deliverables/full-report.md` - comprehensive report: close review,
   comparative study, and production proposal.
 - `comparison/operations/README.md` - launch-control artifacts: provenance audit,
-  open-threads tracker, configuration matrix, and QA gates.
+  open-threads tracker, configuration and evaluation-environment registers, and
+  QA gates.
+- `context/2026-07-openai-hugging-face-eval-incident.md` - preliminary
+  post-publication incident context used to extend the reports without changing
+  the scored corpus.
 - `subject/analysis/system-card-review-memo.md` - core structural review of the
   subject card.
 - `LOG.md` - project history and synthesis notes.
@@ -44,8 +48,9 @@ disclosures.
   Microsoft AI, and Thinking Machines Lab.
 - A re-runnable stats pipeline for length, topic, framing, evaluator, and rubric
   analysis.
-- Operational controls for launch documents: result provenance, open
-  threads, configuration-specific claims, and final QA gates.
+- Operational controls for launch documents: result provenance, open threads,
+  configuration-specific claims, evaluation-environment attestations,
+  post-publication incident linkage, and final QA gates.
 - Editorial judgment aimed at making frontier safety research legible without
   flattening uncertainty.
 

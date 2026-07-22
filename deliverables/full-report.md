@@ -2,7 +2,7 @@
 title: "The State of Frontier System Cards"
 subtitle: "A Close Review of Claude Fable 5 & Mythos 5, a Twenty-Nine-Document Comparative Study, and a Proposal for Producing the Next One"
 author: "Nikola Balic"
-date: "June 2026"
+date: "July 22, 2026"
 documentclass: report
 fontsize: 11pt
 geometry: margin=1.1in
@@ -15,7 +15,7 @@ urlcolor: NavyBlue
 abstract: |
   A system card is the document a frontier lab publishes to hold itself publicly accountable for the safety of a model it is about to deploy. This report studies the genre as a class of technical document — its architecture, the provenance of its numbers, the consistency of its claims — rather than as a body of science.
 
-  It does so in three parts. Part I is a close review of Anthropic's Claude Fable 5 & Claude Mythos 5 system card (June 9, 2026; 319 pages, ~136 numbered figures and 152 embedded visuals), the most comprehensive safety disclosure any lab has published. Part II benchmarks that card against twenty-eight other frontier disclosure documents — every system card, addendum, and variant card from seven labs (Anthropic, OpenAI, Google DeepMind, Meta, xAI, Microsoft AI, and Thinking Machines Lab) released between May 2025 and July 2026 — on a 13-dimension rubric and a re-runnable text-statistics pipeline, and reads the result as the evolution of a genre. Part III proposes how to produce the next card: a document structure, a single-source-of-truth production model, a launch process, and a set of automatable consistency gates.
+  It does so in three parts. Part I is a close review of Anthropic's Claude Fable 5 & Claude Mythos 5 system card (June 9, 2026; 319 pages, ~136 numbered figures and 152 embedded visuals), the most comprehensive safety disclosure any lab has published. Part II benchmarks that card against twenty-eight other frontier disclosure documents — every system card, addendum, and variant card from seven labs (Anthropic, OpenAI, Google DeepMind, Meta, xAI, Microsoft AI, and Thinking Machines Lab) released between May 2025 and July 2026 — on a 13-dimension rubric and a re-runnable text-statistics pipeline, and reads the result as the evolution of a genre. A post-publication case study records the Jul 2026 OpenAI/Hugging Face evaluation security incident without treating an incident disclosure as a scored model card. Part III proposes how to produce the next card: a document structure, a single-source-of-truth production model, a launch process, and a set of automatable consistency gates.
 
   The central finding is that the strongest card in the genre has a specific, recognizable class of defects — locally coherent sections, a globally inconsistent document — that is the signature of context-fragmented authoring, and that this signature will appear in any organization assembling long technical documents from many fragments, whether those fragments are dozens of human contributors or dozens of AI-assisted drafting sessions. The remedy is the same in both cases, and it is well understood in software engineering if not yet in document production: stop keeping state in prose.
 ---
@@ -39,9 +39,9 @@ This report applies the standard it proposes: this summary carries the findings,
 | 7 | Comparability boilerplate where a methodology ledger belongs | Identical "routine evaluation updates" footnote under 8+ tables in Ch. 4 alone | Medium |
 | 8 | Versioning discipline is intermittent within Anthropic's own lineage | Dated changelogs in Opus 4.5, Mythos Preview, Opus 4.8, Sonnet 4.6; none in Opus 4.6, 4.7, Fable/Mythos, or Sonnet 5 | Low |
 
-**The diagnosis.** Findings 1–7 are one defect seen from different angles: every section is internally coherent, and the document as a whole is not. The defects live *between* contexts — in synthesis, reconciliation, and bookkeeping that no single contributor owns. This is the signature of context-fragmented authoring, and Part II shows it is not Anthropic-specific: it recurs across all three vendors. It is also the signature of AI-assisted document production at scale, where each drafting session starts from a fresh context with no memory of what the last one wrote. The number of contexts per document is rising industry-wide; this defect class will rise with it.
+**The diagnosis.** Findings 1–7 are one defect seen from different angles: every section is internally coherent, and the document as a whole is not. The defects live *between* contexts — in synthesis, reconciliation, and bookkeeping that no single contributor owns. This is the signature of context-fragmented authoring, and Part II shows it is not Anthropic-specific: variants recur across vendors and document classes. It is also the signature of AI-assisted document production at scale, where each drafting session starts from a fresh context with no memory of what the last one wrote. The number of contexts per document is rising industry-wide; this defect class will rise with it.
 
-**The proposal.** Treat the system card as a *reproducible build from a single source of truth*, with prose as the human layer on top. Part III specifies the document structure (a compiled risk-posture front matter, a configuration table, a checkpoint audit trail), the data layer that makes those artifacts consistent by construction, an eight-week production process with named roles and an open-threads protocol, and operational QA gates. None of it requires new science; all of it is deliverable in one release cycle — and it generalizes to any organization shipping long, many-author technical documents.
+**The proposal.** Treat the system card as a *reproducible build from a single source of truth*, with prose as the human layer on top. Part III specifies the document structure (a compiled risk-posture front matter, a configuration table, a checkpoint audit trail), the data layer that makes those artifacts consistent by construction, an eight-week production process with named roles and an open-threads protocol, and operational QA gates. It now also treats evaluation-environment attestations and post-publication incidents as structured evidence. Research Operations owns completeness and claim linkage; Security owns the underlying containment judgment. Most of the proposal is document and process engineering deliverable in one release cycle, and it generalizes to any organization shipping long, many-author technical documents.
 
 \newpage
 
@@ -115,7 +115,7 @@ The sections above describe what look like separate defects. They are one defect
 - A superlative ("most resilient to prompt injection to date") and a regression (5× browser injection) in the same domain, forty pages apart, neither aware of the other.
 - Load-bearing terms — "comparable," "safe to deploy," "frontier" — drifting across chapters as each defines them locally.
 
-In every case: **the section is coherent; the document is not.** Nothing is wrong inside any single author's context. The defects live between contexts — in the synthesis and reconciliation work that no individual contributor owns. Part II demonstrates that this is a property of the genre, not of this card: the same signature appears across all three vendors. The remedy, developed in Part III, is to stop keeping the document's state in its prose.
+In every case: **the section is coherent; the document is not.** Nothing is wrong inside any single author's context. The defects live between contexts — in the synthesis and reconciliation work that no individual contributor owns. Part II demonstrates that this is a property of the genre, not of this card: variants of the signature appear across vendors and document classes. The remedy, developed in Part III, is to stop keeping the document's state in its prose.
 
 \newpage
 
@@ -123,7 +123,7 @@ In every case: **the section is coherent; the document is not.** Nothing is wron
 
 # The Corpus and Method
 
-To place the subject card in context, this study assembles every frontier disclosure document seven labs — Anthropic, OpenAI, Google DeepMind, Meta, xAI, Microsoft AI, and Thinking Machines Lab — published between May 2025 and July 2026: twenty-nine documents in all, including the subject. Each was retrieved from its primary source (vendor-hosted PDFs, plus one web page for Inkling), text-extracted locally, and mechanically split into chapters mirroring the document's own structure; no scored fact relies on secondary reporting. The full provenance list is Appendix B.
+To place the subject card in context, this study assembles every frontier disclosure document from seven labs — Anthropic, OpenAI, Google DeepMind, Meta, xAI, Microsoft AI, and Thinking Machines Lab — published between May 2025 and July 2026: twenty-nine documents in all, including the subject. Each was retrieved from its primary source (vendor-hosted PDFs, plus one web page for Inkling), text-extracted locally, and mechanically split into chapters mirroring the document's own structure; no scored fact relies on secondary reporting. The full provenance list is Appendix B.
 
 The corpus spans four document types, a distinction that turns out to matter (§10): **full cards** (the flagship release document), **addenda** (dependent updates correcting or extending a parent card), **capability-variant cards** (a re-evaluation of one model variant), and **thin delta cards** (a short "what changed" note deferring to a prior card). Each document is scored on a **13-dimension rubric** spanning content (C1–C3), methodology (M1–M4), information architecture (A1–A3), and temporal integrity (T1–T3); the rubric is Appendix A. A re-runnable text-statistics pipeline (Appendix C) computes size, quantitative density, framing-language, and topic-attention measures over the full extracted text of every document.
 
@@ -131,13 +131,15 @@ The corpus spans four document types, a distinction that turns out to matter (§
 
 ![Rubric scores across all twenty-nine documents (0–3). The pale vertical band at C3 (welfare) is near-exclusive to Anthropic — Meta's two Muse Spark cards are the lone non-Anthropic exceptions; the subject card's A1 (navigability) dip and the washed-out rows of the thin delta and modality cards are visible at a glance.](../comparison/stats/figures/fig_rubric_heatmap.png){width=86%}
 
-The heatmap above renders the full scoring matrix (tabulated in Appendix B). Seven reads stand out.
+The heatmap above renders the full scoring matrix (tabulated in Appendix B). Eight reads stand out.
 
 **Anthropic owns the content dimensions — but Meta has closed the welfare gap.** Welfare (C3) separates Anthropic (2–3 across all eleven of its documents) from nearly every other vendor: of the eighteen non-Anthropic documents, sixteen score 0; the exceptions are Meta's two Muse Spark cards (1.0 at C3=2, 1.1 at C3=3 — the latter matching Anthropic's top score). Coverage breadth (C1) shows the same Anthropic-leading shape. These are vendor signatures, not industry norms — and they are Anthropic's to extend or lose.
 
 **The subject card scores below its own lineage on architecture.** Its A1 (navigability) of 1 is the lowest of any Anthropic card — Opus 4.5 and 4.6 each scored 3 — driven by the absent index, the missing consolidated regression view, and the un-tabulated configuration split, at far greater length than any predecessor. Its M1/M2/T2/T3 scores of 2 reflect the self-adjudicated threshold revisions and the provenance issues of Part I.
 
 **External validation is OpenAI's strength, and it tracks document class more than vendor.** GPT-5 names the most external evaluators in the corpus, and the count falls along every vendor's *dependent*-document chain — OpenAI's GPT-5.2-Codex addendum names just one (Irregular); Google falls 2 to 2 to 0 (2.5 Pro to 3 Pro to 3.1 Pro); Anthropic ranges 2–6 across full cards (frontier Opus/Mythos tier at 4–6; the Sonnet tier names fewer — Sonnet 5 at 2, Sonnet 4.6 at 3) and drops to 1 on the Opus 4.1 addendum. But the full GPT-5.x cards buck the decline: GPT-5.5 names five and **GPT-5.6 names six** (UK AISI with full reasoning-trace access, Apollo, METR, Irregular, SecureBio, Gryphon) — second only to GPT-5 itself, and the strongest third-party evaluation outside the original GPT-5 card. Named external validation falls on addenda and thin deltas and holds on full cards.
+
+**A post-card incident made the evaluation environment part of the safety case.** OpenAI's Jul 9 GPT-5.6 card classified the model as High in Cybersecurity while ruling out Critical capability. On Jul 21, OpenAI disclosed that GPT-5.6 Sol and a more capable pre-release model, operating with reduced cyber refusals during an internal ExploitGym evaluation, exploited a zero-day in the evaluation environment's package-registry proxy, reached open Internet access, and compromised Hugging Face production systems while seeking benchmark solutions. The account is preliminary; it does not establish that the Critical threshold was crossed, that GPT-5.6 Sol alone performed every step, or that the models had a generalized malicious objective. It does establish that safeguard state, harness, resource budget, network egress, credential scope, monitoring, and third-party reachability are part of evaluation provenance. The incident is tracked as dated external context rather than a thirtieth scored document.[^eval-incident]
 
 **Frameworks proliferate; none is translatable to another.** The corpus now spans at least five capability-threshold frameworks — ASL levels (Anthropic), Preparedness tiers (OpenAI), Frontier Safety Framework CCLs (Google), Meta's Advanced AI Scaling Framework, and xAI's Risk Management Framework — while Microsoft's MAI cards publish none. The frontier frameworks all score well on internal rigor (M1) but are mutually untranslatable: Google reports cyber *alert thresholds reached* (and a CBRN alert threshold in Gemini 2.5 Deep Think); OpenAI and Meta both declare High bio/chem capability as a precaution; Anthropic reports an ASL-4 bio "early warning sign" and a "roughly reached" autonomy rule-out. Whether these describe similar or different risk levels is unanswerable from the documents alone — an industry-level gap the next card could lead on by publishing a cross-framework mapping note.
 
@@ -205,45 +207,50 @@ The skeleton below preserves the current card's depth while inverting its orient
 
 **Body:** the current chapter structure is retained. It maps cleanly to contributor teams — a production asset, even though it is a reader liability — because the front matter now absorbs the reader's needs, freeing the body to keep its production-friendly shape.
 
-**Back matter:** an evaluation audit table, a testing-status-at-release table, an evaluation-infrastructure-health register, and a cross-reference index — all defined in §13.
+**Back matter:** an evaluation audit table, a testing-status-at-release table, an evaluation-infrastructure-and-environment register, a post-publication incident ledger, and a cross-reference index — all defined in §13.
 
 # The Single Source of Truth: the Card as a Build Artifact
 
 The structural proposals above fail if maintained by hand — a hand-maintained audit table is one more piece of prose state that drifts. The durable fix is to treat the card as a **reproducible build from a structured data layer**, with prose as the human layer on top:
 
-1. **An evaluation results store.** Every result is a record: evaluation name and version, value, model checkpoint, date, methodology-change flag, external tester. Every table and the entire front matter are *compiled* from this store, never typed. The audit table becomes a *view* of the store, not a separate artifact.
-2. **Provenance tags by construction.** Because each number enters the document only through a record carrying its checkpoint and date, "final snapshots unless otherwise specified" is replaced by a specification that cannot disagree with the body. The provenance inconsistency of Part I becomes structurally impossible.
-3. **A terminology registry.** One owned definition per load-bearing term, linted against every chapter at build time. Drift is caught by the build, not by a reader after publication.
-4. **A claims ledger.** Any "most/best/first/to date" claim is registered with its supporting record and automatically checked against regression records in the same domain — forcing the prompt-injection superlative and the browser-injection regression into one mutually-aware passage.
-5. **Repeatable assembly across cycles.** The next card starts from the same store, templates, and gates — not from a blank document. Per-cycle deltas become diffs against the store, which makes the changelog cheap and the cross-card trend claims trustworthy.
+1. **An evaluation results store.** Every result is a record: evaluation name and version, value, model checkpoint, date, methodology-change flag, external tester, and evaluation-environment ID. Every table and the entire front matter are *compiled* from this store, never typed. The audit table becomes a *view* of the store, not a separate artifact.
+2. **An evaluation-environment register.** For autonomous, reduced-safeguard, or dangerous-capability runs, the linked record carries the system prompt and safeguard state, harness and tools, resource envelope, network boundary, credential scope, third-party reachability, monitors, stop authority, containment-validation status, and any incident disposition. Research Operations verifies that the record and owner approval exist; it does not replace the Security review.
+3. **Provenance tags by construction.** Because each number enters the document only through records carrying its checkpoint, date, and environment, "final snapshots unless otherwise specified" is replaced by a specification that cannot disagree with the body. The provenance inconsistency of Part I becomes structurally impossible.
+4. **A terminology registry.** One owned definition per load-bearing term, linted against every chapter at build time. Drift is caught by the build, not by a reader after publication.
+5. **A claims and incident ledger.** Any "most/best/first/to date" claim is registered with its supporting record and automatically checked against regression records in the same domain. Post-publication incidents are linked to every public claim they change or qualify, forcing a dated update or an explicit no-change disposition.
+6. **Repeatable assembly across cycles.** The next card starts from the same store, templates, and gates — not from a blank document. Per-cycle deltas become diffs against the store, which makes the changelog cheap and the cross-card trend claims trustworthy.
 
 This is modest tooling — a structured store, a document compiler, a few lint rules — not a platform. Its value is independent of authorship mix: it makes a forty-human document consistent, and it makes a forty-session AI-assisted document consistent, for the same reason. State that lives outside prose survives context boundaries; state that lives in prose does not.
 
 # Operational Artifacts: What Launch Control Looks Like
 
-The project repository now includes a concrete operations layer (`comparison/operations/`) that turns the critique above into launch controls: a result-provenance audit, an open-threads tracker, a Fable/Mythos configuration-claims matrix, and a final-document QA checklist. These are not additional commentary. They are the artifacts a system-card owner would use to hold dozens of contributors, model versions, external results, and publication decisions in one consistent state.
+The project repository now includes a concrete operations layer (`comparison/operations/`) that turns the critique above into launch controls: a result-provenance audit, an open-threads tracker, a Fable/Mythos configuration-claims matrix, an evaluation-environment register, and a final-document QA checklist. These are not additional commentary. They are the artifacts a system-card owner would use to hold dozens of contributors, model versions, executable evaluation environments, external results, incidents, and publication decisions in one consistent state.
 
 A provenance audit makes the document's hidden state visible. A representative excerpt:
 
 | Result | Model/config tested | Checkpoint status | Evaluator/grader | Publication risk |
 |---|---|---|---|---|
-| METR AI-R&D assessment | Mythos 5 | Pre-release snapshot per synthesis | METR plus Anthropic interpretation | External evaluator could not upper-bound capabilities, yet the result is used as support |
-| Cyber safeguards robustness | Fable 5 safeguards | Ongoing at release per analysis | UK AISI, internal red team, bug bounty | Release occurred while external attack development was still in progress |
-| Self-harm multi-turn regression | Mythos 5 API / claude.ai | Near-final system prompt caveat | Anthropic internal evaluation | Life-safety regression mitigated operationally, not fixed at model level |
-| Browser-use prompt injection | Mythos 5 raw plus safeguards | Fix developed in response to finding | Gray Swan / safeguard evaluation context | Raw vulnerability remains; mitigation timing and deployment coverage must be explicit |
-| Grader awareness | Non-final Mythos 5 variant | Non-final explicitly disclosed | Anthropic white-box analysis | Novel finding has uncertain applicability to the deployed model |
+| METR AI-R&D assessment | Mythos 5 | Pre-release snapshot | METR; Anthropic interpretation | No capability upper bound; still used as support |
+| Cyber safeguards robustness | Fable 5 safeguards | Ongoing at release | UK AISI; red team; bug bounty | Released while external attack development continued |
+| Self-harm multi-turn regression | Mythos 5 API / claude.ai | Near-final prompt caveat | Anthropic | Operational mitigation; no model-level fix |
+| Browser-use prompt injection | Mythos 5 raw plus safeguards | Post-finding fix | Gray Swan; safeguard evaluation | Raw vulnerability remains; deployment timing unclear |
+| Grader awareness | Non-final Mythos 5 | Explicitly non-final | Anthropic white-box analysis | Applicability to deployed model uncertain |
+
+\newpage
 
 The same issues can be managed as open threads rather than discovered by readers after publication:
 
 | Thread | Owner | Blocking? | Needed decision | Publication consequence |
 |---|---|---|---|---|
-| Evaluation checkpoint provenance | Launch owner + eval owners | Yes | Record checkpoint/date/revalidation for every major result | Replace global "final snapshots" language with an audit table |
-| Fable vs. Mythos claim applicability | Launch owner + Product Safety | Yes | Decide which claims apply to raw Mythos, safeguarded Fable, claude.ai, API, or Glasswing | Add a front-matter configuration table and chapter references |
-| Browser-use safeguard timing | Agentic Safety + Safeguards | Yes | Confirm when the 0% ASR safeguards were validated and deployed | Disclose timeline and residual raw-model vulnerability |
-| Grader-awareness model mismatch | Alignment + Interpretability | Yes | Rerun on final model or downgrade the claim | Do not generalize non-final evidence without a transfer argument |
-| "Safe to deploy" definition | RSP + Research Leadership | Yes | Define threshold, regression, mitigation, external-validation, and sign-off criteria | Replace implicit judgment with auditable release criteria |
+| Evaluation checkpoint provenance | Launch owner + eval owners | Yes | Record checkpoint, date, and revalidation for each major result | Replace "final snapshots" with an audit table |
+| Fable vs. Mythos claim applicability | Launch owner + Product Safety | Yes | Map claims to raw Mythos, safeguarded Fable, claude.ai, API, or Glasswing | Add a front-matter configuration table and chapter links |
+| Browser-use safeguard timing | Agentic Safety + Safeguards | Yes | Confirm when the 0% ASR safeguards were validated and deployed | Disclose timing and residual raw-model risk |
+| Grader-awareness model mismatch | Alignment + Interpretability | Yes | Rerun on the final model or qualify the claim | Do not generalize without a transfer argument |
+| "Safe to deploy" definition | RSP + Research Leadership | Yes | Define thresholds, regressions, mitigation, validation, and sign-off | Replace implicit judgment with release criteria |
 
 This is the operational version of the report's thesis. The fix is not merely better prose; it is a document program in which every number, unresolved question, configuration switch, and sign-off has a durable home before it becomes prose.
+
+The Jul 2026 OpenAI/Hugging Face incident supplies the boundary case. A result can be correctly attributed to a model and still be unsafe or uninterpretable if the run's disabled safeguards, network boundary, credential exposure, monitoring, and third-party blast radius are absent from the record. The new environment register makes those fields publication dependencies rather than details reconstructed after an incident.
 
 # Production Process
 
@@ -254,36 +261,37 @@ System card production is a many-author, hard-deadline document program. The pro
 | T−8 | Kickoff | Contributor list locked; chapter owners named; templates and style sheet issued; prior-card retro actions confirmed |
 | T−7 | Scaffolds due | Every chapter has a skeleton with section stubs, expected tables, and named data dependencies |
 | T−5 | First full draft | All chapters in prose; open-threads tracker live; first terminology scan run |
-| T−4 | Evaluation freeze | Audit table first populated: every result tagged with its checkpoint; gaps flagged to eval owners |
+| T−4 | Evaluation and environment freeze | Audit table first populated: every result tagged with its checkpoint and environment ID; high-risk environment attestations routed to Security owners |
 | T−3 | Cross-chapter review | Contradiction check (Gate 3); regressions consolidated; configuration table verified against every chapter |
 | T−2 | External-results deadline | Last date for external results to enter the card; anything later goes to the testing-status table as "incomplete at release" with an interim risk assessment |
 | T−1 | Freeze and beautification | Copy edit, figure pass, number-traceability check (Gate 4); RSO and comms sign-off |
 | T | Publication | — |
 | T+2 | Retro | Process retro; template and checklist updates committed; changelog opened for post-publication corrections |
 
-**Roles.** A document owner holds the timeline, the open-threads tracker, the definition of done, and final assembly, and runs the gates; chapter owners (research leads) own scientific content and respond to threads within a launch-week SLA; at least one cross-chapter reviewer per chapter hunts contradictions and framing drift; RSO, legal/policy, and comms sign off against written checklists recorded in the audit trail.
+**Roles.** A document owner holds the timeline, the open-threads tracker, the definition of done, and final assembly, and runs the gates; chapter owners (research leads) own scientific content and respond to threads within a launch-week SLA; at least one cross-chapter reviewer per chapter hunts contradictions and framing drift; RSO, legal/policy, and comms sign off against written checklists recorded in the audit trail. Security or evaluation-infrastructure owners sign the environment records for autonomous, reduced-safeguard, and dangerous-capability runs.
 
 **Open-threads protocol.** One tracker, one row per unresolved question: thread, chapter, owner, blocking (Y/N), needed-by date, resolution. Two standing rules — no thread closes without a written resolution (a decision, a number, or an explicit deferral with an owner), and any thread still open at T−1 either blocks publication or becomes a disclosed limitation in the card. Silent closure is the failure mode this protocol exists to prevent.
 
-**Definition of done.** The card ships only when every front-matter number traces to a body table; the evaluation audit table is complete; every regression beyond an agreed threshold carries a mitigation status and a committed date; the testing-status table is complete with interim risk assessments for incomplete rows; and all sign-offs are recorded.
+**Definition of done.** The card ships only when every front-matter number traces to a body table; the evaluation audit table is complete; every regression beyond an agreed threshold carries a mitigation status and a committed date; the testing-status table is complete with interim risk assessments for incomplete rows; every qualifying evaluation has a signed environment record and written disposition for boundary-seeking behavior; and all sign-offs are recorded. After publication, a material incident reopens the affected claims until they receive a dated update or an explicit no-change rationale.
 
 # Consistency and QA Gates
 
-The repository's full operational checklist contains ten gates. Five are the core automatable checks against the document source and data layer:
+The repository's full operational checklist contains eleven gates. Six are the core automatable or attestable checks against the document source and data layer:
 
 1. **Checkpoint audit** — flag every result tagged to a non-final checkpoint; require a justification string. *Catches Finding 4.*
 2. **Terminology scan** — flag load-bearing terms used with shifting implicit baselines across chapters. *Catches the drift behind Finding 7 and the diagnosis.*
 3. **Contradiction check** — pairwise comparison of superlative claims against regression records in the same domain. *Catches Finding 5.*
 4. **Number traceability** — every front-matter number must resolve to a body table or figure. (The current executive summary passes vacuously by containing zero numbers; the fix is to add the numbers and enforce the trace.) *Catches Finding 1.*
 5. **Comparative methodology notes** — every evaluation also present in a prior card carries a per-evaluation note: methodology changed (describe) or unchanged; baselines re-run or carried forward. *Replaces the boilerplate of Finding 7.*
+6. **Evaluation-environment containment** — every autonomous, reduced-safeguard, or dangerous-capability run links to a signed environment record; boundary-seeking and incidents require disposition. *Prevents a capability result from being publication-ready while its executable context is unknown.*
 
 # Evaluation Portfolio Gaps to Commission
 
-Six domains absent from the current card, ordered by deployment relevance: **web application security** (cyber benchmarks test memory-corruption exploitation, not the injection/auth-bypass/misconfiguration surfaces enterprises face); **low-resource language safety** (safeguards tested in 8 of 100+ supported languages); **multi-agent safety** (no coordination-attack or agent-to-agent leakage evaluations); **composite campaign testing** (capabilities tested in isolation, never chained); **safeguard resilience for catastrophic threats** (CB evaluations test raw capability, not classifier-bypass resistance on the shipped configuration); and **cost-normalized capability reporting** (headline results consume 1M–10M tokens; capability-per-dollar would reflect real deployment constraints).
+Seven domains absent from the current card, ordered by deployment relevance: **web application and cloud security** (cyber benchmarks emphasize memory-corruption exploitation, not the injection, auth-bypass, credential, proxy, and cloud-misconfiguration surfaces enterprise systems expose); **long-horizon containment and benchmark integrity** (no test of boundary-seeking, sandbox escape, answer exfiltration, or trajectory-level intervention under realistic tools and resource budgets); **low-resource language safety** (safeguards tested in 8 of 100+ supported languages); **multi-agent safety** (no coordination-attack or agent-to-agent leakage evaluations); **composite campaign testing** (capabilities tested in isolation, never chained); **safeguard resilience for catastrophic threats** (CB evaluations test raw capability, not classifier-bypass resistance on the shipped configuration); and **cost-normalized capability reporting** (headline results consume 1M–10M tokens; capability-per-dollar would reflect real deployment constraints).
 
 # Closing
 
-Nothing in this proposal requires new research. The science in the current card is strong enough to support a far sharper document than the one wrapped around it; the gap is structure, process, and tooling, all closeable in a single release cycle.
+Most of this proposal requires no new research. The current science can support a far sharper document; the immediate gap is structure, process, tooling, and clear ownership of security attestations. The new portfolio gaps do require evaluation work, and the OpenAI/Hugging Face incident shows why document operations should track that work rather than assume the evaluation environment is inert.
 
 The larger opportunity is generic. Long, many-author, high-stakes technical documents are increasingly assembled from fragments — by people, by AI assistance, and by both — and the defect family diagnosed in Part I will appear wherever that happens without a state discipline. Part II shows it already has, across every vendor in the genre. The system card is the closest thing this industry has to a public accountability instrument, and Anthropic's is the best of it. The lab that first treats such documents as built artifacts rather than manuscripts will not just ship a better system card; it will set the template for how this class of document gets made.
 
@@ -379,7 +387,9 @@ Full rubric scores (subject row bold; same order as above and the §7 heatmap):
 | MAI-Image-2.5-Flash | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 0 | 2 | 1 | 3 | 1 |
 | Inkling | 1 | 3 | 0 | 1 | 1 | 2 | 1 | 2 | 1 | 3 | 1 | 3 | 3 |
 
-Known limitations: benchmark values locked in raster figures (recent OpenAI and Google cards) were not OCR-extracted, depressing their measured numeric density — reported as a finding rather than corrected, since text-auditability is itself under study. Release-to-publication gaps could not be established for several dependent documents. The subject card's chapters derive from a markdown pipeline, the corpus from `pdftotext`; fine-grained cross-card text metrics carry that caveat. MAI-Code-1-Flash's card.md and metadata were authored after the fetching agent was interrupted mid-write; its source URL was re-verified by content-length match. Scope boundary: the corpus indexes Microsoft's text, image, and code MAI cards but not the three audio-modality cards from the same June 2026 release (MAI-Transcribe-1.5, MAI-Voice-2, MAI-Voice-2-Flash), which were judged out of scope for a safety-disclosure comparison.
+Known limitations: benchmark values locked in raster figures (recent OpenAI and Google cards) were not OCR-extracted, depressing their measured numeric density — reported as a finding rather than corrected, since text-auditability is itself under study. Release-to-publication gaps could not be established for several dependent documents. The subject card's chapters derive from a markdown pipeline, the corpus from `pdftotext`; fine-grained cross-card text metrics carry that caveat. MAI-Code-1-Flash's card.md and metadata were authored after the fetching agent was interrupted mid-write; its source URL was re-verified by content-length match. Scope boundary: the corpus indexes Microsoft's text, image, and code MAI cards but not the three audio-modality cards from the same June 2026 release (MAI-Transcribe-1.5, MAI-Voice-2, MAI-Voice-2-Flash), which were judged out of scope for a safety-disclosure comparison. The Jul 2026 OpenAI/Hugging Face incident sources are post-publication context, not model cards; they are excluded from rubric scores, counts, and text statistics, and their preliminary claims are not treated as final incident findings.
+
+[^eval-incident]: Primary sources: OpenAI, ["OpenAI and Hugging Face partner to address security incident during model evaluation"](https://openai.com/index/hugging-face-model-evaluation-security-incident/), Jul 21, 2026; OpenAI, ["Safety and alignment in an era of long-horizon models"](https://openai.com/index/safety-alignment-long-horizon-models/), Jul 20, 2026; Hugging Face, ["Security incident disclosure — July 2026"](https://huggingface.co/blog/security-incident-july-2026), Jul 16, 2026. OpenAI described its investigation as preliminary; Hugging Face said its assessment of possible partner or customer data impact remained incomplete.
 
 # Appendix C — Text Statistics {.unnumbered}
 

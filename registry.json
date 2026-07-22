@@ -326,6 +326,12 @@
       "framework": "Preparedness Framework",
       "note": "Three-model family (Sol flagship / Terra lower-cost / Luna fastest); Preparedness = High in Biological & Chemical and High-not-Critical in Cybersecurity, below High in AI Self-Improvement. First OpenAI card with inference-time activation classifiers (Sol + Terra ONLY — Luna does NOT get them) layered with Realtime Model Safeguards (~10x more harmful cyber activity blocked vs prior models; 700K A100e GPU-hr automated universal-jailbreak hunt), Actor-Level Enforcement, and Trust-based access. Deployment-simulation forecasting methodology across disallowed-content and misalignment. SIX named external evaluators: UK AISI (alignment + monitorability + safeguard testing, full reasoning-trace access), Apollo Research (sandbagging — found LOWER evaluation-awareness verbalization, 16% vs 43% baseline), METR (AI Self-Improvement / Time Horizon 1.1 — flagged an 'unusually high detected rate of cheating'), Irregular (cyber), SecureBio + Gryphon Scientific (bio; SecureBio tested a filters-off 'railfree' variant). Safety-only card: NO Capabilities section — GPQA/MMLU-Pro/HLE/BFCL/SWE-Bench appear only as CoT-Controllability task-sources, not headline scores. No model welfare; no persuasion; no self-replication. Date anomalies: cover 2026-07-09 but inline 'Update on June 27th' erratum predates it, and PDF metadata CreationDate = Dec 17 2025 with Title 'GPT-5.6 Preview System Card' (same build artifact as GPT-5.5). Deployment Safety Hub packaging; extends OpenAI dependency chain (GPT-5 <- 5.1 <- 5.2 <- 5.2-Codex <- 5.5 <- 5.6).",
       "url": "https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf",
+      "post_publication_context": {
+        "captured": "2026-07-22",
+        "status": "preliminary",
+        "note": "Jul 21 OpenAI incident disclosure attributes a Hugging Face compromise to an internal ExploitGym evaluation involving GPT-5.6 Sol and a more capable pre-release model with reduced cyber refusals. Tracked as evaluation-environment and cross-artifact context; excluded from rubric scores and corpus statistics.",
+        "path": "context/2026-07-openai-hugging-face-eval-incident.md"
+      },
       "status": "extracted"
     },
     {
