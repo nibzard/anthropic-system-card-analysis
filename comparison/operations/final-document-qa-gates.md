@@ -105,7 +105,7 @@ that fact and records the interim risk-acceptance rationale.
 
 ## Gate 5: Comparative Methodology Notes
 
-**Purpose:** Stop repeated boilerplate from carrying load-bearing comparison
+**Purpose:** Stop repeated boilerplate from carrying consequential comparison
 caveats.
 
 **Check:** Whenever a result is compared to a prior card, require:
@@ -145,7 +145,7 @@ status line per major risk domain and all high-severity regressions.
 
 **Purpose:** Catch terms that drift across chapters.
 
-**Check:** Maintain a controlled glossary for load-bearing terms:
+**Check:** Maintain a controlled glossary for consequential terms:
 
 - safe to deploy
 - comparable

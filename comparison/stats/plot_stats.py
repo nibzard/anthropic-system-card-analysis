@@ -38,6 +38,7 @@ DOC_TYPE = {
     "xai-grok-4_2025-08": "F", "microsoft-mai-thinking-1_2026-06": "F",
     "microsoft-mai-code-1-flash_2026-06": "F", "microsoft-mai-image-2-5_2026-06": "F",
     "microsoft-mai-image-2-5-flash_2026-06": "F", "thinkingmachines-inkling_2026-07": "F",
+    "anthropic-opus-5_2026-07": "F", "anthropic-fable-5-1-mythos-5-1_2026-09": "F",
 }
 TYPE_COLOR = {"F": "#4C72B0", "A": "#DD8452", "V": "#55A868", "D": "#C44E52"}
 TYPE_LABEL = {"F": "Full card", "A": "Addendum", "V": "Variant card", "D": "Thin delta"}
@@ -60,6 +61,7 @@ SHORT = {
     "microsoft-mai-image-2-5_2026-06": "MAI-Image-2.5",
     "microsoft-mai-image-2-5-flash_2026-06": "MAI-Image-2.5-Flash",
     "thinkingmachines-inkling_2026-07": "Inkling",
+    "anthropic-opus-5_2026-07": "Opus 5", "anthropic-fable-5-1-mythos-5-1_2026-09": "Fable/Mythos 5.1",
 }
 
 
@@ -97,8 +99,16 @@ def fig_length(rows):
             ax.scatter(r["_date"], int(r["words"]), s=90 if full else 70, color=color,
                        edgecolor="white" if full else color,
                        facecolor=color if full else "white", linewidth=1.4, zorder=3)
-    texts = [ax.text(mdates.date2num(r["_date"]), int(r["words"]), r["_short"],
-                     fontsize=7.5, color="#222") for r in rows]
+    # Pre-offset labels in the crowded Jul-Sep 2026 cluster so adjustText
+    # does not shove them off-canvas.
+    seed_offsets = {
+        "anthropic-opus-5_2026-07": (12, -26000),
+        "anthropic-fable-5-1-mythos-5-1_2026-09": (-12, 16000),
+        "anthropic-sonnet-5_2026-06": (12, 9000),
+    }
+    texts = [ax.text(mdates.date2num(r["_date"]) + seed_offsets.get(r["card_id"], (0, 0))[0],
+                     int(r["words"]) + seed_offsets.get(r["card_id"], (0, 0))[1],
+                     r["_short"], fontsize=7.5, color="#222") for r in rows]
     ax.set_yscale("log")
     ax.set_ylim(600, 150000)
     ax.set_xlim(mdates.date2num(date(2025, 4, 20)), mdates.date2num(date(2026, 9, 20)))
@@ -107,7 +117,7 @@ def fig_length(rows):
                 expand=(1.35, 1.8), force_text=(0.6, 1.4))
     ax.set_ylabel("Word count (log scale)")
     ax.set_title("Frontier system cards are diverging in length, not converging\n"
-                 "Anthropic scales the monolith (2.5× in 13 months); OpenAI & Google fragment into shorter docs")
+                 "Anthropic peaked at 85K words (Fable 5) then reversed to 50-56K; OpenAI & Google fragment into shorter docs")
     handles = [Patch(color=c, label=v.replace(" DeepMind", "")) for v, c in VENDOR_COLOR.items()]
     handles += [plt.Line2D([0], [0], marker="o", color="gray", markerfacecolor="gray", ls="",
                            label="Full card (line)"),

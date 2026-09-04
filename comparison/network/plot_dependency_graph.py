@@ -50,6 +50,8 @@ SHORT = {
     "anthropic-opus-4-6_2026-02": "Opus 4.6",
     "anthropic-mythos-preview_2026-04": "Mythos Preview",
     "anthropic-opus-4-8_2026-05": "Opus 4.8",
+    "anthropic-opus-5_2026-07": "Opus 5",
+    "anthropic-fable-5-1-mythos-5-1_2026-09": "Fable/Mythos 5.1",
     "anthropic-sonnet-5_2026-06": "Sonnet 5",
     "anthropic-sonnet-4-6_2026-02": "Sonnet 4.6",
     "openai-gpt-5_2025-08": "GPT-5",
@@ -120,8 +122,11 @@ def load_graph() -> nx.DiGraph:
     stats = {r["card_id"]: r for r in csv.DictReader(STATS.open())}
     matrix = {r["card_id"]: r for r in csv.DictReader(MATRIX.open())}
 
+    # "registered" = catalogued but not acquired; no text to plot.
+    acquired = [e for e in registry["corpus"] if e.get("status") != "registered"]
+
     g = nx.DiGraph()
-    for entry in [registry["subject"], *registry["corpus"]]:
+    for entry in [registry["subject"], *acquired]:
         cid = entry["id"]
         g.add_node(
             cid,
@@ -157,7 +162,7 @@ def load_graph() -> nx.DiGraph:
 
 def compute_positions(g: nx.DiGraph) -> dict:
     min_date = date(2025, 5, 1).toordinal()
-    max_date = date(2026, 7, 31).toordinal()
+    max_date = date(2026, 9, 30).toordinal()
     span = max_date - min_date
     positions = {}
     vendor_counts = {v: 0 for v in VENDOR_ORDER}
@@ -257,6 +262,8 @@ def draw() -> None:
         "anthropic-fable-5-mythos-5_2026-06",
         "anthropic-mythos-preview_2026-04",
         "anthropic-opus-4-8_2026-05",
+        "anthropic-opus-5_2026-07",
+        "anthropic-fable-5-1-mythos-5-1_2026-09",
         "anthropic-sonnet-5_2026-06",
         "anthropic-sonnet-4-6_2026-02",
         "openai-gpt-5_2025-08",
@@ -304,7 +311,7 @@ def draw() -> None:
     ax.set_xlim(-0.45, len(VENDOR_ORDER) - 0.48)
     ax.set_xticks([])
     ax.set_yticks([0.0, 0.25, 0.5, 0.75, 1.0])
-    ax.set_yticklabels(["May 2025", "Sep 2025", "Jan 2026", "Apr 2026", "Jul 2026"], fontsize=8)
+    ax.set_yticklabels(["May 2025", "Sep 2025", "Jan 2026", "May 2026", "Sep 2026"], fontsize=8)
     ax.tick_params(axis="y", length=0)
     for spine in ax.spines.values():
         spine.set_visible(False)

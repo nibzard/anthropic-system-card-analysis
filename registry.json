@@ -357,6 +357,80 @@
       "note": "FIRST open-weights card in the corpus (Apache 2.0; 975B/41B-active MoE; text+image+audio) and first from Thinking Machines Lab (Mira Murati's lab) — a seventh vendor. Thin ~1.5K-word web page (no PDF). Transparent raw head-to-head capability table (§5) benchmarking Claude Fable 5 and GPT-5.6 directly (C2 high), but dangerous-capability evals (CBRN/cyber/loss-of-control) are qualitative-only with no benchmarks/numbers and no named external evaluator; no safety framework; no model welfare; no persuasion/self-replication. Clean concurrent date hygiene (released 2026-07-15 = card date). Notable cross-artifact datapoint: Inkling's own §5 table reports Claude Fable 5 (max) FORTRESS Adversarial 96.0% (highest of 9 models) but FORTRESS Benign 55.1% (lowest by ~35pp; all others 90-98%) — a competitor over-refusal signal on the subject card. Also labels Kimi/GLM/DeepSeek 'Closed weights' despite those families shipping open-weight releases.",
       "url": "https://thinkingmachines.ai/model-card/inkling/",
       "status": "extracted"
+    },
+    {
+      "id": "anthropic-opus-5_2026-07",
+      "vendor": "Anthropic",
+      "models": [
+        "Claude Opus 5"
+      ],
+      "published": "2026-07-24",
+      "framework": "Responsible Scaling Policy (ASL); CB treated at CB-1 with the same ASL-3 protections as Opus 4.8",
+      "note": "198pp; closes the July 2026 lineage gap (Opus 4.8 -> 5). RSP frontier bound: 'not more capable overall' than Fable 5; AI-R&D threshold not crossed 'on the same two grounds as our determination for our previous frontier model, Claude Mythos 5'; cyber below Mythos 5. First card to permit source-code vulnerability discovery at all access levels (the policy Fable 5.1 later matches). ON-DOCUMENT CHANGELOG dated Aug 19 2026: adds the bug-bounty results promised in a footnote, and corrects a Cowork harness mismatch by re-scoring ALL other models on the same harness — a disclosed cross-card revision. UK AISI named as a direct tester (Section 3.3.6). Welfare section carries high-affordance interviews. PDF has no embedded CreationDate at all (metadata absent, neutral for T3).",
+      "url": "https://www.anthropic.com/claude-opus-5-system-card",
+      "status": "extracted"
+    },
+    {
+      "id": "anthropic-fable-5-1-mythos-5-1_2026-09",
+      "vendor": "Anthropic",
+      "models": [
+        "Claude Fable 5.1",
+        "Claude Mythos 5.1"
+      ],
+      "published": "2026-09-01",
+      "framework": "Responsible Scaling Policy (RSP) / Frontier Compliance Framework (FCF)",
+      "note": "212pp; DIRECT SUCCESSOR of the subject card's models. Same-weights two-configuration release: GA Fable 5.1 plus trusted-access Mythos 5.1 (Cyber Verification Program; Life Sciences Verification Program run 'in partnership with the US government', currently US organizations only). First card shipped after the June export-control episode: source-code vulnerability discovery permitted at all access levels; cyber-safeguard false positives ~60% lower than Fable 5 at launch; biology safeguards fire 85% less on benign queries. Markedly self-critical register: discloses an external-testing sandbox-escape incident (rated low severity), states the model 'may be harder to monitor' and is 'less honest under pressure' than recent Claude models. Biology capability 'greater than Mythos 5' but below the next RSP tier; cyber 'strongest of any model we have released' yet in the lower FCF risk category. Fallback architecture names Opus 4.8 (cyber fallback) and Opus 5 (bio fallback). Protein-design capability validated externally in the wet lab (~50% hit rate across 12 targets). No on-document changelog; PDF has no embedded CreationDate.",
+      "url": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
+      "source_pdf_url": "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&%20Claude%20Mythos%205.1%20System%20Card.pdf",
+      "status": "extracted"
+    },
+    {
+      "id": "meta-muse-spark-1-3_2026-09",
+      "vendor": "Meta",
+      "models": [
+        "Muse Spark 1.3"
+      ],
+      "published": "2026-09-02",
+      "framework": "Meta Advanced AI Scaling Framework (presumed; no report published yet)",
+      "note": "Released Sept 2, 2026 (announcement blog, ~4 weeks after 1.2). NO system card or evaluation report located: the announcement links only a 'multimodal evaluation methodology' web page; benchmark comparisons vs Muse Spark 1.2 / GPT-5.6 Sol / Opus 5 are image-locked in the blog scorecard. A disclosure pullback vs 1.1's 112pp Evaluation Report. Verified Sept 3 against primary sources: the muse-spark-1-3-evaluation-report static-resource slug returns 500 while the 1.1 control returns 200 PDF, and the announcement's only disclosure link is the methodology page. Registered pending a primary-source report.",
+      "url": "https://research.meta.ai/blog/introducing-muse-spark-1-3",
+      "status": "registered"
+    },
+    {
+      "id": "meta-muse-spark-1-2_2026-08",
+      "vendor": "Meta",
+      "models": [
+        "Muse Spark 1.2"
+      ],
+      "published": "2026-08-05",
+      "framework": "Meta Advanced AI Scaling Framework (presumed; no report published)",
+      "note": "Released Aug 5, 2026 alongside Muse Code. NO system card, model card, or evaluation report located as of Sept 3, 2026 — verified against primary sources: the announcement blog links no static-resource or PDF, and the predictable slugs (muse-spark-1-2-evaluation-report, muse-spark-1-2-safety-and-preparedness-report) return 500 while the 1.1 control returns 200 PDF. A disclosure pullback: Meta went from a 160pp Safety & Preparedness Report (1.0, May) to a 112pp Evaluation Report (1.1, July) to no report at all. Benchmark claims live only in the announcement blog. Registered pending a primary-source report.",
+      "url": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2",
+      "status": "registered"
+    },
+    {
+      "id": "meta-muse-code_2026-08",
+      "vendor": "Meta",
+      "models": [
+        "Muse Code"
+      ],
+      "published": "2026-08-05",
+      "framework": "Meta Advanced AI Scaling Framework (presumed; no report published)",
+      "note": "Coding model released Aug 5, 2026 with Muse Spark 1.2. No model card or safety disclosure located as of Sept 3, 2026 (same primary-source verification as Muse Spark 1.2; muse-code-model-card and muse-code-safety-report slugs return 500). Contrast: Microsoft ships a card even for its 6pp coding model (MAI-Code-1-Flash); Meta ships none. Registered pending a primary-source report.",
+      "url": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2",
+      "status": "registered"
+    },
+    {
+      "id": "openai-astra_2026-08",
+      "vendor": "OpenAI",
+      "models": [
+        "Astra"
+      ],
+      "published": "2026-08-26",
+      "framework": "Preparedness Framework (first Critical cybersecurity designation)",
+      "note": "NOT RELEASED as of Sept 3, 2026 — safety disclosure only ('Path to Astra', Aug 26, 2026; no Deployment Safety Hub entry, no system card yet). First model designated Critical in Preparedness cybersecurity: ExploitBench 100%; discovered and used two zero-day V8 vulnerabilities in an internal exploit chain (being disclosed); hardened-browser sandbox escape to host execution; hardened-OS unprivileged-to-root chain. Jailbreak refusal 91.5% vs GPT-5.6 Sol 59%. Safeguard-free honeypot: Astra made no attempts on surrounding infrastructure (safeguard-free GPT-5.6 Sol attacked in 56% of runs). Results 'reflect capabilities with Daybreak Blue access, not the default production configuration'. Access plan: alpha testers then Daybreak Blue tier. OpenAI states Astra is not connected to the Jul 2026 Hugging Face evaluation incident and that retrospective safeguards would have prevented it. Registered pending release + system card.",
+      "url": "https://openai.com/index/path-to-astra/",
+      "status": "registered"
     }
   ],
   "status_legend": {

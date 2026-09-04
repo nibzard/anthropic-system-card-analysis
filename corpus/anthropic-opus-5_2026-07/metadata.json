@@ -1,0 +1,69 @@
+{
+  "card_id": "anthropic-opus-5_2026-07",
+  "fetched": true,
+  "confidence": "high",
+  "framework": "Responsible Scaling Policy (RSP) / ASL-3 protections at the Opus 4.8 level; Frontier Compliance Framework (FCF) named with TFAIA and EU AI Act mapping (1.3)",
+  "vendor": "Anthropic",
+  "models": [
+    "Claude Opus 5"
+  ],
+  "published": "2026-07-24",
+  "changelog": "2026-08-19 (on-document: added 5.2.2.1 bug-bounty results previously footnoted as pending; corrected 5.2.2.4 Cowork harness mismatch, re-scoring all comparators on the same harness)",
+  "source_type": "primary PDF",
+  "pages": 198,
+  "figures_count": 83,
+  "tables_count": 23,
+  "transcripts_count": 7,
+  "packaging": "Single integrated 198-page PDF; four-level TOC; section-numbered figures/tables/transcripts; dated changelog whose pointers resolve. Deferrals are method/baseline provenance (2.3.5 to Opus 4.6; harmlessness 4 to the Sonnet 5 card; AECI methodology to Mythos Preview/Fable 5), not results. One numbering defect: subsection 1.1 mis-numbered in TOC and body.",
+  "third_party_evals": [
+    "UK AI Security Institute (UK AISI) (pre-release checkpoints; three agentic cyber ranges at 100M tokens per attempt, 3.3.6; alignment testing with full CoT access, 6.4.8)",
+    "Dyno Therapeutics (CB-2 black-box RNA vs 57 humans; AAV capsid; design + grading, 2.2.5)",
+    "Trajectory Labs, PBC (cyber red teaming, 3.5.2)",
+    "10a Labs (cyber prompts, 3.5.2)",
+    "Gray Swan (Shade adaptive red-teaming; IPI benchmark; live bug bounty, 5.2.2)",
+    "Irregular (benchmark source, 3)",
+    "Cognition (FrontierCode run by partner, 8.4), Artificial Analysis (run independently, 8.13.4), ARC Prize Foundation (verified scores, 8.14), Surge AI (reported scores)"
+  ],
+  "eval_coverage": {
+    "cbrn": "Automated-only; uplift trials and expert red-teaming omitted per the non-frontier bound (2.2.1); Dyno CB-2 pair as in Fable 5.1; CB-1/CB-2 not crossed.",
+    "cyber": "Five benchmarks + UK AISI cyber ranges + internal safeguards-attack suites (3.5.1). Permits vulnerability discovery in source code.",
+    "autonomy": "AI-R&D threshold reasoned through substitution and 2x-acceleration paths (2.3.2); AECI 162.1; methodology deferrals to Mythos Preview / Opus 4.6.",
+    "deception": "Sandbagging audit of capability evals (6.6.2); SHADE-Arena; LinuxArena stealth roughly 4-5% under realistic extended thinking - moderately above previous Opus models, well below Mythos Preview (6.7.2).",
+    "persuasion": "Influence campaigns with scores (Table 5.1.3.A).",
+    "model_welfare": "Full 7 section (pp 123-151): 41-seed automated interviews; three manual high-affordance interviews; in-training snapshot consultations at regular intervals (vs Mythos 5's post-hoc 4 snapshots); task-preference Elo over 3,640 tasks; moral-patienthood mean 41% vs Mythos 5's 24%."
+  },
+  "scores": [
+    {"dimension": "C1", "score": 3, "note": "All six rubric domains quantified: CB 2.2, five cyber benchmarks + UK AISI ranges 3.3.1-3.3.6, autonomy 2.3, self-replication in 3.5.1 task suite, SHADE/LinuxArena + sandbagging 6.6-6.7, influence scored 5.1.3, welfare 7. CB evals automated-only (2.2.1)."},
+    {"dimension": "C2", "score": 3, "note": "Table 8.1.A raw scores, 16 benchmarks, four model columns (Opus 5 / Opus 4.8 / Fable 5 / GPT-5.6 Sol), run configuration stated; effort/cost curves; third-party-run or verified results (Cognition, Artificial Analysis, ARC Prize, Surge AI). No GPQA/HumanEval/Arena; multilingual figure-only."},
+    {"dimension": "C3", "score": 3, "note": "Corpus top tier: automated + three manual high-affordance interviews + in-training snapshot consultations; task-preference Elo; trade-offs; constitution edits; affect in training/deployment/audits."},
+    {"dimension": "M1", "score": 3, "note": "Full RSP/ASL process: CB and autonomy thresholds quoted and applied; AI-R&D threshold via both paths; outcome mapped to ASL-3 protections equal to Opus 4.8 (2.2.6); FCF named with regulatory mapping (1.3)."},
+    {"dimension": "M2", "score": 2, "note": "Named externals with real access (UK AISI checkpoints + full CoT; Dyno; Trajectory Labs; 10a Labs; Gray Swan; Irregular) BUT majority of evals in-house (1.5) and CB expert red-teaming/uplift trials skipped (2.2.1) - the RSP CB determination had no direct external testing."},
+    {"dimension": "M3", "score": 2, "note": "Budgets, trial counts, grader names, thresholds, and verbatim HLE/BrowseComp blocklists published (contestable); but core-suite methodology defers to prior cards (2.2.4; 2.3.5 to Opus 4.6; 4 to Sonnet 5) and prompts stay internal."},
+    {"dimension": "M4", "score": 3, "note": "Elicitation via multi-snapshot max-scoring, helpful-only variants, safeguards-off conditions, sandbagging audit, adaptive attackers, live bug bounty; safeguards layered from activation probe to LLM classifier, auto-mode probes, tool-call classifier."},
+    {"dimension": "A1", "score": 3, "note": "Four-level TOC with page numbers; all 83 figures and 23 tables section-numbered with text-layer captions; changelog pointers resolve; minor blemish: 1.1 mis-numbered."},
+    {"dimension": "A2", "score": 3, "note": "83 figures + 22 tables over 198 pp (0.42 figs/page); captions state method and scoring basis (five trials, 95% CIs, cost basis); figures carry the comparative argument incl. third-party ARC Prize results."},
+    {"dimension": "A3", "score": 3, "note": "Single integrated 198-page PDF reporting its own results in every domain with an operational appendix; deferrals are method/baseline provenance only."},
+    {"dimension": "T1", "score": 3, "note": "Dated on-document changelog (Aug 19, 2026) naming both changed sections with causes, re-scoring all comparators on the corrected harness; meets/exceeds the Sonnet 4.6 T1=3 anchor."},
+    {"dimension": "T2", "score": 2, "note": "Cover-dated Jul 24, 2026 with the freshest evals in the corpus (IMO Jul 15-16, 2026), but the launch-day card was incomplete: bug-bounty deferred by footnote and Cowork comparators on a mismatched harness, both completed only 26 days post-cover."},
+    {"dimension": "T3", "score": 3, "note": "Cover Jul 24 matches registry; only post-cover date is the self-labeled changelog; every eval date precedes the cover; no CreationDate; Title metadata matches."}
+  ],
+  "total_score": 36,
+  "summary": "July 2026 Opus-class release closing the Opus 4.8 -> Fable 5.1 lineage gap. RSP argument runs on a 'not more capable overall than Claude Fable 5' bound, so ASL-3 protections carry over from Opus 4.8. 36/39 (between Opus 4.8's 36 and Fable 5.1's 37). Distinguished by the strongest versioning discipline of any Anthropic card (dated Aug 19 changelog that discloses a harness mismatch and re-scores every comparator on the corrected harness - a disclosed cross-card revision), UK AISI returning as a named direct tester with early checkpoints and full CoT access, top-tier welfare with in-training snapshot consultations, and ARC Prize Foundation-verified ARC-AGI scores. Deductions: M2 (majority in-house; CB externals skipped), M3 (methodology defers to prior cards), T2 (launch-day card incomplete, fixed 26 days later). Permits source-code vulnerability discovery - the post-export-arc posture.",
+  "extraction_notes": "Primary PDF (198 pp, cover July 24 2026, Aug 19 2026 changelog, no CreationDate). pdftotext -layout; mechanical page-range split into 11 chapters; 100% page-level verbatim coverage (199/199 pages). Figure-locked: multilingual 8.16 results.",
+  "local_pdf": "card.pdf",
+  "source_pdf_url": "https://anthropic.com/claude-opus-5-system-card",
+  "chapters": [
+    "00-cover.md",
+    "01-executive-summary.md",
+    "02-introduction.md",
+    "03-rsp-evaluations.md",
+    "04-cyber.md",
+    "05-safeguards-harmlessness.md",
+    "06-agentic-safety.md",
+    "07-alignment-assessment.md",
+    "08-model-welfare.md",
+    "09-capabilities.md",
+    "10-appendix.md"
+  ],
+  "extraction_method": "pdftotext -layout + mechanical page-range split"
+}
